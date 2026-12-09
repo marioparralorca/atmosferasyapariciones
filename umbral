@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Umbral</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    background:#f8f6f2;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Alegreya', serif;
+    color:#222;
+}
+
+.contenedor{
+    max-width:800px;
+    text-align:center;
+    padding:40px;
+}
+
+.etiqueta{
+    font-family:'Cinzel', serif;
+    font-size:1rem;
+    letter-spacing:0.25em;
+    margin-bottom:60px;
+    opacity:0.6;
+}
+
+.pregunta{
+    font-size:2.2rem;
+    line-height:1.7;
+    margin-bottom:80px;
+}
+
+.entrar{
+    text-decoration:none;
+    color:#222;
+    border-bottom:1px solid #222;
+    padding-bottom:5px;
+    font-size:1.2rem;
+    transition:0.3s;
+}
+
+.entrar:hover{
+    opacity:0.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="etiqueta">
+UMBRAL
+</div>
+
+<div class="pregunta">
+
+Imagina que todas las personas fueran tus clones.
+
+<br><br>
+
+¿Cómo funcionaría el mundo?
+
+</div>
+
+<a class="entrar" href="portada.html">
+Entrar →
+</a>
+
+</div>
+
+</body>
+
+</html>
