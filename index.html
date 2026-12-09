@@ -1,75 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Atmósferas y apariciones</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Umbral</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
 
-    body {
-      background: #f8f6f2;
-      color: #222;
-      max-width: 900px;
-      margin: 80px auto;
-      padding: 30px;
-      font-family: "Alegreya", serif;
-      line-height: 1.8;
-    }
+<style>
 
-    h1 {
-      font-family: "Cinzel", serif;
-      font-size: 4rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-bottom: 1rem;
-    }
+body{
+    margin:0;
+    min-height:100vh;
 
-    .descripcion {
-      font-size: 1.25rem;
-      max-width: 700px;
-      margin-bottom: 4rem;
-    }
+    background:#f8f6f2;
 
-    nav {
-      margin-top: 3rem;
-    }
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    nav a {
-      text-decoration: none;
-      color: #222;
-      margin-right: 2rem;
-      font-size: 1.1rem;
-    }
+    font-family:'Alegreya', serif;
+    color:#222;
+}
 
-    nav a:hover {
-      opacity: 0.6;
-    }
+.contenedor{
+    max-width:800px;
+    text-align:center;
+    padding:40px;
+}
 
-  </style>
+.etiqueta{
+    font-family:'Cinzel', serif;
+    font-size:1rem;
+    letter-spacing:0.25em;
+    margin-bottom:60px;
+    opacity:0.6;
+}
+
+.pregunta{
+    font-size:2.2rem;
+    line-height:1.7;
+    margin-bottom:80px;
+}
+
+.entrar{
+    text-decoration:none;
+    color:#222;
+    border-bottom:1px solid #222;
+    padding-bottom:5px;
+    font-size:1.2rem;
+    transition:0.3s;
+}
+
+.entrar:hover{
+    opacity:0.6;
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <h1>De atmósferas y apariciones</h1>
+<div class="contenedor">
 
-  <p class="descripcion">
-    Fotografía, escritura, psicoterapia y otros proyectos personales.
-  </p>
+<div class="etiqueta">
+UMBRAL
+</div>
 
-  <nav>
-    <a href="#">Fotografía</a>
-    <a href="#">Escritura</a>
-    <a href="#">Psicoterapia</a>
-    <a href="#">Acerca de</a>
-  </nav>
+<div class="pregunta">
+
+Imagina que todas las personas fueran tus clones.
+
+<br><br>
+
+¿Cómo funcionaría el mundo?
+
+</div>
+
+<a class="entrar" href="portada.html">
+Entrar →
+</a>
+
+</div>
 
 </body>
 
