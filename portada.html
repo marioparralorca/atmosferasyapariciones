@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>De atmósferas y apariciones</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f8f6f2;
+    color:#222;
+    font-family:'Alegreya', serif;
+}
+
+/* MENÚ */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:40px 80px;
+
+    font-size:1rem;
+}
+
+.logo{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.1em;
+}
+
+nav a{
+    text-decoration:none;
+    color:#222;
+    margin-left:32px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    opacity:0.5;
+}
+
+/* PORTADA */
+
+.hero{
+
+    min-height:70vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.hero h1{
+
+    font-family:'Cinzel', serif;
+
+    font-size:4.5rem;
+
+    font-weight:400;
+
+    max-width:900px;
+
+    line-height:1.25;
+
+    letter-spacing:0.04em;
+
+    margin-bottom:30px;
+}
+
+.hero p{
+
+    max-width:700px;
+
+    font-size:1.25rem;
+
+    line-height:1.8;
+}
+
+/* INTRO */
+
+.intro{
+
+    max-width:900px;
+
+    margin:0 auto;
+
+    padding:120px 40px;
+
+    font-size:1.2rem;
+
+    line-height:1.9;
+}
+
+.intro p{
+    margin-bottom:30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    header{
+        padding:30px;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{
+        margin:8px 15px;
+    }
+
+    .hero h1{
+        font-size:2.8rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        DE ATMÓSFERAS Y APARICIONES
+    </div>
+
+    <nav>
+        <a href="#">Fotografía</a>
+        <a href="#">Escritura</a>
+        <a href="#">Psicoterapia</a>
+        <a href="#">Acerca de</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        De atmósferas y apariciones
+    </h1>
+
+    <p>
+        Fotografía, escritura, psicoterapia y otros proyectos personales.
+    </p>
+
+</section>
+
+<section class="intro">
+
+    <p>
+        Este sitio reúne proyectos fotográficos, escritos,
+        reflexiones, viajes y otros trabajos desarrollados a lo largo
+        del tiempo.
+    </p>
+
+    <p>
+        Algunas cosas aparecen aquí como imágenes.
+        Otras como preguntas.
+        Otras permanecen durante años antes de encontrar su forma.
+    </p>
+
+</section>
+
+</body>
+
+</html>
