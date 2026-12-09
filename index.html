@@ -6,60 +6,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Umbral</title>
+<title>De atmósferas y apariciones</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 
 body{
+
     margin:0;
-    min-height:100vh;
 
-    background:#f8f6f2;
+    background:#1f1f1f;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    color:#f5f1ea;
 
     font-family:'Alegreya', serif;
-    color:#222;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
 }
 
 .contenedor{
+
     max-width:800px;
-    text-align:center;
+
     padding:40px;
 }
 
-.etiqueta{
-    font-family:'Cinzel', serif;
-    font-size:1rem;
-    letter-spacing:0.25em;
-    margin-bottom:60px;
-    opacity:0.6;
-}
+#frase{
 
-.pregunta{
     font-size:2.2rem;
-    line-height:1.7;
-    margin-bottom:80px;
+
+    line-height:1.5;
+
+    margin-bottom:60px;
 }
 
-.entrar{
+.boton{
+
+    display:inline-block;
+
     text-decoration:none;
-    color:#222;
-    border-bottom:1px solid #222;
-    padding-bottom:5px;
-    font-size:1.2rem;
+
+    color:#f5f1ea;
+
+    border:1px solid #f5f1ea;
+
+    padding:14px 34px;
+
+    letter-spacing:0.15em;
+
+    text-transform:uppercase;
+
     transition:0.3s;
 }
 
-.entrar:hover{
-    opacity:0.6;
+.boton:hover{
+
+    background:#f5f1ea;
+
+    color:#1f1f1f;
 }
 
 </style>
@@ -70,25 +87,58 @@ body{
 
 <div class="contenedor">
 
-<div class="etiqueta">
-UMBRAL
-</div>
+    <div id="frase"></div>
 
-<div class="pregunta">
-
-Imagina que todas las personas fueran tus clones.
-
-<br><br>
-
-¿Cómo funcionaría el mundo?
+    <a class="boton" href="portada.html">
+        Entrar
+    </a>
 
 </div>
 
-<a class="entrar" href="portada.html">
-Entrar →
-</a>
+<script>
 
-</div>
+const frases = [
+
+`¿Qué es más importante,
+la pregunta o la respuesta?`,
+
+`¿Qué imaginas que las generaciones futuras
+criticarían de cómo vivimos hoy?`,
+
+`Si todas las personas fueran tus clones,
+¿cómo crees que funcionaría el mundo?`,
+
+`Entre pensar, sentir y actuar de manera más parecida,
+o convivir con nuestras diferencias,
+¿qué nos ayudaría más?`,
+
+`¿Aceptarías vivir esta misma vida,
+exactamente igual,
+una y otra vez,
+por toda la eternidad?`,
+
+`¿Qué lugar sigues habitando
+aunque ya no exista?`,
+
+`¿Qué parte de tu vida
+merece una segunda mirada?`,
+
+`Si una fotografía pudiera conservar un olor,
+¿cuál elegirías?`,
+
+`Sólo para locos.`,
+
+`No para cualquiera.`
+
+];
+
+const fraseAleatoria =
+frases[Math.floor(Math.random() * frases.length)];
+
+document.getElementById("frase").innerText =
+fraseAleatoria;
+
+</script>
 
 </body>
 
