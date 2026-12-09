@@ -2,7 +2,6 @@
 <html lang="es">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -65,9 +64,15 @@ h1{
     letter-spacing:0.1em;
 }
 
-img{
+.galeria img{
     width:100%;
     display:block;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    opacity:0.97;
 }
 
 .volver{
@@ -84,6 +89,85 @@ img{
 
 .volver a:hover{
     opacity:0.6;
+}
+
+/* ===== EXPOSICIÓN ===== */
+
+.visor{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.94);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.visor img{
+
+    max-width:90vw;
+    max-height:85vh;
+
+    object-fit:contain;
+}
+
+#cerrar{
+
+    position:absolute;
+
+    top:20px;
+    right:30px;
+
+    color:white;
+
+    font-size:3rem;
+
+    cursor:pointer;
+}
+
+.navegacion{
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:3rem;
+
+    cursor:pointer;
+
+    padding:20px;
+}
+
+.navegacion:hover{
+
+    opacity:0.6;
+}
+
+#contador{
+
+    position:absolute;
+
+    bottom:30px;
+
+    color:white;
+
+    font-size:1rem;
+
+    letter-spacing:0.1em;
+
+    opacity:0.7;
 }
 
 </style>
@@ -155,6 +239,127 @@ Una exploración de superficies, reflejos, texturas y apariciones surgidas duran
 <a href="portada.html">← Volver</a>
 </div>
 
-</body>
+<div id="visor" class="visor">
 
+    <span id="cerrar">&times;</span>
+
+    <button id="anterior" class="navegacion">
+        ←
+    </button>
+
+    <img id="imagenGrande" alt="">
+
+    <button id="siguiente" class="navegacion">
+        →
+    </button>
+
+    <div id="contador"></div>
+
+</div>
+
+<script>
+
+const imagenes = document.querySelectorAll('.galeria img');
+
+const visor = document.getElementById('visor');
+const imagenGrande = document.getElementById('imagenGrande');
+const cerrar = document.getElementById('cerrar');
+const contador = document.getElementById('contador');
+
+let indiceActual = 0;
+
+function mostrarImagen(indice){
+
+    indiceActual = indice;
+
+    imagenGrande.src = imagenes[indice].src;
+
+    contador.textContent =
+        (indice + 1) + " / " + imagenes.length;
+
+    visor.style.display = "flex";
+}
+
+imagenes.forEach((img, indice) => {
+
+    img.addEventListener('click', () => {
+
+        mostrarImagen(indice);
+
+    });
+
+});
+
+function siguiente(){
+
+    indiceActual++;
+
+    if(indiceActual >= imagenes.length){
+
+        indiceActual = 0;
+
+    }
+
+    mostrarImagen(indiceActual);
+}
+
+function anterior(){
+
+    indiceActual--;
+
+    if(indiceActual < 0){
+
+        indiceActual = imagenes.length - 1;
+
+    }
+
+    mostrarImagen(indiceActual);
+}
+
+document.getElementById('siguiente')
+.addEventListener('click', siguiente);
+
+document.getElementById('anterior')
+.addEventListener('click', anterior);
+
+cerrar.addEventListener('click', () => {
+
+    visor.style.display = "none";
+
+});
+
+visor.addEventListener('click', (e) => {
+
+    if(e.target === visor){
+
+        visor.style.display = "none";
+
+    }
+
+});
+
+document.addEventListener('keydown', (e) => {
+
+    if(visor.style.display !== "flex") return;
+
+    if(e.key === "Escape"){
+
+        visor.style.display = "none";
+    }
+
+    if(e.key === "ArrowRight"){
+
+        siguiente();
+    }
+
+    if(e.key === "ArrowLeft"){
+
+        anterior();
+    }
+
+});
+
+</script>
+
+</body>
 </html>
