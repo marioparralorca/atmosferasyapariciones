@@ -99,33 +99,26 @@ h1{
 
 .galeria{
 
-    display:flex;
+    position:relative;
 
-    flex-wrap:wrap;
+    width:100%;
 
-    justify-content:center;
+    height:2200px;
 
-    align-items:center;
-
-    gap:18px;
-
-    padding:40px;
-
-    max-width:1800px;
-
-    margin:auto;
+    overflow:hidden;
 }
 
 .foto{
 
+    position:absolute;
+
     transition:
-        transform .35s ease,
-        opacity .35s ease,
-        filter .35s ease;
+        transform .6s ease,
+        left .6s ease,
+        top .6s ease,
+        opacity .4s ease;
 
     transform-origin:center center;
-
-    position:relative;
 }
 
 .foto img{
@@ -243,40 +236,67 @@ Las fotografías ahora siguen tu orden, tu aparición.
 <script>
 
 const fotos = document.querySelectorAll('.foto');
+const galeria = document.querySelector('.galeria');
+
+const ancho = window.innerWidth;
+const alto = 2200;
+
+const posiciones = [];
+
+fotos.forEach((foto, i) => {
+
+    const x =
+        Math.random() * (ancho - 300);
+
+    const y =
+        Math.random() * (alto - 300);
+
+    posiciones.push({x,y});
+
+    foto.style.left = `${x}px`;
+    foto.style.top = `${y}px`;
+
+});
 
 document.addEventListener('mousemove', (e) => {
 
-    fotos.forEach(foto => {
+    fotos.forEach((foto, i) => {
 
-        const rect = foto.getBoundingClientRect();
+        const pos = posiciones[i];
 
-        const centroX = rect.left + rect.width / 2;
-        const centroY = rect.top + rect.height / 2;
+        const dx = pos.x - e.clientX;
+        const dy = pos.y - e.clientY;
 
-        const distancia = Math.hypot(
-            e.clientX - centroX,
-            e.clientY - centroY
-        );
+        const distancia =
+            Math.hypot(dx, dy);
 
-        const radio = 450;
+        const radio = 300;
+
+        if(distancia < radio){
+
+            const fuerza =
+                (radio - distancia) / radio;
+
+            pos.x += dx * 0.015;
+            pos.y += dy * 0.015;
+
+        }
+
+        foto.style.left =
+            `${pos.x}px`;
+
+        foto.style.top =
+            `${pos.y}px`;
 
         const influencia =
-            Math.max(0, 1 - distancia / radio);
-
-        const escala =
-            0.75 + influencia * 1.25;
-
-        const opacidad =
-            0.45 + influencia * 0.55;
+            Math.max(0,
+            1 - distancia / 450);
 
         foto.style.transform =
-            `scale(${escala})`;
+            `scale(${0.6 + influencia * 1.2})`;
 
         foto.style.opacity =
-            opacidad;
-
-        foto.style.zIndex =
-            Math.round(influencia * 100);
+            0.3 + influencia * 0.7;
 
     });
 
