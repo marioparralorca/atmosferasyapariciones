@@ -221,38 +221,66 @@ nav a:hover{
    RESPONSIVE
 ========================== */
 
-@media(max-width:1000px){
+@media (max-width:768px){
 
     header{
+        position:absolute;
+
+        bottom:40px;
+        top:auto;
+
+        width:100%;
 
         display:flex;
-
         flex-direction:column;
 
-        gap:15px;
+        gap:12px;
+    }
+
+    .logo{
+        font-size:1.1rem;
     }
 
     nav{
-
         display:flex;
-
         flex-wrap:wrap;
-
         justify-content:center;
+        gap:10px;
     }
 
+    nav a{
+        font-size:1rem;
+        margin:0 8px;
+    }
+
+    .hero img{
+        object-position:75% center;
+    }
     .overlay{
 
-        padding-left:8%;
+        justify-content:flex-start;
+
+        padding-left:0;
+
+        padding-top:14vh;
+
+        text-align:center;
     }
 
     .overlay h1{
 
         font-size:3rem;
-    }
-}
 
-@media (max-width:768px){
+        line-height:1.15;
+
+        width:100%;
+
+        text-align:center;
+    }
+
+}
+    
+    @media (max-width:768px){
 
     body{
         align-items:flex-start;
