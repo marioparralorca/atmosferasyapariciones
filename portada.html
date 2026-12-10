@@ -279,6 +279,41 @@ nav a:hover{
     }
 
 }
+
+@media (max-width:900px) and (orientation:landscape){
+
+    header{
+        position:absolute;
+        bottom:20px;
+        left:0;
+        width:100%;
+        display:grid;
+        grid-template-columns:1fr auto;
+        align-items:end;
+        padding:0 40px;
+    }
+
+    nav{
+        justify-self:start;
+    }
+
+    .logo{
+        justify-self:end;
+        margin:0;
+        font-size:0.9rem;
+        opacity:0.7;
+    }
+    
+    .overlay{
+        padding-top:10vh;
+        padding-left:10%;
+    }
+
+    .overlay h1{
+        font-size:2.8rem;
+        line-height:1.1;
+    }
+}
     
 </style>
 
