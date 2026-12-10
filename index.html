@@ -18,25 +18,17 @@
 <style>
 
 body{
-
     margin:0;
-
     background:#1f1f1f;
-
     color:#f5f1ea;
-
     font-family:'Alegreya', serif;
-
     min-height:100vh;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     text-align:center;
-
+    position:relative;
+    overflow:hidden;
 }
 
 .contenedor{
@@ -91,11 +83,25 @@ body{
     background:rgba(255,255,255,0.04);
 }
 
+.fondo{
+    position:fixed;
+    inset:0;
+
+    background:url('foto-index.jpg') center center no-repeat;
+    background-size:70% auto;
+
+    opacity:0.12;
+
+    pointer-events:none;
+}
+
 </style>
 
 </head>
 
 <body>
+
+<div class="fondo"></div>
 
 <div class="contenedor">
 
