@@ -95,6 +95,53 @@ body{
     pointer-events:none;
 }
 
+@media (max-width:768px){
+
+    body{
+        align-items:flex-start;
+    }
+
+    .contenedor{
+        padding-top:17vh;
+        padding-left:30px;
+        padding-right:30px;
+    }
+
+    #frase{
+        font-size:1.75rem;
+        line-height:1.55;
+        margin-bottom:80px;
+        max-width:100%;
+    }
+
+    .fondo{
+        opacity:0.22;
+        background-size:cover;
+        background-position-x:53.5%;
+        background-position-y:12%;
+    }
+}
+    
+@media (max-width:900px) and (orientation:landscape){
+
+    .contenedor{
+        padding-top:18vh;
+    }
+
+    #frase{
+        font-size:1.4rem;
+        line-height:1.35;
+        margin-bottom:25px;
+    }
+
+    .fondo{
+        opacity:0.22;
+        background-position-x:right;
+        background-position-y:35%;
+    }
+
+}
+    
 </style>
 
 </head>
