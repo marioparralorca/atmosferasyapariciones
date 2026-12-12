@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fotografía | De atmósferas y apariciones</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    font-family:'Alegreya', serif;
+
+    background:#000;
+}
+
+.hero{
+
+    position:relative;
+
+    width:100vw;
+
+    height:100vh;
+}
+
+.hero img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    opacity:0;
+
+    animation: aparecerFoto 7s ease forwards;
+}
+
+@keyframes aparecerFoto{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.overlay h1{
+
+    font-family:'Cinzel', serif;
+
+    font-weight:400;
+
+    color:#ece5da;
+
+    font-size:4rem;
+
+    margin-bottom:60px;
+
+    opacity:0;
+
+    animation: aparecerTitulo 6s ease forwards;
+}
+
+@keyframes aparecerTitulo{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+}
+
+.menu a{
+
+    color:#ece5da;
+
+    text-decoration:none;
+
+    font-size:1.7rem;
+
+    transition:.3s;
+
+    opacity:.9;
+}
+
+.menu a:hover{
+
+    opacity:.55;
+}
+
+.volver{
+
+    position:fixed;
+
+    left:30px;
+
+    top:25px;
+
+    color:#ece5da;
+
+    text-decoration:none;
+
+    opacity:.5;
+
+    z-index:20;
+}
+
+.volver:hover{
+
+    opacity:.9;
+}
+
+@media(max-width:768px){
+
+    .overlay h1{
+
+        font-size:2rem;
+
+        margin-bottom:40px;
+    }
+
+    .menu a{
+
+        font-size:1.25rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a class="volver" href="portada.html">←</a>
+
+<section class="hero">
+
+    <img id="foto-fondo" src="" alt="">
+
+    <div class="overlay">
+
+        <h1>Fotografía</h1>
+
+        <div class="menu">
+
+            <a href="enero.html">Proyecto 365</a>
+
+            <a href="umbral.html">Umbral</a>
+
+            <a href="viajes.html">Viajes</a>
+
+            <a href="quilicura.html">Quilicura</a>
+
+            <a href="archivosdesparramados.html">Archivos desparramados</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const fotos = [
+    "foto-vestifot01.jpg",
+    "foto-vestifot02.jpg",
+    "foto-vestifot03.jpg",
+    "foto-vestifot04.jpg",
+    "foto-vestifot05.jpg"
+    "foto-vestifot06.jpg",
+    "foto-vestifot07.jpg",
+    "foto-vestifot08.jpg",
+    "foto-vestifot09.jpg",
+    "foto-vestifot10.jpg"
+    "foto-vestifot11.jpg",
+    "foto-vestifot12.jpg",
+    "foto-vestifot13.jpg",
+    "foto-vestifot14.jpg",
+    "foto-vestifot15.jpg"
+    "foto-vestifot16.jpg",
+    "foto-vestifot17.jpg",
+    "foto-vestifot18.jpg",
+    "foto-vestifot19.jpg",
+    "foto-vestifot20.jpg"
+
+];
+
+const aleatoria =
+fotos[Math.floor(Math.random()*fotos.length)];
+
+document.getElementById("foto-fondo").src = aleatoria;
+
+</script>
+
+</body>
+
+</html>
