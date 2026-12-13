@@ -72,7 +72,6 @@ body{
     inset:0;
     display:flex;
     animation: aparecerTitulo 4s ease forwards;
-    backdrop-filter:blur(5px);
 }
 
 .overlay h1{
@@ -90,11 +89,26 @@ body{
     width:530px;
     height:100%;
     background:rgba(15,15,15,0.5);
-    backdrop-filter:blur(5px);
+    backdrop-filter:blur(4px);
+    opacity:0;
     display:flex;
     flex-direction:column;
     justify-content:center;
     padding:70px;
+    animation: aparecerPanel 4s ease forwards;
+    animation-delay:1.5s;
+}
+
+@keyframes aparecerPanel{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
 }
 
 @media(max-width:768px){
