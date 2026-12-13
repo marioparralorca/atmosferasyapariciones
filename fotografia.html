@@ -131,11 +131,6 @@ body{
 }
 
 @media (max-width:900px) and (orientation:landscape){
-
-    .volver{
-        top:12px;
-        left:20px;
-    }
     
     body{
         overflow-y:auto;
@@ -144,7 +139,7 @@ body{
     .panel{
         width:170px;
         justify-content:flex-start;
-        padding-top:45px;
+        padding-top:25px;
         padding-left:18px;
         padding-right:18px;
     }
@@ -155,15 +150,19 @@ body{
     }
 
     .menu{
-        gap:8px;
-        line-height:0.6;
+        gap:4px !important;
+        margin-top:0 !important;
     }
 
     .menu a{
         font-size:0.95rem;
-        line-height:0.6;
+        line-height:1 !important;
     }
 
+    .volver{
+        top:2px;
+        left:16px;
+    }
 }
 
 @keyframes aparecerTitulo{
