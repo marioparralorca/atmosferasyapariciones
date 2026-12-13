@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fotografía | De atmósferas y apariciones</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    font-family:'Alegreya', serif;
+
+    background:#000;
+}
+
+.hero{
+
+    position:relative;
+
+    width:100vw;
+
+    height:100vh;
+}
+
+.hero img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    opacity:0;
+
+    animation: aparecerFoto 7s ease forwards;
+}
+
+@keyframes aparecerFoto{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+}
+
+.overlay h1{
+    font-family:'Cinzel', serif;
+    font-weight:400;
+    color:#ece5da;
+    font-size:3.8rem;
+    letter-spacing:0.03em;
+    margin-bottom:80px;
+    opacity:0;
+    animation: aparecerTitulo 6s ease forwards;
+}
+
+.panel{
+    width:530px;
+    height:100%;
+    background:rgba(15,15,15,0.5);
+    backdrop-filter:blur(4px);
+    opacity:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:70px;
+    animation: aparecerPanel 6s ease forwards;
+    animation-delay:1.5s;
+}
+
+@keyframes aparecerPanel{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .panel{
+        width:200px;
+        height:100%;
+        padding:35px 30px;
+    }
+
+    .overlay h1{
+        font-size:1.4rem;
+        margin-bottom:40px;
+    }
+
+    .menu a{
+        font-size:0.95rem !important;
+        line-height:1.15 !important;
+        
+    }
+}
+
+@media (max-width:900px) and (orientation:landscape){
+    
+    body{
+        overflow-y:auto;
+        overflow-x:hidden;
+    }
+    .panel{
+        width:190px;
+        justify-content:flex-start;
+        padding-top:45px;
+        padding-left:18px;
+        padding-right:18px;
+    }
+
+    .overlay h1{
+        font-size:1.4rem;
+        margin-bottom:20px;
+        margin-top:15px;
+    }
+
+    .menu{
+        gap:10px !important;
+        margin-top:0 !important;
+    }
+
+    .menu a{
+        font-size:1rem;
+        line-height:1.35 !important;
+    }
+
+    .volver{
+        top:0px;
+        left:17px;
+    }
+}
+
+@keyframes aparecerTitulo{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin-top:15px;
+}
+
+.menu a{
+
+    color:#ece5da;
+
+    text-decoration:none;
+
+    font-size:1.7rem;
+
+    transition:.3s;
+
+    opacity:.9;
+}
+
+.menu a:hover{
+
+    opacity:.55;
+}
+
+.volver{
+
+    position:fixed;
+
+    left:30px;
+
+    top:25px;
+
+    color:#ece5da;
+
+    text-decoration:none;
+
+    opacity:.5;
+
+    z-index:20;
+}
+
+.volver:hover{
+
+    opacity:.9;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<a class="volver" href="portada.html">←</a>
+
+<section class="hero">
+
+    <img id="foto-fondo" src="" alt="">
+
+    <div class="overlay">
+
+        <div class="panel">
+            
+         <h1>Otros proyectos</h1>
+         
+         <div class="menu">
+
+        <a href="carpintería.html">Carpintería</a>
+
+        <a href="experimentos.html">Experimentos</a>
+
+        <a href="encuentrosycooperaciones.html">Encuentros y cooperaciones</a>
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<script>
+
+const fotos = [
+    "fotografia/foto-vestifot01.jpg",
+    "fotografia/foto-vestifot02.jpg",
+    "fotografia/foto-vestifot03.jpg",
+    "fotografia/foto-vestifot04.jpg",
+    "fotografia/foto-vestifot05.JPG",
+    "fotografia/foto-vestifot06.jpg",
+    "fotografia/foto-vestifot07.jpg",
+    "fotografia/foto-vestifot08.JPG",
+    "fotografia/foto-vestifot09.jpg",
+    "fotografia/foto-vestifot10.JPG",
+    "fotografia/foto-vestifot11.jpg"
+];
+
+const aleatoria =
+fotos[Math.floor(Math.random()*fotos.length)];
+
+document.getElementById("foto-fondo").src = aleatoria;
+
+</script>
+
+</body>
+
+</html>
