@@ -68,22 +68,8 @@ body{
 }
 
 .overlay{
-
     position:absolute;
-
     inset:0;
-
-    background:rgba(0,0,0,.35);
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    text-align:center;
 }
 
 .overlay h1{
@@ -101,6 +87,32 @@ body{
     opacity:0;
 
     animation: aparecerTitulo 6s ease forwards;
+}
+
+.panel{
+    width:360px;
+    height:100%;
+    background:rgba(20,20,20,0.38);
+    backdrop-filter:blur(5px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:70px;
+}
+
+@media(max-width:768px){
+
+    .panel{
+
+        width:100%;
+
+        height:auto;
+
+        padding:40px;
+
+        background:rgba(20,20,20,0.55);
+    }
+
 }
 
 @keyframes aparecerTitulo{
@@ -192,25 +204,28 @@ body{
 
     <img id="foto-fondo" src="" alt="">
 
-    <div class="overlay">
+<div class="panel">
 
-        <h1>Fotografía</h1>
+    <h1>Fotografía</h1>
 
-        <div class="menu">
+    <div class="menu">
 
-            <a href="enero.html">Proyecto 365</a>
+        <a href="enero.html">Proyecto 365</a>
 
-            <a href="umbral.html">Umbral</a>
+        <a href="umbral.html">Umbral</a>
 
-            <a href="viajes.html">Viajes</a>
+        <a href="viajes.html">Viajes</a>
 
-            <a href="quilicura.html">Quilicura</a>
+        <a href="quilicura.html">Quilicura</a>
 
-            <a href="archivosdesparramados.html">Archivos desparramados</a>
-
-        </div>
+        <a href="archivosdesparramados.html">
+            Archivos desparramados
+        </a>
 
     </div>
+
+</div>
+
 
 </section>
 
@@ -221,17 +236,17 @@ const fotos = [
     "foto-vestifot02.jpg",
     "foto-vestifot03.jpg",
     "foto-vestifot04.jpg",
-    "foto-vestifot05.jpg"
+    "foto-vestifot05.jpg",
     "foto-vestifot06.jpg",
     "foto-vestifot07.jpg",
     "foto-vestifot08.jpg",
     "foto-vestifot09.jpg",
-    "foto-vestifot10.jpg"
+    "foto-vestifot10.jpg",
     "foto-vestifot11.jpg",
     "foto-vestifot12.jpg",
     "foto-vestifot13.jpg",
     "foto-vestifot14.jpg",
-    "foto-vestifot15.jpg"
+    "foto-vestifot15.jpg",
     "foto-vestifot16.jpg",
     "foto-vestifot17.jpg",
     "foto-vestifot18.jpg",
