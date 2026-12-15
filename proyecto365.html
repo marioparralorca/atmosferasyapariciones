@@ -80,9 +80,8 @@ body{
 /* TITULO */
 
 .titulo{
-    position:absolute;
-    top:180px;
-    left:110px;
+    position:static;
+    margin-bottom:60px;
     z-index:30;
     font-family:'Cinzel', serif;
     font-weight:400;
@@ -111,19 +110,18 @@ body{
 
 .panel{
 
-    position:absolute;
-
-    left:0;
-    top:0;
-
     width:530px;
     height:100%;
 
-    background:rgba(15,15,15,0.48);
+    background:rgba(15,15,15,0.5);
     backdrop-filter:blur(4px);
 
-    z-index:20;
+    display:flex;
+    flex-direction:column;
 
+    justify-content:center;
+
+    padding:70px;
     opacity:0;
 
     animation:aparecerPanel 6s ease forwards;
@@ -131,23 +129,13 @@ body{
 }
 
 .texto{
-
-    position:absolute;
-
-    top:290px;
-    left:110px;
-
-    width:320px;
-
+    position:static;
+    width:100%;
     color:#ece5da;
-
     font-size:1.35rem;
     line-height:1.75;
-
     opacity:0.9;
-
     z-index:30;
-
     animation:aparecerPanel 6s ease forwards;
     animation-delay:2s;
 }
@@ -174,11 +162,9 @@ body{
     left:530px;
     width:calc(100% - 530px);
     
-    width:100%;
-
-    background:rgba(10,10,10,0.55);
-    backdrop-filter:blur(6px);
-
+    background:rgba(15,15,15,0.5);
+    backdrop-filter:blur(4px);
+    
     padding:30px 60px;
 
     z-index:25;
@@ -197,7 +183,7 @@ body{
 
     justify-content:center;
 
-    column-gap:70px;
+    column-gap:55px;
     row-gap:18px;
 }   
 
@@ -207,7 +193,7 @@ body{
 
     text-decoration:none;
 
-    font-size:1.25rem;
+    font-size:1.6rem;
 
     opacity:.85;
 
@@ -277,7 +263,7 @@ body{
 
 <section class="hero">
 
-    <img src="foto-365.jpg" alt="Proyecto 365">
+    <img src="foto-365.jpg" alt="">
 
     <div class="panel"></div>
 
