@@ -80,7 +80,6 @@ body{
 /* TITULO */
 
 .titulo{
-    position:static;
     margin-bottom:60px;
     z-index:30;
     font-family:'Cinzel', serif;
@@ -178,12 +177,12 @@ body{
 .meses{
 
     display:grid;
-    grid-template-columns:
-    repeat(6, auto);
+    grid-template-columns:repeat(6, auto);
 
     justify-content:center;
-
-    column-gap:55px;
+    width:max-content;
+    margin:0 auto;
+    column-gap:65px;
     row-gap:18px;
 }   
 
@@ -265,7 +264,7 @@ body{
 
     <img src="foto-365.jpg" alt="">
 
-    <div class="panel"></div>
+    <div class="panel">
 
     <h1 class="titulo">
         Proyecto 365
@@ -282,6 +281,8 @@ body{
 
     </div>
 
+</div>
+       
     <div class="banda-meses">
 
         <div class="meses">
