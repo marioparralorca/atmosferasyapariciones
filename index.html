@@ -65,8 +65,13 @@ body{
 
     opacity:0;
     transform:translateY(15px);
-    animation:aparecerBoton 2s ease forwards;
-    animation-delay:1.2s;
+    animation:
+        aparecerBoton 2s ease forwards,
+        respirarBoton 8s ease-in-out infinite;
+
+    animation-delay:
+        1.2s,
+        3.2s;
 }
 
 .boton:hover{
@@ -112,6 +117,28 @@ body{
         opacity:1;
         transform:translateY(0);
     }
+}
+
+@keyframes respirarBoton{
+
+    0%{
+        opacity:0.82;
+        box-shadow:0 0 0 rgba(255,255,255,0);
+        border-color:#bfb8ad;
+    }
+
+    50%{
+        opacity:1;
+        box-shadow:0 0 14px rgba(255,255,255,0.08);
+        border-color:#d0c8bc;
+    }
+
+    100%{
+        opacity:0.82;
+        box-shadow:0 0 0 rgba(255,255,255,0);
+        border-color:#bfb8ad;
+    }
+
 }
 
 @media (max-width:768px){
