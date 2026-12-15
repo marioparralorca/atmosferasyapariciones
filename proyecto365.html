@@ -193,21 +193,30 @@ body{
 
 .meses a{
 
-    color:#ece5da;
+    display:flex;
+    align-items:center;
+    gap:12px;
 
+    color:#ece5da;
     text-decoration:none;
 
-    font-size:1.45rem;
-
-    opacity:.85;
+    font-size:1.4rem;
 
     transition:.3s;
+}
 
-    border:1px solid rgba(236,229,218,0.20);
-    padding:10px 18px;
-    min-width:130px;
-    text-align:center;
-    background:rgba(255,255,255,0.02);
+.meses a::before{
+
+    content:"";
+
+    width:18px;
+    height:18px;
+
+    border:1px solid rgba(236,229,218,0.45);
+
+    border-radius:50%;
+
+    flex-shrink:0;
 
     transition:.3s;
 }
@@ -220,6 +229,16 @@ body{
     background:rgba(255,255,255,0.05);
     border-color:rgba(236,229,218,0.55);
     transform:translateY(-2px);
+}
+
+.meses a:hover::before{
+
+    border-color:#ece5da;
+
+    box-shadow:
+    0 0 10px rgba(255,255,255,0.15);
+
+    transform:scale(1.15);
 }
 
 /* MOVIL */
