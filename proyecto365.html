@@ -80,23 +80,16 @@ body{
 /* TITULO */
 
 .titulo{
-
     position:absolute;
-    top:65px;
-    left:90px;
-
+    top:180px;
+    left:110px;
     z-index:30;
-
     font-family:'Cinzel', serif;
     font-weight:400;
-
     color:#ece5da;
-
     font-size:3.8rem;
     letter-spacing:0.03em;
-
     opacity:0;
-
     animation:aparecerTitulo 6s ease forwards;
 }
 
@@ -141,8 +134,8 @@ body{
 
     position:absolute;
 
-    top:170px;
-    left:90px;
+    top:290px;
+    left:110px;
 
     width:320px;
 
@@ -178,8 +171,9 @@ body{
     position:absolute;
 
     bottom:0;
-    left:0;
-
+    left:530px;
+    width:calc(100% - 530px);
+    
     width:100%;
 
     background:rgba(10,10,10,0.55);
@@ -198,9 +192,14 @@ body{
 .meses{
 
     display:grid;
-    grid-template-columns:repeat(6,1fr);
-    gap:18px;
-}
+    grid-template-columns:
+    repeat(6, auto);
+
+    justify-content:center;
+
+    column-gap:70px;
+    row-gap:18px;
+}   
 
 .meses a{
 
