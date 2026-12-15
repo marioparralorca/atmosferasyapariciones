@@ -40,39 +40,33 @@ body{
 }
 
 #frase{
-
     font-size:2.6rem;
-
     line-height:1.9;
-
     font-weight:400;
-
     margin-bottom:200px;
-
     max-width:760px;
-
     margin-left:auto;
-
     margin-right:auto;
+
+    opacity:0;
+    transform:translateY(20px);
+    animation:aparecerFrase 2.2s ease forwards;
 }
 
 .boton{
-
     display:inline-block;
-
     text-decoration:none;
-
     color:#bfb8ad;
-
     border:1px solid #bfb8ad;
-    
     padding:14px 34px;
-
     letter-spacing:0.15em;
-
     text-transform:uppercase;
-
     transition:0.3s;
+
+    opacity:0;
+    transform:translateY(15px);
+    animation:aparecerBoton 2s ease forwards;
+    animation-delay:1.2s;
 }
 
 .boton:hover{
@@ -94,6 +88,30 @@ body{
     opacity:0.15;
        
     pointer-events:none;
+}
+
+@keyframes aparecerFrase{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes aparecerBoton{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 @media (max-width:768px){
