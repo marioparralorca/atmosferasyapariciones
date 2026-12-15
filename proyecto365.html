@@ -108,6 +108,9 @@ body{
 /* BANDA IZQUIERDA */
 
 .panel{
+    position:absolute;
+    top:0;
+    left:0;
 
     width:530px;
     height:100%;
@@ -117,14 +120,16 @@ body{
 
     display:flex;
     flex-direction:column;
-
     justify-content:center;
 
     padding:70px;
+
     opacity:0;
 
     animation:aparecerPanel 6s ease forwards;
     animation-delay:1.5s;
+
+    z-index:20;
 }
 
 .texto{
@@ -180,10 +185,9 @@ body{
     grid-template-columns:repeat(6, auto);
 
     justify-content:center;
-    width:max-content;
-    margin:0 auto;
-    column-gap:65px;
-    row-gap:18px;
+    
+    column-gap:90px;
+    row-gap:20px;
 }   
 
 .meses a{
