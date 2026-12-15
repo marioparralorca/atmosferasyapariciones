@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Proyecto 365 | De atmósferas y apariciones</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Alegreya', serif;
+    background:#000;
+}
+
+.hero{
+    position:relative;
+    width:100vw;
+    height:100vh;
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+
+    opacity:0;
+    animation:aparecerFoto 7s ease forwards;
+}
+
+@keyframes aparecerFoto{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* FLECHA */
+
+.volver{
+
+    position:fixed;
+    left:30px;
+    top:25px;
+
+    color:#ece5da;
+    text-decoration:none;
+    opacity:.5;
+
+    z-index:50;
+    transition:.3s;
+}
+
+.volver:hover{
+    opacity:.9;
+}
+
+/* TITULO */
+
+.titulo{
+
+    position:absolute;
+    top:65px;
+    left:90px;
+
+    z-index:30;
+
+    font-family:'Cinzel', serif;
+    font-weight:400;
+
+    color:#ece5da;
+
+    font-size:3.8rem;
+    letter-spacing:0.03em;
+
+    opacity:0;
+
+    animation:aparecerTitulo 6s ease forwards;
+}
+
+@keyframes aparecerTitulo{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* BANDA IZQUIERDA */
+
+.panel{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:530px;
+    height:100%;
+
+    background:rgba(15,15,15,0.48);
+    backdrop-filter:blur(4px);
+
+    z-index:20;
+
+    opacity:0;
+
+    animation:aparecerPanel 6s ease forwards;
+    animation-delay:1.5s;
+}
+
+.texto{
+
+    position:absolute;
+
+    top:170px;
+    left:90px;
+
+    width:320px;
+
+    color:#ece5da;
+
+    font-size:1.35rem;
+    line-height:1.75;
+
+    opacity:0.9;
+
+    z-index:30;
+
+    animation:aparecerPanel 6s ease forwards;
+    animation-delay:2s;
+}
+
+@keyframes aparecerPanel{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* BANDA INFERIOR */
+
+.banda-meses{
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    background:rgba(10,10,10,0.55);
+    backdrop-filter:blur(6px);
+
+    padding:30px 60px;
+
+    z-index:25;
+
+    opacity:0;
+
+    animation:aparecerPanel 6s ease forwards;
+    animation-delay:2.5s;
+}
+
+.meses{
+
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:18px;
+}
+
+.meses a{
+
+    color:#ece5da;
+
+    text-decoration:none;
+
+    font-size:1.25rem;
+
+    opacity:.85;
+
+    transition:.3s;
+}
+
+.meses a:hover{
+
+    opacity:1;
+
+    transform:translateX(4px);
+}
+
+/* MOVIL */
+
+@media(max-width:768px){
+
+    .panel{
+        width:100%;
+        height:auto;
+        padding-bottom:20px;
+    }
+
+    .titulo{
+        left:30px;
+        top:70px;
+        font-size:2rem;
+    }
+
+    .texto{
+
+        position:absolute;
+
+        left:30px;
+        top:130px;
+
+        width:80%;
+
+        font-size:1.05rem;
+        line-height:1.6;
+    }
+
+    .banda-meses{
+
+        padding:20px 25px 30px 25px;
+    }
+
+    .meses{
+
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+    }
+
+    .meses a{
+        font-size:1rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a class="volver" href="fotografia.html">←</a>
+
+<section class="hero">
+
+    <img src="foto-365.jpg" alt="Proyecto 365">
+
+    <div class="panel"></div>
+
+    <h1 class="titulo">
+        Proyecto 365
+    </h1>
+
+    <div class="texto">
+
+        Durante un año intenté prestar atención antes de olvidar.
+
+        Una fotografía cada día. Un ejercicio de observación,
+        memoria y presencia. Trescientas sesenta y cinco imágenes
+        para registrar aquello que aparece cuando se mira con un
+        poco más de cuidado.
+
+    </div>
+
+    <div class="banda-meses">
+
+        <div class="meses">
+
+            <a href="enero.html">Enero</a>
+            <a href="febrero.html">Febrero</a>
+            <a href="marzo.html">Marzo</a>
+            <a href="abril.html">Abril</a>
+            <a href="mayo.html">Mayo</a>
+            <a href="junio.html">Junio</a>
+
+            <a href="julio.html">Julio</a>
+            <a href="agosto.html">Agosto</a>
+            <a href="septiembre.html">Septiembre</a>
+            <a href="octubre.html">Octubre</a>
+            <a href="noviembre.html">Noviembre</a>
+            <a href="diciembre.html">Diciembre</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>
