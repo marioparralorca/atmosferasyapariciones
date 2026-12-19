@@ -16,187 +16,424 @@
 
 <style>
 
+/* GENERAL */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
-    background:#f8f6f2;
-    color:#222;
+    background:#d8d3ca;
+    color:#292724;
     font-family:'Alegreya', serif;
 }
 
+/* CABECERA */
+
 header{
-    max-width:900px;
-    margin:auto;
-    padding:100px 40px 80px;
+    width:100%;
+    padding:110px 30px 115px;
     text-align:center;
 }
 
 h1{
     font-family:'Cinzel', serif;
     font-weight:400;
-    font-size:3rem;
-    margin-bottom:20px;
+    font-size:4.5rem;
+    letter-spacing:0.08em;
+    line-height:1.2;
+
+    opacity:0;
+    animation:aparecerTitulo 2.5s ease forwards;
 }
 
-.intro{
-    max-width:700px;
-    margin:auto;
+.anio{
+    margin-top:18px;
+
+    font-family:'Alegreya', serif;
     font-size:1.2rem;
-    line-height:1.8;
+    letter-spacing:0.25em;
+
+    opacity:0;
+    animation:aparecerTitulo 2.5s ease forwards;
+    animation-delay:0.4s;
 }
+
+@keyframes aparecerTitulo{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MODOS DE EXPLORACIÓN */
 
 .modos{
-    margin-top:40px;
+    margin-top:65px;
+
     display:flex;
     justify-content:center;
-    gap:16px;
+    align-items:center;
+
+    gap:25px;
     flex-wrap:wrap;
 }
 
 .modos a{
+    position:relative;
+
+    color:#292724;
     text-decoration:none;
-    color:#222;
-    border:1px solid #222;
-    padding:12px 20px;
-    font-size:0.95rem;
-    transition:0.3s;
+
+    font-size:1.1rem;
+    letter-spacing:0.02em;
+
+    padding-bottom:7px;
+
+    opacity:0.55;
+    transition:opacity 0.3s ease;
 }
 
 .modos a:hover{
-    background:#222;
-    color:#f8f6f2;
+    opacity:1;
 }
 
-.modo-activo{
-    background:#222;
-    color:#f8f6f2 !important;
+.modos a.modo-activo{
+    opacity:1;
 }
 
-.galeria{
-    max-width:1000px;
-    margin:auto;
-    padding:0 40px 120px;
-}
+.modos a.modo-activo::after{
+    content:"";
 
-.foto{
-    margin-bottom:120px;
-}
-
-.numero{
-    text-align:center;
-    margin-bottom:20px;
-    opacity:0.5;
-    letter-spacing:0.1em;
-}
-
-.galeria img{
-    width:100%;
-    display:block;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.galeria img:hover{
-    opacity:0.97;
-}
-
-.volver{
-    text-align:center;
-    padding-bottom:120px;
-}
-
-.volver a{
-    text-decoration:none;
-    color:#222;
-    border-bottom:1px solid #222;
-    padding-bottom:4px;
-}
-
-.volver a:hover{
-    opacity:0.6;
-}
-
-/* ===== EXPOSICIÓN ===== */
-
-.visor{
-
-    position:fixed;
-
-    top:0;
+    position:absolute;
+    bottom:0;
     left:0;
 
     width:100%;
-    height:100%;
+    height:1px;
 
-    background:rgba(0,0,0,0.94);
+    background:#292724;
+}
+
+.separador{
+    opacity:0.3;
+    font-size:1.2rem;
+}
+
+/* GALERÍA */
+
+.galeria{
+    width:92%;
+    max-width:1600px;
+
+    margin:0 auto;
+    padding-bottom:100px;
+}
+
+/* FOTOGRAFÍAS */
+
+.foto{
+    margin-bottom:130px;
+
+    opacity:0;
+    transform:translateY(25px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.foto.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.numero{
+    font-size:1rem;
+    letter-spacing:0.15em;
+
+    opacity:0.5;
+
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.foto img{
+    display:block;
+
+    width:100%;
+    height:auto;
+
+    aspect-ratio:16/9;
+    object-fit:contain;
+
+    cursor:zoom-in;
+
+    transition:opacity 0.4s ease;
+}
+
+.foto img:hover{
+    opacity:0.94;
+}
+
+/* NAVEGACIÓN INFERIOR */
+
+.navegacion-final{
+    width:92%;
+    max-width:1600px;
+
+    margin:0 auto;
+
+    padding:20px 0 100px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:30px;
+}
+
+.navegacion-final a{
+    color:#292724;
+    text-decoration:none;
+
+    font-size:1.2rem;
+
+    border-bottom:1px solid transparent;
+    padding-bottom:5px;
+
+    transition:0.3s;
+}
+
+.navegacion-final a:hover{
+    border-color:#292724;
+}
+
+/* VISOR FOTOGRÁFICO */
+
+.visor{
+    position:fixed;
+    inset:0;
+
+    width:100%;
+    height:100%;
+    height:100dvh;
+
+    background:rgba(8,8,8,0.97);
 
     display:none;
-
     justify-content:center;
     align-items:center;
 
     z-index:9999;
+
+    opacity:0;
+    transition:opacity 0.35s ease;
 }
 
-.visor img{
+.visor.abierto{
+    display:flex;
+    opacity:1;
+}
 
+#imagenGrande{
     max-width:90vw;
     max-height:85vh;
+    max-height:85dvh;
+
+    width:auto;
+    height:auto;
 
     object-fit:contain;
+
+    transition:opacity 0.2s ease;
 }
+
+/* CERRAR */
 
 #cerrar{
-
     position:absolute;
 
-    top:20px;
-    right:30px;
-
-    color:white;
-
-    font-size:3rem;
-
-    cursor:pointer;
-}
-
-.navegacion{
+    top:25px;
+    right:35px;
 
     background:none;
-
     border:none;
 
-    color:white;
+    color:#ece5da;
 
-    font-size:3rem;
+    font-family:'Alegreya', serif;
+    font-size:2.5rem;
+    font-weight:400;
 
     cursor:pointer;
 
-    padding:20px;
+    opacity:0.6;
+    transition:opacity 0.3s;
+
+    z-index:2;
+}
+
+#cerrar:hover{
+    opacity:1;
+}
+
+/* FLECHAS DEL VISOR */
+
+.navegacion{
+    position:absolute;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:none;
+    border:none;
+
+    color:#ece5da;
+
+    font-family:'Alegreya', serif;
+    font-size:2.5rem;
+
+    cursor:pointer;
+
+    opacity:0.5;
+    transition:opacity 0.3s;
+
+    z-index:2;
 }
 
 .navegacion:hover{
+    opacity:1;
+}
+
+#anterior{
+    left:25px;
+}
+
+#siguiente{
+    right:25px;
+}
+
+/* CONTADOR */
+
+#contador{
+    position:absolute;
+
+    bottom:30px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#ece5da;
+
+    font-size:1rem;
+    letter-spacing:0.15em;
 
     opacity:0.6;
 }
 
-#contador{
+/* MÓVIL */
 
-    position:absolute;
+@media(max-width:768px){
 
-    bottom:30px;
+    header{
+        padding:90px 20px 85px;
+    }
 
-    color:white;
+    h1{
+        font-size:3rem;
+    }
 
-    font-size:1rem;
+    .anio{
+        font-size:1rem;
+    }
 
-    letter-spacing:0.1em;
+    .modos{
+        margin-top:45px;
+        gap:12px;
+    }
 
-    opacity:0.7;
+    .modos a{
+        font-size:0.95rem;
+    }
+
+    .galeria{
+        width:94%;
+    }
+
+    .foto{
+        margin-bottom:75px;
+    }
+
+    .numero{
+        font-size:0.9rem;
+        margin-bottom:12px;
+    }
+
+    .navegacion-final{
+        width:90%;
+        padding-bottom:80px;
+    }
+
+    .navegacion-final a{
+        font-size:1rem;
+    }
+
+    #imagenGrande{
+        max-width:96vw;
+        max-height:80dvh;
+    }
+
+    #anterior{
+        left:8px;
+    }
+
+    #siguiente{
+        right:8px;
+    }
+
+    .navegacion{
+        font-size:2rem;
+        background:rgba(0,0,0,0.25);
+        padding:10px;
+    }
+
+    #cerrar{
+        top:15px;
+        right:20px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:0.01ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .foto{
+        opacity:1;
+        transform:none;
+    }
 }
 
 </style>
@@ -207,218 +444,229 @@ h1{
 
 <header>
 
-<h1>Enero</h1>
+    <h1>Enero</h1>
 
-<div class="intro">
+    <div class="anio">2026</div>
 
-<p>
-Las primeras treinta y una fotografías del Proyecto 365.
-</p>
+    <nav class="modos" aria-label="Modalidades de exploración">
 
-<br>
+        <a class="modo-activo" href="enero.html" aria-current="page">
+            Recorrido cronológico
+        </a>
 
-<p>
-Una exploración de superficies, reflejos, texturas y apariciones surgidas durante el primer mes del año.
-</p>
+        <span class="separador" aria-hidden="true">|</span>
 
-</div>
+        <a href="enero-estadodeexploracion.html">
+            Estado de exploración
+        </a>
 
-<div class="modos">
-
-    <a class="modo-activo" href="enero.html">
-        Recorrido cronológico
-    </a>
-
-    <a href="enero-estadodeexploracion.html">
-        Estado de exploración
-    </a>
-
-</div>
+    </nav>
 
 </header>
 
-<section class="galeria">
 
-<div class="foto">
-<div class="numero">01</div>
-<img src="365/enero/01enero.jpg" alt="01">
-</div>
+<main>
 
-<div class="foto">
-<div class="numero">02</div>
-<img src="365/enero/02enero.jpg" alt="02">
-</div>
+<section class="galeria" aria-label="Fotografías de enero de 2026">
 
-<div class="foto">
-<div class="numero">03</div>
-<img src="365/enero/03enero.jpg" alt="03">
-</div>
+    <div class="foto">
+        <div class="numero">01</div>
+        <img src="365/enero/01enero.jpg" alt="Fotografía del 1 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">04</div>
-<img src="365/enero/04enero.jpg" alt="04">
-</div>
+    <div class="foto">
+        <div class="numero">02</div>
+        <img src="365/enero/02enero.jpg" alt="Fotografía del 2 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">05</div>
-<img src="365/enero/05enero.jpg" alt="05">
-</div>
+    <div class="foto">
+        <div class="numero">03</div>
+        <img src="365/enero/03enero.jpg" alt="Fotografía del 3 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">06</div>
-<img src="365/enero/06enero.jpg" alt="06">
-</div>
+    <div class="foto">
+        <div class="numero">04</div>
+        <img src="365/enero/04enero.jpg" alt="Fotografía del 4 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">07</div>
-<img src="365/enero/07enero.jpg" alt="07">
-</div>
+    <div class="foto">
+        <div class="numero">05</div>
+        <img src="365/enero/05enero.jpg" alt="Fotografía del 5 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">08</div>
-<img src="365/enero/08enero.jpg" alt="08">
-</div>
+    <div class="foto">
+        <div class="numero">06</div>
+        <img src="365/enero/06enero.jpg" alt="Fotografía del 6 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">09</div>
-<img src="365/enero/09enero.jpg" alt="09">
-</div>
+    <div class="foto">
+        <div class="numero">07</div>
+        <img src="365/enero/07enero.jpg" alt="Fotografía del 7 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">10</div>
-<img src="365/enero/10enero.jpg" alt="10">
-</div>
+    <div class="foto">
+        <div class="numero">08</div>
+        <img src="365/enero/08enero.jpg" alt="Fotografía del 8 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">11</div>
-<img src="365/enero/11enero.jpg" alt="11">
-</div>
+    <div class="foto">
+        <div class="numero">09</div>
+        <img src="365/enero/09enero.jpg" alt="Fotografía del 9 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">12</div>
-<img src="365/enero/12enero.jpg" alt="12">
-</div>
+    <div class="foto">
+        <div class="numero">10</div>
+        <img src="365/enero/10enero.jpg" alt="Fotografía del 10 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">13</div>
-<img src="365/enero/13enero.jpg" alt="13">
-</div>
+    <div class="foto">
+        <div class="numero">11</div>
+        <img src="365/enero/11enero.jpg" alt="Fotografía del 11 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">14</div>
-<img src="365/enero/14enero.jpg" alt="14">
-</div>
+    <div class="foto">
+        <div class="numero">12</div>
+        <img src="365/enero/12enero.jpg" alt="Fotografía del 12 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">15</div>
-<img src="365/enero/15enero.jpg" alt="15">
-</div>
+    <div class="foto">
+        <div class="numero">13</div>
+        <img src="365/enero/13enero.jpg" alt="Fotografía del 13 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">16</div>
-<img src="365/enero/16enero.jpg" alt="16">
-</div>
+    <div class="foto">
+        <div class="numero">14</div>
+        <img src="365/enero/14enero.jpg" alt="Fotografía del 14 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">17</div>
-<img src="365/enero/17enero.jpg" alt="17">
-</div>
+    <div class="foto">
+        <div class="numero">15</div>
+        <img src="365/enero/15enero.jpg" alt="Fotografía del 15 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">18</div>
-<img src="365/enero/18enero.jpg" alt="18">
-</div>
+    <div class="foto">
+        <div class="numero">16</div>
+        <img src="365/enero/16enero.jpg" alt="Fotografía del 16 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">19</div>
-<img src="365/enero/19enero.jpg" alt="19">
-</div>
+    <div class="foto">
+        <div class="numero">17</div>
+        <img src="365/enero/17enero.jpg" alt="Fotografía del 17 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">20</div>
-<img src="365/enero/20enero.jpg" alt="20">
-</div>
+    <div class="foto">
+        <div class="numero">18</div>
+        <img src="365/enero/18enero.jpg" alt="Fotografía del 18 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">21</div>
-<img src="365/enero/21enero.jpg" alt="21">
-</div>
+    <div class="foto">
+        <div class="numero">19</div>
+        <img src="365/enero/19enero.jpg" alt="Fotografía del 19 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">22</div>
-<img src="365/enero/22enero.jpg" alt="22">
-</div>
+    <div class="foto">
+        <div class="numero">20</div>
+        <img src="365/enero/20enero.jpg" alt="Fotografía del 20 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">23</div>
-<img src="365/enero/23enero.jpg" alt="23">
-</div>
+    <div class="foto">
+        <div class="numero">21</div>
+        <img src="365/enero/21enero.jpg" alt="Fotografía del 21 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">24</div>
-<img src="365/enero/24enero.jpg" alt="24">
-</div>
+    <div class="foto">
+        <div class="numero">22</div>
+        <img src="365/enero/22enero.jpg" alt="Fotografía del 22 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">25</div>
-<img src="365/enero/25enero.jpg" alt="25">
-</div>
+    <div class="foto">
+        <div class="numero">23</div>
+        <img src="365/enero/23enero.jpg" alt="Fotografía del 23 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">26</div>
-<img src="365/enero/26enero.jpg" alt="26">
-</div>
+    <div class="foto">
+        <div class="numero">24</div>
+        <img src="365/enero/24enero.jpg" alt="Fotografía del 24 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">27</div>
-<img src="365/enero/27enero.jpg" alt="27">
-</div>
+    <div class="foto">
+        <div class="numero">25</div>
+        <img src="365/enero/25enero.jpg" alt="Fotografía del 25 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">28</div>
-<img src="365/enero/28enero.jpg" alt="28">
-</div>
+    <div class="foto">
+        <div class="numero">26</div>
+        <img src="365/enero/26enero.jpg" alt="Fotografía del 26 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">29</div>
-<img src="365/enero/29enero.jpg" alt="29">
-</div>
+    <div class="foto">
+        <div class="numero">27</div>
+        <img src="365/enero/27enero.jpg" alt="Fotografía del 27 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">30</div>
-<img src="365/enero/30enero.jpg" alt="30">
-</div>
+    <div class="foto">
+        <div class="numero">28</div>
+        <img src="365/enero/28enero.jpg" alt="Fotografía del 28 de enero" loading="lazy">
+    </div>
 
-<div class="foto">
-<div class="numero">31</div>
-<img src="365/enero/31enero.jpg" alt="31">
-</div>
+    <div class="foto">
+        <div class="numero">29</div>
+        <img src="365/enero/29enero.jpg" alt="Fotografía del 29 de enero" loading="lazy">
+    </div>
+
+    <div class="foto">
+        <div class="numero">30</div>
+        <img src="365/enero/30enero.jpg" alt="Fotografía del 30 de enero" loading="lazy">
+    </div>
+
+    <div class="foto">
+        <div class="numero">31</div>
+        <img src="365/enero/31enero.jpg" alt="Fotografía del 31 de enero" loading="lazy">
+    </div>
 
 </section>
 
-<div class="volver">
-<a href="portada.html">← Volver</a>
-</div>
 
-<div id="visor" class="visor">
+<nav class="navegacion-final" aria-label="Navegación del proyecto">
 
-    <span id="cerrar">&times;</span>
+    <a href="proyecto365.html">← Proyecto 365</a>
 
-    <button id="anterior" class="navegacion">
+    <a href="febrero.html">Febrero →</a>
+
+</nav>
+
+</main>
+
+
+<!-- VISOR FOTOGRÁFICO -->
+
+<div id="visor" class="visor" role="dialog" aria-modal="true"
+     aria-label="Visor de fotografías" aria-hidden="true">
+
+    <button id="cerrar" aria-label="Cerrar visor" type="button">
+        &times;
+    </button>
+
+    <button id="anterior" class="navegacion"
+            aria-label="Fotografía anterior" type="button">
         ←
     </button>
 
     <img id="imagenGrande" alt="">
 
-    <button id="siguiente" class="navegacion">
+    <button id="siguiente" class="navegacion"
+            aria-label="Fotografía siguiente" type="button">
         →
     </button>
 
-    <div id="contador"></div>
+    <div id="contador" aria-live="polite"></div>
 
 </div>
 
+
 <script>
+
+/* IMÁGENES */
 
 const imagenes = document.querySelectorAll('.galeria img');
 
@@ -427,98 +675,190 @@ const imagenGrande = document.getElementById('imagenGrande');
 const cerrar = document.getElementById('cerrar');
 const contador = document.getElementById('contador');
 
+const botonAnterior = document.getElementById('anterior');
+const botonSiguiente = document.getElementById('siguiente');
+
 let indiceActual = 0;
+let elementoAnterior = null;
+
+
+/* MOSTRAR IMAGEN */
 
 function mostrarImagen(indice){
 
-    indiceActual = indice;
+    indiceActual = (indice + imagenes.length) % imagenes.length;
 
-    imagenGrande.src = imagenes[indice].src;
+    imagenGrande.src = imagenes[indiceActual].src;
+    imagenGrande.alt = imagenes[indiceActual].alt;
 
     contador.textContent =
-        (indice + 1) + " / " + imagenes.length;
+        String(indiceActual + 1).padStart(2, '0') +
+        " / " +
+        String(imagenes.length).padStart(2, '0');
 
-    visor.style.display = "flex";
 }
+
+
+/* ABRIR VISOR */
+
+function abrirVisor(indice){
+
+    elementoAnterior = document.activeElement;
+
+    mostrarImagen(indice);
+
+    visor.classList.add('abierto');
+    visor.setAttribute('aria-hidden', 'false');
+
+    document.body.style.overflow = 'hidden';
+
+    cerrar.focus();
+
+}
+
+
+/* CERRAR VISOR */
+
+function cerrarVisor(){
+
+    visor.classList.remove('abierto');
+    visor.setAttribute('aria-hidden', 'true');
+
+    document.body.style.overflow = '';
+
+    if(elementoAnterior){
+        elementoAnterior.focus();
+    }
+
+}
+
+
+/* NAVEGACIÓN */
+
+function siguiente(){
+    mostrarImagen(indiceActual + 1);
+}
+
+function anterior(){
+    mostrarImagen(indiceActual - 1);
+}
+
+
+/* EVENTOS DE IMÁGENES */
 
 imagenes.forEach((img, indice) => {
 
-    img.addEventListener('click', () => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Ampliar ' + img.alt);
 
-        mostrarImagen(indice);
+    img.addEventListener('click', () => {
+        abrirVisor(indice);
+    });
+
+    img.addEventListener('keydown', (e) => {
+
+        if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            abrirVisor(indice);
+        }
 
     });
 
 });
 
-function siguiente(){
 
-    indiceActual++;
+botonSiguiente.addEventListener('click', siguiente);
+botonAnterior.addEventListener('click', anterior);
+cerrar.addEventListener('click', cerrarVisor);
 
-    if(indiceActual >= imagenes.length){
 
-        indiceActual = 0;
-
-    }
-
-    mostrarImagen(indiceActual);
-}
-
-function anterior(){
-
-    indiceActual--;
-
-    if(indiceActual < 0){
-
-        indiceActual = imagenes.length - 1;
-
-    }
-
-    mostrarImagen(indiceActual);
-}
-
-document.getElementById('siguiente')
-.addEventListener('click', siguiente);
-
-document.getElementById('anterior')
-.addEventListener('click', anterior);
-
-cerrar.addEventListener('click', () => {
-
-    visor.style.display = "none";
-
-});
+/* CERRAR AL PULSAR EL FONDO */
 
 visor.addEventListener('click', (e) => {
 
     if(e.target === visor){
-
-        visor.style.display = "none";
-
+        cerrarVisor();
     }
 
 });
+
+
+/* TECLADO */
 
 document.addEventListener('keydown', (e) => {
 
-    if(visor.style.display !== "flex") return;
+    if(!visor.classList.contains('abierto')) return;
 
-    if(e.key === "Escape"){
-
-        visor.style.display = "none";
+    if(e.key === 'Escape'){
+        cerrarVisor();
     }
 
-    if(e.key === "ArrowRight"){
-
+    if(e.key === 'ArrowRight'){
         siguiente();
     }
 
-    if(e.key === "ArrowLeft"){
-
+    if(e.key === 'ArrowLeft'){
         anterior();
     }
 
+    if(e.key === 'Tab'){
+
+        const controles = [
+            cerrar,
+            botonAnterior,
+            botonSiguiente
+        ];
+
+        const primero = controles[0];
+        const ultimo = controles[controles.length - 1];
+
+        if(e.shiftKey && document.activeElement === primero){
+            e.preventDefault();
+            ultimo.focus();
+        }
+
+        else if(!e.shiftKey && document.activeElement === ultimo){
+            e.preventDefault();
+            primero.focus();
+        }
+
+    }
+
 });
+
+
+/* APARICIÓN SUAVE DE LAS FOTOGRAFÍAS */
+
+const fotos = document.querySelectorAll('.foto');
+
+if('IntersectionObserver' in window){
+
+    const observador = new IntersectionObserver((entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if(entrada.isIntersecting){
+
+                entrada.target.classList.add('visible');
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    }, {
+        threshold:0.08,
+        rootMargin:"0px 0px 100px 0px"
+    });
+
+    fotos.forEach(foto => observador.observe(foto));
+
+}else{
+
+    fotos.forEach(foto => foto.classList.add('visible'));
+
+}
 
 </script>
 
