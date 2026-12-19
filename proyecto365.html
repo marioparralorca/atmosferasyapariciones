@@ -80,13 +80,18 @@ body{
 /* TITULO */
 
 .titulo{
-    margin-bottom:60px;
-    z-index:30;
+    flex-shrink:0;
+
+    margin-bottom:35px;
+    
     font-family:'Cinzel', serif;
     font-weight:400;
     color:#ece5da;
+    
     font-size:3.8rem;
+    line-height:1.2;
     letter-spacing:0.03em;
+    
     opacity:0;
     animation:aparecerTitulo 6s ease forwards;
 }
@@ -113,6 +118,7 @@ body{
     left:0;
 
     width:530px;
+    max-width:100%;
 
     height:calc(100% - 130px);
 
@@ -121,13 +127,13 @@ body{
 
     display:flex;
     flex-direction:column;
-
-    justify-content:center;
-
-    padding:70px;
+    justify-content:flex-start;
+    
+    padding:45px 70px 30px;
+    
+    overflow:hidden;
 
     opacity:0;
-
     animation:aparecerPanel 6s ease forwards;
     animation-delay:1.5s;
 
@@ -135,18 +141,30 @@ body{
 }
 
 .texto{
-    position:static;
     width:100%;
-    color:#ece5da;
-    font-size:1.1rem;
-    line-height:1.6;
-    opacity:0.9;
-    z-index:30;
+
+    flex:1;
+    min-height:0;
     
+    color:#ece5da;
+    
+    font-size:1.25rem;
+    line-height:1.7;
+
+    opacity:0.9;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding-right:12px;
+    padding-bottom:20px;
+
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,0.20) transparent; 
 }
 
 .texto p {
-    margin: 0 0 0.7rem 0;
+    margin: 0 0 1.5rem 0;
 }
 
 .texto p:last-child {
@@ -253,27 +271,25 @@ body{
 
     .panel{
         width:100%;
-        height:auto;
-        padding-bottom:20px;
+        height:calc(100% - 130px);
+
+        padding:55px 30px 25px;
     }
 
     .titulo{
-        left:30px;
-        top:70px;
         font-size:2rem;
+        margin-bottom:25px;
     }
 
     .texto{
+        position:static;
 
-        position:absolute;
+        width:100%;
 
-        left:30px;
-        top:130px;
+        font-size:1.1rem;
+        line-height:1.65;
 
-        width:80%;
-
-        font-size:1.05rem;
-        line-height:1.6;
+        padding-right:10px;
     }
 
     .banda-meses{
