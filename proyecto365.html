@@ -271,6 +271,14 @@ body{
     transform:scale(1.15);
 }
 
+.mes-corto{
+    display:none;
+}
+
+.mes-completo{
+    display:inline;
+}
+
 /* MOVIL */
 
 /* MÓVIL VERTICAL */
@@ -329,7 +337,7 @@ body{
 
         width:100%;
 
-        font-size:1.1rem;
+        font-size:1rem;
         line-height:1.7;
 
         padding-left:15px;
@@ -386,8 +394,8 @@ body{
     /* CÍRCULOS */
 
     .meses a{
-        width:62px;
-        height:62px;
+        width:60px;
+        height:60px;
 
         flex-shrink:0;
 
@@ -399,7 +407,15 @@ body{
         padding:3px;
     }
 
+    .mes-completo{
+        display:none;
+    }
+
+    .mes-corto{
+        display:inline;
+    }
 }
+
 
 </style>
 
@@ -445,18 +461,42 @@ body{
 
         <div class="meses">
 
-            <a href="enero.html">Enero</a>
-            <a href="febrero.html">Febrero</a>
-            <a href="marzo.html">Marzo</a>
-            <a href="abril.html">Abril</a>  
-            <a href="mayo.html">Mayo</a>
-            <a href="junio.html">Junio</a>
-            <a href="julio.html">Julio</a>
-            <a href="agosto.html">Agosto</a>
-            <a href="septiembre.html">Septiembre</a>
-            <a href="octubre.html">Octubre</a>
-            <a href="noviembre.html">Noviembre</a>
-            <a href="diciembre.html">Diciembre</a>
+            <a href="enero.html">
+                <span class="mes-completo">Enero</span>
+                <span class="mes-corto">Ene</span>
+            <a href="febrero.html">
+                <span class="mes-completo">Febrero</span>
+                <span class="mes-corto">Feb</span>
+            <a href="marzo.html">
+                <span class="mes-completo">Marzo</span>
+                <span class="mes-corto">Mar</span>
+            <a href="abril.html">
+                <span class="mes-completo">Abril</span>
+                <span class="mes-corto">Abr</span>  
+            <a href="mayo.html">
+                <span class="mes-completo">Mayo</span>
+                <span class="mes-corto">May</span>
+            <a href="junio.html">
+                <span class="mes-completo">Junio</span>
+                <span class="mes-corto">Jun</span>
+            <a href="julio.html">
+                <span class="mes-completo">Julio</span>
+                <span class="mes-corto">Jul</span>
+            <a href="agosto.html">
+                <span class="mes-completo">Agosto</span>
+                <span class="mes-corto">Ago</span>
+            <a href="septiembre.html">
+                <span class="mes-completo">Septiembre</span>
+                <span class="mes-corto">Sep</span>
+            <a href="octubre.html">
+                <span class="mes-completo">Octubre</span>
+                <span class="mes-corto">Oct</span>
+            <a href="noviembre.html">
+                <span class="mes-completo">Noviembre</span>
+                <span class="mes-corto">Nov</span>
+            <a href="diciembre.html">
+                <span class="mes-completo">Diciembre</span>
+                <span class="mes-corto">Dic</span>
 
         </div>
 
