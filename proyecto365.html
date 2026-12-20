@@ -539,6 +539,36 @@ body{
     }
 }
 
+/* APARICIÓN SUAVE DE LOS MESES EN MÓVIL */
+
+@media (max-width:768px) and (orientation:portrait),
+       (orientation:landscape) and (max-height:600px){
+
+    .meses a{
+        opacity:0;
+        transform:translateY(12px);
+
+        transition:
+            opacity 1.4s ease,
+            transform 1.4s ease;
+    }
+
+    .meses.visible a{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    .meses.visible a:hover{
+        transform:translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    .meses a{
+        transition:none;
+    }
+}
+
 
 </style>
 
@@ -626,6 +656,41 @@ body{
     </div>
 
 </section>
+
+<script>
+const meses = document.querySelector('.meses');
+
+const esMovil = window.matchMedia(
+    '(max-width:768px) and (orientation:portrait), (orientation:landscape) and (max-height:600px)'
+);
+
+if(esMovil.matches && 'IntersectionObserver' in window){
+
+    const observadorMeses = new IntersectionObserver((entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if(entrada.isIntersecting){
+
+                meses.classList.add('visible');
+                observadorMeses.disconnect();
+
+            }
+
+        });
+
+    }, {
+        threshold:0.15
+    });
+
+    observadorMeses.observe(meses);
+
+}else{
+
+    meses.classList.add('visible');
+
+}
+</script>
 
 </body>
 
