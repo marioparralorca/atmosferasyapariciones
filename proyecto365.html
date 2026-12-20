@@ -417,6 +417,107 @@ body{
     }
 }
 
+/* MÓVIL HORIZONTAL */
+
+@media (orientation:landscape) and (max-height:600px){
+
+    .hero{
+        height:100dvh;
+    }
+
+    .volver{
+        left:18px;
+        top:15px;
+    }
+
+    /* PANEL IZQUIERDO */
+
+    .panel{
+        width:42%;
+        max-width:none;
+
+        height:calc(100% - 85px);
+
+        padding:45px 25px 15px;
+
+        justify-content:flex-start;
+        overflow:hidden;
+    }
+
+    /* TÍTULO */
+
+    .titulo{
+        font-size:1.7rem;
+        line-height:1.2;
+
+        padding-left:10px;
+        margin-bottom:18px;
+
+        white-space:nowrap;
+    }
+
+    /* TEXTO */
+
+    .texto{
+        flex:1;
+        min-height:0;
+
+        font-size:0.9rem;
+        line-height:1.5;
+
+        padding-left:10px;
+        padding-right:5px;
+        padding-bottom:15px;
+
+        overflow-y:auto;
+        overflow-x:hidden;
+    }
+
+    .texto p{
+        margin-bottom:1.2rem;
+    }
+
+    /* BANDA INFERIOR */
+
+    .banda-meses{
+        height:85px;
+        padding:10px 20px;
+
+        display:flex;
+        align-items:center;
+
+        overflow-x:auto;
+        overflow-y:hidden;
+
+        scrollbar-width:thin;
+        scrollbar-color:rgba(255,255,255,0.2) transparent;
+    }
+
+    /* MESES */
+
+    .meses{
+        display:flex;
+        flex-wrap:nowrap;
+
+        width:max-content;
+        min-width:100%;
+
+        justify-content:flex-start;
+        align-items:center;
+
+        gap:15px;
+    }
+
+    .meses a{
+        flex:0 0 58px;
+
+        width:58px;
+        height:58px;
+
+        font-size:0.75rem;
+    }
+
+}
 
 </style>
 
