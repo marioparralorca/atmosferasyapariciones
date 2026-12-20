@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Psicoterapia | Mario Parra Lorca</title>
+
+<meta name="description"
+content="Psicoterapia humanista existencial con Mario Parra Lorca. Atención psicológica a niñas, niños, adolescentes y personas adultas.">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#ede8df;
+    color:#2b2b2b;
+    font-family:'Alegreya', serif;
+    line-height:1.9;
+}
+
+/* CONTENEDOR */
+
+.contenedor{
+    width:min(900px,90%);
+    margin:0 auto 120px;
+}
+
+/* REGRESAR */
+
+.volver{
+    position:fixed;
+    left:32px;
+    top:30px;
+
+    color:#8a8278;
+    text-decoration:none;
+    font-size:0.9rem;
+
+    opacity:0.35;
+    transition:opacity 0.3s;
+
+    z-index:9999;
+}
+
+.volver:hover{
+    opacity:0.8;
+}
+
+/* FRANJA FOTOGRÁFICA */
+
+.franja-foto{
+    position:relative;
+
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+
+    margin-bottom:100px;
+
+    overflow:hidden;
+}
+
+.franja-foto img{
+    display:block;
+    width:100%;
+    height:auto;
+
+    opacity:0;
+
+    animation:aparecerBanda 8s ease forwards;
+}
+
+@keyframes aparecerBanda{
+
+    from{
+        opacity:0;
+        filter:blur(4px);
+    }
+
+    to{
+        opacity:1;
+        filter:blur(0);
+    }
+
+}
+
+/* TÍTULO SOBRE LA FOTOGRAFÍA */
+
+.franja-foto h1{
+    position:absolute;
+
+    left:44.55%;
+    top:71%;
+
+    transform:translate(-50%,-50%);
+
+    color:#f5f1ea;
+
+    font-family:'Cinzel', serif;
+    font-size:3.6rem;
+    font-weight:400;
+
+    letter-spacing:0.04em;
+
+    text-shadow:0 0 20px rgba(0,0,0,0.45);
+
+    z-index:2;
+}
+
+/* CONTENIDO */
+
+.contenido{
+    font-size:1.3rem;
+    line-height:1.9;
+}
+
+.contenido p{
+    margin-bottom:2.4rem;
+}
+
+/* SUBTÍTULOS */
+
+.contenido h2{
+    font-family:'Cinzel', serif;
+
+    font-size:1.65rem;
+    font-weight:400;
+
+    letter-spacing:0.035em;
+    line-height:1.5;
+
+    margin-top:110px;
+    margin-bottom:40px;
+}
+
+/* SEPARACIÓN ENTRE SECCIONES */
+
+.seccion{
+    margin-bottom:80px;
+}
+
+/* CONTACTO */
+
+.contacto{
+    margin-top:100px;
+    padding-top:50px;
+
+    border-top:1px solid rgba(43,43,43,0.18);
+}
+
+.contacto h2{
+    margin-top:0;
+}
+
+.enlace-contacto{
+    display:inline-block;
+
+    margin-top:15px;
+    padding-bottom:5px;
+
+    color:#2b2b2b;
+    text-decoration:none;
+
+    border-bottom:1px solid rgba(43,43,43,0.45);
+
+    font-size:1.15rem;
+
+    transition:
+        opacity 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.enlace-contacto:hover{
+    opacity:0.6;
+    border-color:#2b2b2b;
+}
+
+/* CIERRE */
+
+.cierre{
+    margin-top:130px;
+
+    font-size:1.1rem;
+    line-height:1.9;
+
+    opacity:0.75;
+}
+
+/* MÓVIL */
+
+@media(max-width:768px){
+
+    .franja-foto{
+        height:140px;
+        margin-bottom:65px;
+    }
+
+    .franja-foto img{
+        width:100%;
+        height:100%;
+
+        object-fit:cover;
+        object-position:center;
+    }
+
+    .franja-foto h1{
+        left:auto;
+        right:5%;
+        top:70%;
+
+        transform:translateY(-50%);
+
+        font-size:1.5rem;
+        text-align:right;
+
+        white-space:nowrap;
+    }
+
+    .contenedor{
+        width:90%;
+        margin-bottom:80px;
+    }
+
+    .contenido{
+        font-size:1.05rem;
+        line-height:1.85;
+    }
+
+    .contenido p{
+        margin-bottom:1.8rem;
+    }
+
+    .contenido h2{
+        font-size:1.3rem;
+
+        margin-top:75px;
+        margin-bottom:30px;
+    }
+
+    .seccion{
+        margin-bottom:50px;
+    }
+
+    .contacto{
+        margin-top:70px;
+        padding-top:35px;
+    }
+
+    .cierre{
+        margin-top:90px;
+        font-size:1rem;
+    }
+
+    .volver{
+        top:12px;
+        left:12px;
+    }
+
+    .enlace-contacto{
+        font-size:1.05rem;
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:0.01ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .franja-foto img{
+        opacity:1;
+        filter:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a class="volver" href="portada.html" aria-label="Volver a la portada">
+    ←
+</a>
+
+<main class="contenedor">
+
+    <!-- FOTOGRAFÍA DE CABECERA -->
+
+    <div class="franja-foto">
+
+        <img src="foto-acercade.jpg" alt="">
+
+        <h1>Psicoterapia</h1>
+
+    </div>
+
+
+    <div class="contenido">
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="seccion">
+
+            <p>
+                La psicoterapia es, ante todo, un espacio de encuentro. Una oportunidad para detenernos, conversar y prestar atención a aquello que nos ocurre, a las formas en que hemos aprendido a vivir y a las posibilidades que todavía no alcanzamos a reconocer.
+            </p>
+
+            <p>
+                Comprendo el sufrimiento humano como una experiencia que no puede separarse de nuestras historias, relaciones y condiciones de vida. No somos seres aislados. Habitamos un mundo compartido que nos afecta y sobre el que también podemos actuar.
+            </p>
+
+            <p>
+                Desde una orientación humanista existencial, mi trabajo busca acompañar procesos de exploración y comprensión de la experiencia personal. Me interesan especialmente la atención consciente, la fragilidad de nuestras perspectivas y las posibilidades de transformación que pueden surgir del encuentro terapéutico.
+            </p>
+
+            <p>
+                Comprender una experiencia humana requiere algo más que identificar síntomas. Requiere atención, escucha y tiempo para explorar cómo una persona habita su vida, sus relaciones y su mundo.
+            </p>
+
+            <p>
+                No siempre se trata de encontrar respuestas inmediatas. A veces necesitamos tiempo para formular otras preguntas, reconocer aquello que hemos dejado de atender o descubrir nuevas maneras de relacionarnos con nosotros mismos, con otras personas y con el mundo.
+            </p>
+
+        </section>
+
+
+        <!-- SOBRE MI PRÁCTICA -->
+
+        <section class="seccion">
+
+            <h2>Sobre mi práctica</h2>
+
+            <p>
+                Soy Mario Parra Lorca, psicólogo titulado de la Universidad de Santiago de Chile (2013), psicoterapeuta humanista existencial y máster en Filosofía para los Retos Contemporáneos por la Universitat Oberta de Catalunya.
+            </p>
+
+            <p>
+                Durante más de trece años he desarrollado mi trayectoria profesional principalmente en salud pública y salud mental comunitaria, combinando la práctica clínica con experiencias de dirección, gestión institucional y trabajo territorial.
+            </p>
+
+            <p>
+                Actualmente trabajo como psicólogo clínico en atención primaria de salud y mantengo una práctica psicoterapéutica particular.
+            </p>
+
+            <p>
+                Mi formación y experiencia incluyen psicoterapia individual, familiar y grupal, intervención en crisis y enfoques experienciales y corporales.
+            </p>
+
+        </section>
+
+
+        <!-- ATENCIÓN PSICOLÓGICA -->
+
+        <section class="seccion">
+
+            <h2>Atención psicológica</h2>
+
+            <p>
+                Realizo atención psicológica particular a niñas, niños, adolescentes y personas adultas.
+            </p>
+
+            <p>
+                Si estás considerando iniciar un proceso terapéutico, podemos conversar sobre aquello que te trae a consultar y explorar conjuntamente las posibilidades de trabajo.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+
+        <section class="contacto">
+
+            <h2>Contacto</h2>
+
+            <p>
+                Si deseas consultar por atención psicológica o conocer más sobre mi práctica profesional, puedes visitar mi perfil en Doctoralia.
+            </p>
+
+            <a
+                class="enlace-contacto"
+                href="https://www.doctoralia.cl/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visitar Doctoralia ↗
+            </a>
+
+        </section>
+
+
+        <!-- CIERRE -->
+
+        <div class="cierre">
+
+            <p>
+                Gracias por llegar hasta aquí.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
