@@ -138,6 +138,22 @@ body{
     margin-bottom:2.4rem;
 }
 
+.modalidades{
+    list-style-type:disc;
+    padding-left:30px;
+    margin:0 0 2.4rem 0;
+}
+
+.modalidades li{
+    padding-left:8px;
+    margin-bottom:12px;
+    line-height:1.8;
+}
+
+.modalidades strong{
+    font-weight:500;
+}
+
 /* SUBTÍTULOS */
 
 .contenido h2{
@@ -172,27 +188,31 @@ body{
     margin-top:0;
 }
 
+.enlaces-contacto{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    align-items:center;
+}
+
 .enlace-contacto{
     display:inline-block;
-
-    margin-top:15px;
-    padding-bottom:5px;
-
     color:#2b2b2b;
     text-decoration:none;
 
+    font-size:1.15rem;
+    padding-bottom:5px;
+
     border-bottom:1px solid rgba(43,43,43,0.45);
 
-    font-size:1.15rem;
-
     transition:
-        opacity 0.3s ease,
+        color 0.3s ease,
         border-color 0.3s ease;
 }
 
 .enlace-contacto:hover{
-    opacity:0.6;
-    border-color:#2b2b2b;
+    color:#4e5ea6;
+    border-color:#4e5ea6;
 }
 
 /* CIERRE */
@@ -391,14 +411,19 @@ body{
                 Realizo atención psicológica particular a niñas, niños, adolescentes y personas adultas.
             </p>
 
-             <p>
+            <p>
                 Actualmente ofrezco dos modalidades de atención:
             </p>
 
-             <p>
-                -  Por videollamada: $35.000 por sesión.
-                -  A domicilio: desde $45.000 por sesión.
-            </p>
+            <ul class="modalidades">
+                <li>
+                    <strong>Por videollamada:</strong> $35.000 por sesión.
+                </li>
+
+                <li>
+                    <strong>A domicilio:</strong> desde $45.000 por sesión.
+                </li>
+            </ul>
 
             <p>
                 Si estás considerando iniciar un proceso terapéutico, podemos conversar sobre aquello que te trae a consultar y explorar conjuntamente las posibilidades de trabajo.
@@ -417,15 +442,16 @@ body{
                 Si deseas consultar por atención psicológica, solicitar una hora o conocer más sobre mi práctica profesional, puedes escribirme directamente por correo electrónico o WhatsApp.
             </p>
 
-            <a
-                class="enlace-contacto"
-                href="https://www.doctoralia.cl/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Visitar Doctoralia ↗
-            </a>
+            <div class="enlaces-contacto">
 
+                <a
+                    class="enlace-contacto"
+                    href="mailto:mario.parralorca@gmail.com">
+                    Correo electrónico ↗
+                </a>
+
+            </div>
+    
         </section>
 
 
