@@ -421,8 +421,14 @@ body{
 
 @media (orientation:landscape) and (max-height:600px){
 
+    body{
+        overflow-x:hidden;
+        overflow-y:auto;
+    }
+
     .hero{
-        height:100dvh;
+        height:150dvh;
+        min-height:650px;
     }
 
     .volver{
@@ -467,7 +473,7 @@ body{
 
         padding-left:10px;
         padding-right:5px;
-        padding-bottom:15px;
+        padding-bottom:20px;
 
         overflow-y:auto;
         overflow-x:hidden;
@@ -480,7 +486,7 @@ body{
     /* BANDA INFERIOR */
 
     .banda-meses{
-        height:85px;
+        height:60px;
         padding:10px 20px;
 
         display:flex;
