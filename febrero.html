@@ -264,6 +264,11 @@ h1{
     transition:opacity 0.2s ease;
 }
 
+.visor:fullscreen #imagenGrande{
+    max-width:100vw;
+    max-height:100dvh;
+}
+
 /* CERRAR */
 
 #cerrar{
@@ -334,18 +339,22 @@ h1{
 #contador{
     position:absolute;
 
-    bottom:30px;
-    left:50%;
+    bottom:25px;
+    left:25px;
 
-    transform:translateX(-50%);
+    transform:none;
 
     color:#ece5da;
 
-    font-size:1rem;
+    font-size:0.95rem;
     letter-spacing:0.15em;
 
-    opacity:0.6;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    opacity:0.8;
+
+    z-index:2;
 }
+
 
 /* MÓVIL */
 
@@ -395,8 +404,11 @@ h1{
     }
 
     #imagenGrande{
-        max-width:96vw;
-        max-height:80dvh;
+        max-width:100vw;
+        max-height:100dvh;
+        width:auto;
+        height:auto;
+        object-fit:contain;
     }
 
     #anterior{
@@ -416,6 +428,10 @@ h1{
     #cerrar{
         top:15px;
         right:20px;
+    }
+
+    #contador{
+        font-size:0.75rem;
     }
 }
 
@@ -690,7 +706,7 @@ function mostrarImagen(indice){
 
 /* ABRIR VISOR */
 
-function abrirVisor(indice){
+async function abrirVisor(indice){
 
     elementoAnterior = document.activeElement;
 
@@ -703,23 +719,72 @@ function abrirVisor(indice){
 
     cerrar.focus();
 
+    // Intentar pantalla completa
+    try {
+
+        if (visor.requestFullscreen && !document.fullscreenElement) {
+            await visor.requestFullscreen();
+        }
+
+        // Intentar orientación horizontal
+        if (
+            document.fullscreenElement &&
+            screen.orientation &&
+            screen.orientation.lock
+        ) {
+            await screen.orientation.lock('landscape');
+        }
+
+    } catch (error) {
+
+        console.log('Pantalla completa u orientación no disponible:', error);
+
+    }
+
 }
 
 
 /* CERRAR VISOR */
 
-function cerrarVisor(){
+async function cerrarVisor(){
 
     visor.classList.remove('abierto');
     visor.setAttribute('aria-hidden', 'true');
 
     document.body.style.overflow = '';
 
+    try {
+
+        if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+        }
+
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        }
+
+    } catch (error) {
+
+        console.log('No se pudo restaurar la pantalla:', error);
+
+    }
+
     if(elementoAnterior){
         elementoAnterior.focus();
     }
 
 }
+
+document.addEventListener('fullscreenchange', () => {
+
+    if (!document.fullscreenElement &&
+        visor.classList.contains('abierto')) {
+
+        cerrarVisor();
+
+    }
+
+});
 
 
 /* NAVEGACIÓN */
