@@ -12,6 +12,8 @@ content="Mario Parra Lorca. Psicólogo, máster en filosofía, fotógrafo y escr
 
 <title>Mario Parra Lorca</title>
 
+<link rel="canonical" href="https://atmosferasyapariciones.cl/acercademario">
+
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,12 +54,6 @@ body{
 
 .contenido p{
     margin-bottom:2.4rem;
-}
-
-.posdata{
-    margin-top:120px;
-    font-size:1rem;
-    opacity:0.75;
 }
 
 .volver{
@@ -210,6 +206,15 @@ body{
 
 }
 
+@media (prefers-reduced-motion: reduce){
+    .franja-foto img,
+    .autorretrato img{
+        animation:none;
+        opacity:1;
+        filter:none;
+    }
+}
+
 </style>
 
 </head>
@@ -218,8 +223,8 @@ body{
 
 <div class="contenedor">
 
-<a class="volver" href="portada.html">
-←
+<a class="volver" href="portada.html" aria-label="Volver a la portada">
+    ←
 </a>
 
 <div class="franja-foto">
@@ -259,7 +264,7 @@ Durante mucho tiempo observé. Tal vez demasiado.
 
 <div class="autorretrato">
 
-    <img src="foto-acercademario.jpg" alt="">
+    <img src="foto-acercademario.jpg" alt="Autorretrato fotográfico de Mario Parra Lorca">
 
 </div>
 
@@ -315,10 +320,6 @@ Más que ofrecer respuestas, este espacio busca acompañar. Necesitamos encontra
 <p class="despedida">
 Gracias por aparecer, por habitar esta atmósfera.
 </p>
-
-<div class="posdata">
-
-</div>
 
 </div>
 
