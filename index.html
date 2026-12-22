@@ -11,6 +11,8 @@
 
 <meta name="description" content="De atmósferas y apariciones es un espacio personal de Mario Parra Lorca que reúne fotografía, escritura y otras exploraciones. Una invitación a observar, imaginar e interrogar nuestra experiencia del mundo.">
 
+<link rel="canonical" href="https://atmosferasyapariciones.cl/">
+    
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +190,13 @@ body{
         background-position-y:35%;
     }
 
+@media (prefers-reduced-motion: reduce){
+    #frase,
+    .boton{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
 }
     
 </style>
@@ -200,7 +209,7 @@ body{
 
 <div class="contenedor">
 
-    <div id="frase"></div>
+    <h1 id="frase"></h1>
 
     <a class="boton" href="portada.html">
         Entrar
