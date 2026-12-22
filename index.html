@@ -87,6 +87,18 @@ body{
     background:rgba(255,255,255,0.04);
 }
 
+.titulo-oculto{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+}
+
 .fondo{
     position:fixed;
     inset:0;
@@ -210,8 +222,10 @@ body{
 
 <div class="contenedor">
 
-    <h1 id="frase"></h1>
+    <h1 class="titulo-oculto">De atmósferas y apariciones</h1>
 
+    <div id="frase"></div>
+    
     <a class="boton" href="portada.html">
         Entrar
     </a>
