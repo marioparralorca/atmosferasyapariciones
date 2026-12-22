@@ -12,6 +12,8 @@ content="De atmósferas y apariciones. Fotografía, escritura, filosofía, psico
 
 <title>De atmósferas y apariciones</title>
 
+<link rel="canonical" href="https://atmosferasyapariciones.cl/portada">
+
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,7 +455,16 @@ nav a:hover{
         line-height:1.1;
     }
 }
-    
+
+@media (prefers-reduced-motion: reduce){
+    .hero img,
+    .overlay h1{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
+}
+
 </style>
 
 </head>
@@ -521,7 +532,7 @@ nav a:hover{
 
 <section class="hero">
 
-    <img src="foto-portada.jpg" alt="Por">
+    <img src="foto-portada.jpg" alt="">
 
     <div class="overlay">
 
