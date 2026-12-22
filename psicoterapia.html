@@ -191,16 +191,20 @@ body{
 .enlaces-contacto{
     display:flex;
     flex-wrap:wrap;
-    gap:30px;
     align-items:center;
+    gap:35px;
 }
 
 .enlace-contacto{
-    display:inline-block;
+    display:inline-grid;
+    align-items:center;
+
     color:#2b2b2b;
     text-decoration:none;
 
     font-size:1.15rem;
+    line-height:1.5;
+
     padding-bottom:5px;
 
     border-bottom:1px solid rgba(43,43,43,0.45);
@@ -210,9 +214,34 @@ body{
         border-color 0.3s ease;
 }
 
-.enlace-contacto:hover{
+.etiqueta-contacto,
+.dato-contacto{
+    grid-area:1 / 1;
+    transition:opacity 0.35s ease;
+}
+
+.etiqueta-contacto{
+    opacity:1;
+}
+
+.dato-contacto{
+    opacity:0;
+}
+
+.enlace-contacto:hover,
+.enlace-contacto:focus-visible{
     color:#4e5ea6;
     border-color:#4e5ea6;
+}
+
+.enlace-contacto:hover .etiqueta-contacto,
+.enlace-contacto:focus-visible .etiqueta-contacto{
+    opacity:0;
+}
+
+.enlace-contacto:hover .dato-contacto,
+.enlace-contacto:focus-visible .dato-contacto{
+    opacity:1;
 }
 
 /* CIERRE */
@@ -296,8 +325,22 @@ body{
         left:12px;
     }
 
+    enlaces-contacto{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:25px;
+    }
+
     .enlace-contacto{
-        font-size:1.05rem;
+        font-size:1rem;
+    }
+
+    .etiqueta-contacto{
+        display:none;
+    }
+
+    .dato-contacto{
+        opacity:1; 
     }
 
 }
@@ -448,10 +491,24 @@ body{
                     class="enlace-contacto"
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=mario.parralorca@gmail.com"
                     target="_blank"
-                    rel="noopener noreferrer">
-                    Correo electrónico ↗
+                    rel="noopener noreferrer"
+                    aria-label="Enviar correo a mario.parralorca@gmail.com"
+                >
+                    <span class="etiqueta-contacto">Correo electrónico ↗</span>
+                    <span class="dato-contacto">mario.parralorca@gmail.com ↗</span>
                 </a>
 
+                <a
+                    class="enlace-contacto"
+                    href="https://wa.me/56981344709"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Contactar por WhatsApp al +56 9 8134 4709"
+                >
+                    <span class="etiqueta-contacto">WhatsApp ↗</span>
+                    <span class="dato-contacto">+56 9 8134 4709 ↗</span>
+                </a>
+    
             </div>
     
         </section>
