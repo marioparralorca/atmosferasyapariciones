@@ -269,7 +269,7 @@ body{
         height:100%;
 
         object-fit:cover;
-        object-position:center;
+        object-position:calc(50% + 50px) center;
     }
 
     .franja-foto h1{
@@ -341,6 +341,14 @@ body{
 
     .dato-contacto{
         opacity:1; 
+    }
+
+}
+
+@media (orientation:landscape){
+
+    .franja-foto img{
+        object-position:left center;
     }
 
 }
