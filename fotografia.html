@@ -8,6 +8,10 @@
 
 <title>Fotografía | De atmósferas y apariciones</title>
 
+<link rel="canonical" href="https://atmosferasyapariciones.cl/fotografia">
+
+<meta name="description" content="Fotografía de Mario Parra Lorca en De atmósferas y apariciones. Proyecto 365, Umbral, Viajes, Quilicura y Archivos desparramados: distintas exploraciones de la imagen y la experiencia.">
+
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +230,24 @@ body{
     opacity:.9;
 }
 
+.menu a:focus-visible,
+.volver:focus-visible{
+    outline:2px solid #4e5ea6;
+    outline-offset:5px;
+    opacity:1;
+}
+
+@media (prefers-reduced-motion: reduce){
+
+    .hero img,
+    .panel,
+    .overlay h1{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
+
+}
 
 </style>
 
@@ -233,7 +255,7 @@ body{
 
 <body>
 
-<a class="volver" href="portada.html">←</a>
+<a class="volver" href="portada.html" aria-label="Volver a la portada">←</a>
 
 <section class="hero">
 
@@ -259,10 +281,11 @@ body{
             Archivos desparramados
         </a>
 
-    </div>
+    </div> <!-- menu -->
 
-</div>
+    </div> <!-- panel -->
 
+</div> <!-- overlay -->
 
 </section>
 
