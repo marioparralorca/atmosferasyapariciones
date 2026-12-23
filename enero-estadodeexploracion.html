@@ -835,6 +835,25 @@ function orientarEjes(x,y){
 
 }
 
+// REINICIAR LA REFERENCIA AL GIRAR EL TELÉFONO
+
+screen.orientation?.addEventListener('change',()=>{
+
+    orientacionInicial=null;
+
+    ultimaInclinacionX=0;
+    ultimaInclinacionY=0;
+
+    aceleracionAnterior=null;
+
+    ultimoImpulsoOrientacion=0;
+    ultimoImpulsoMovimiento=0;
+
+});
+
+
+// LIMITAR LA FUERZA ACUMULADA
+
 function limitarImpulso(item,maximo=260){
 
     const magnitud=Math.hypot(
@@ -855,7 +874,7 @@ function limitarImpulso(item,maximo=260){
 
 function actualizarOrientacion(evento){
 
-    if(!orientacionActiva || reducir.matches) return;
+    if(!orientacionActiva || reducir.matches || plazaPausada) return;
 
     if(evento.gamma==null || evento.beta==null) return;
 
@@ -930,7 +949,7 @@ window.addEventListener(
 
 function reaccionarAlMovimiento(evento){
 
-    if(!orientacionActiva || reducir.matches) return;
+    if(!orientacionActiva || reducir.matches || plazaPausada) return;
 
     const aceleracion=evento.accelerationIncludingGravity;
 
@@ -1071,10 +1090,15 @@ botonSensor.addEventListener('click',async()=>{
 
         orientacionActiva=true;
         orientacionInicial=null;
+
         ultimaInclinacionX=0;
         ultimaInclinacionY=0;
+
         aceleracionAnterior=null;
         ultimaOrientacionValida=0;
+
+        ultimoImpulsoOrientacion=0;
+        ultimoImpulsoMovimiento=0;
 
         ultimaLecturaSensor=0;
 
