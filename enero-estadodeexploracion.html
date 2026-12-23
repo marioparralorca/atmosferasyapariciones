@@ -336,6 +336,9 @@ let corrienteX=0;
 let corrienteY=0;
 let ultimaInclinacionX=0;
 let ultimaInclinacionY=0;
+let aceleracionAnterior=null;
+let ultimaOrientacionValida=0;
+    
 let activo=null, ultimoTiempo=0, ultimoPuntero=null;
 const azar=(min,max)=>min+Math.random()*(max-min);
 const limitar=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -365,7 +368,8 @@ function distribuir(){
     altoFoto:130,
     inmunidad:0,
     impulsoX:0,
-    impulsoY:0
+    impulsoY:0,
+    atencion:0
     });
 });
   actualizar(0);
@@ -397,6 +401,25 @@ function resonar(item){
     const radio=650;
     const intensidad=315;
 
+        // Las fotografías fuera del encuentro se detienen a observar.
+    
+    elementos.forEach(otra=>{
+    
+        if(otra===item) return;
+    
+        const dx=otra.x+otra.ancho/2-centroX;
+        const dy=otra.y+otra.altoFoto/2-centroY;
+    
+        const distancia=Math.hypot(dx,dy);
+    
+        if(distancia>=radio){
+    
+            otra.atencion=1.5+Math.random()*0.5;
+    
+        }
+    
+    });
+    
     const cercanas=elementos
         .filter(otra=>{
 
@@ -473,7 +496,9 @@ function actualizar(dt){
             item.inmunidad=Math.max(0,item.inmunidad-dt);
         }
 
-        const objetivo=activo===item?4.5:1;
+        const ampliacion=window.innerWidth<=768 ? 2.8 : 4.5;
+
+        const objetivo=activo===item?ampliacion:1;
 
         if(reducir.matches){
 
@@ -487,8 +512,15 @@ function actualizar(dt){
 
         } 
         
-        if(!reducir.matches && activo!==item){
-
+        if(item.atencion>0){
+            item.atencion=Math.max(0,item.atencion-dt);
+        }
+        
+        if(
+            !reducir.matches &&
+            activo!==item &&
+            item.atencion<=0
+        ){
             item.x+=(item.vx+item.impulsoX)*dt;
             item.y+=(item.vy+item.impulsoY)*dt;
             
@@ -596,6 +628,7 @@ function actualizarOrientacion(evento){
     if(!orientacionActiva || reducir.matches) return;
 
     if(evento.gamma==null || evento.beta==null) return;
+    ultimaOrientacionValida=Date.now();
     ultimaLecturaSensor=Date.now();
 
     if(!orientacionInicial){
@@ -653,29 +686,72 @@ window.addEventListener(
 
 function diagnosticarMovimiento(evento){
 
-    if(!orientacionActiva) return;
+    if(!orientacionActiva || reducir.matches) return;
 
     const aceleracion=evento.accelerationIncludingGravity;
+
     if(
-        aceleracion &&
-        aceleracion.x != null &&
-        aceleracion.y != null
+        !aceleracion ||
+        aceleracion.x==null ||
+        aceleracion.y==null
     ){
-        ultimaLecturaSensor=Date.now();
-    }
-    
-    if(!aceleracion){
-        estadoSensor.textContent=
-            'Movimiento detectado, pero sin datos de aceleración.';
         return;
     }
 
+    ultimaLecturaSensor=Date.now();
+
     const x=aceleracion.x;
     const y=aceleracion.y;
-    const z=aceleracion.z;
+
+    // Edge conserva su sistema de orientación.
+    // Firefox utiliza esta alternativa cuando no recibe orientación.
+
+    if(Date.now()-ultimaOrientacionValida<1000){
+        aceleracionAnterior=null;
+        return;
+    }
+
+    if(!aceleracionAnterior){
+
+        aceleracionAnterior={x,y};
+        return;
+
+    }
+
+    const cambioX=limitar(
+        x-aceleracionAnterior.x,
+        -3,
+        3
+    );
+
+    const cambioY=limitar(
+        y-aceleracionAnterior.y,
+        -3,
+        3
+    );
+
+    aceleracionAnterior={x,y};
+
+    const intensidad=55;
+
+    // Evitamos reaccionar a pequeñas oscilaciones del sensor.
+
+    if(Math.hypot(cambioX,cambioY)<0.15) return;
+
+    elementos.forEach(item=>{
+
+        const variacion=0.7+Math.random()*0.6;
+
+        item.impulsoX+=
+            -cambioX*intensidad*variacion;
+
+        item.impulsoY+=
+            -cambioY*intensidad*variacion;
+
+    });
 
     estadoSensor.textContent=
-        `Movimiento · X: ${x?.toFixed(2) ?? 'sin datos'} · Y: ${y?.toFixed(2) ?? 'sin datos'} · Z: ${z?.toFixed(2) ?? 'sin datos'}`;
+        `Movimiento activo · X: ${x.toFixed(1)} · Y: ${y.toFixed(1)}`;
 
 }
 
@@ -692,6 +768,8 @@ botonSensor.addEventListener('click',async()=>{
         orientacionInicial=null;
         ultimaInclinacionX=0;
         ultimaInclinacionY=0;
+        aceleracionAnterior=null;
+        ultimaOrientacionValida=0;
 
         corrienteX=0;
         corrienteY=0;
@@ -741,6 +819,8 @@ botonSensor.addEventListener('click',async()=>{
         orientacionInicial=null;
         ultimaInclinacionX=0;
         ultimaInclinacionY=0;
+        aceleracionAnterior=null;
+        ultimaOrientacionValida=0;
 
         ultimaLecturaSensor=0;
 
