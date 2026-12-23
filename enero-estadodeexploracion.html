@@ -152,6 +152,32 @@ h1{
     outline:2px solid #4e5ea6;
     outline-offset:5px;
 }
+
+.control-pausa{
+    display:block;
+    margin:24px auto 0;
+    padding:5px 0;
+    border:0;
+    border-bottom:1px solid transparent;
+    background:transparent;
+    color:#292724;
+    font-family:'Alegreya',serif;
+    font-size:0.95rem;
+    opacity:0.55;
+    cursor:pointer;
+    transition:opacity .3s ease;
+}
+
+.control-pausa:hover{
+    opacity:1;
+    border-bottom-color:currentColor;
+}
+
+.control-pausa:focus-visible{
+    outline:2px solid #4e5ea6;
+    outline-offset:5px;
+    opacity:1;
+}
     
 @media(max-width:768px){
     .volver-superior{
@@ -220,17 +246,22 @@ h1{
 }
     
 @media(prefers-reduced-motion:reduce){
+
     html{
-        scroll-behavior:auto
+        scroll-behavior:auto;
     }
-    
-    h1,.anio{
-        animation:none
+
+    h1,
+    .anio{
+        animation:none;
+        opacity:1;
+        transform:none;
     }
-    
+
     .foto{
-        transition:none
+        transition:none;
     }
+
 }
 
 
@@ -254,7 +285,15 @@ h1{
 
     </nav>
 
-    <p class="instruccion">Las fotografías existen y ahora reaccionan a tu presencia. Acércate, juega, explora.</p>
+    <p class="instruccion">Las fotografías existen y ahora reaccionan a tu presencia. Acércate, recorre, explora.</p>
+
+    <button
+        id="pausarPlaza"
+        class="control-pausa"
+        type="button"
+        aria-pressed="false">
+        Pausar movimiento
+    </button>
 
     <button
         id="activarSensor"
@@ -269,7 +308,7 @@ h1{
         class="estado-sensor"
         role="status"
         aria-live="polite">
-        Inclina el teléfono para revolver las fotografías.
+        Inclina el teléfono para mover las fotografías.
     </p>
 </header>
 
@@ -319,6 +358,24 @@ h1{
 
 <script>
 
+const botonPausa=document.getElementById('pausarPlaza');
+let plazaPausada=false;
+
+botonPausa.addEventListener('click',()=>{
+
+    plazaPausada=!plazaPausada;
+
+    botonPausa.textContent=plazaPausada
+        ? 'Reanudar movimiento'
+        : 'Pausar movimiento';
+
+    botonPausa.setAttribute(
+        'aria-pressed',
+        String(plazaPausada)
+    );
+
+});
+
 const galeria=document.querySelector('.galeria');
 const botones=[...document.querySelectorAll('.foto')];
 const tactil=matchMedia('(hover: none), (pointer: coarse)');
@@ -332,14 +389,12 @@ let orientacionInicial=null;
 let ultimaLecturaSensor=0;
 let comprobacionSensor=null;
 
-let corrienteX=0;
-let corrienteY=0;
 let ultimaInclinacionX=0;
 let ultimaInclinacionY=0;
 let aceleracionAnterior=null;
 let ultimaOrientacionValida=0;
     
-let activo=null, ultimoTiempo=0, ultimoPuntero=null;
+let activo=null, ultimoTiempo=0;
 const azar=(min,max)=>min+Math.random()*(max-min);
 const limitar=(n,min,max)=>Math.max(min,Math.min(max,n));
 function medidas(){return {ancho:galeria.clientWidth,alto:galeria.clientHeight};}
@@ -554,13 +609,14 @@ function actualizar(dt){
 
         }
         
-        if(
-            !reducir.matches &&
-            activo!==item &&
-            item.atencion<=0
-        ){
-            item.x+=(item.vx+item.impulsoX)*dt;
-            item.y+=(item.vy+item.impulsoY)*dt;
+            if(
+                !reducir.matches &&
+                !plazaPausada &&
+                activo!==item &&
+                item.atencion<=0
+            ){
+                item.x+=(item.vx+item.impulsoX)*dt;
+                item.y+=(item.vy+item.impulsoY)*dt;
             
             const desaceleracion=Math.exp(-dt*1.5);
 
@@ -674,18 +730,32 @@ botones.forEach((boton,i)=>{
  boton.addEventListener('blur',()=>{if(!tactil.matches)activar(null);});
 });
 galeria.addEventListener('click',e=>{if(e.target===galeria)activar(null);});
-let anchoAnterior=window.innerWidth;
-window.addEventListener('resize',()=>{if(window.innerWidth!==anchoAnterior){anchoAnterior=window.innerWidth;activar(null);distribuir();}});
 
-function actualizarOrientacion(evento){
+let anchoAnterior=galeria.clientWidth;
+let altoAnterior=galeria.clientHeight;
 
-    if(orientacionActiva){
+window.addEventListener('resize',()=>{
 
-        estadoSensor.textContent=
-            `Sensor detectado | Beta: ${evento.beta} | Gamma: ${evento.gamma}`;
+    const nuevoAncho=galeria.clientWidth;
+    const nuevoAlto=galeria.clientHeight;
+
+    if(
+        nuevoAncho!==anchoAnterior ||
+        nuevoAlto!==altoAnterior
+    ){
+
+        anchoAnterior=nuevoAncho;
+        altoAnterior=nuevoAlto;
+
+        activar(null);
+        distribuir();
 
     }
-    
+
+});
+
+function actualizarOrientacion(evento){
+      
     if(!orientacionActiva || reducir.matches) return;
 
     if(evento.gamma==null || evento.beta==null) return;
@@ -736,7 +806,7 @@ function actualizarOrientacion(evento){
     });
 
     estadoSensor.textContent=
-        `Sensor activo · Horizontal: ${Math.round(inclinacionX)}° · Vertical: ${Math.round(inclinacionY)}°`;
+    'Inclinación activa. Las fotografías reaccionan a ti.';
 
 }
 
@@ -745,7 +815,7 @@ window.addEventListener(
     actualizarOrientacion
 );
 
-function diagnosticarMovimiento(evento){
+function reaccionarAlMovimiento(evento){
 
     if(!orientacionActiva || reducir.matches) return;
 
@@ -812,13 +882,13 @@ function diagnosticarMovimiento(evento){
     });
 
     estadoSensor.textContent=
-        `Movimiento activo · X: ${x.toFixed(1)} · Y: ${y.toFixed(1)}`;
+    'Inclinación activa. Las fotografías reaccionan a ti.';
 
 }
 
 window.addEventListener(
     'devicemotion',
-    diagnosticarMovimiento
+    reaccionarAlMovimiento
 );
     
 botonSensor.addEventListener('click',async()=>{
@@ -831,9 +901,6 @@ botonSensor.addEventListener('click',async()=>{
         ultimaInclinacionY=0;
         aceleracionAnterior=null;
         ultimaOrientacionValida=0;
-
-        corrienteX=0;
-        corrienteY=0;
 
         botonSensor.textContent='Activar inclinación';
         botonSensor.setAttribute('aria-pressed','false');
