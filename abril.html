@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Abril de 2026 en Proyecto 365, de Mario Parra Lorca. Treinta fotografías en blanco y negro que forman parte de una bitácora visual de observación y memoria cotidiana.">
+<meta name="description" content="Abril de 2026 en Proyecto 365, de Mario Parra Lorca. Una bitácora visual de observación y memoria cotidiana, organizada mediante una fotografía por día.">
 
 <title>Abril | Proyecto 365</title>
 
@@ -599,15 +599,15 @@ function mostrarImagen(indice){
 /* ABRIR VISOR */
 
 async function abrirVisor(indice){
-
+    
+    if(imagenes.length === 0) return;
     elementoAnterior = document.activeElement;
 
     mostrarImagen(indice);
 
     visor.classList.add('abierto');
     visor.setAttribute('aria-hidden', 'false');
-    if(imagenes.length === 0) return;
-
+    
     document.body.style.overflow = 'hidden';
 
     cerrar.focus();
