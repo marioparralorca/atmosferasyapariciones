@@ -191,7 +191,7 @@ h1{
     }
     
     .galeria{
-        height:1600px
+        height:1050px
     }
     
     .foto{
@@ -207,6 +207,18 @@ h1{
     }
 }
 
+@media(max-height:500px) and (orientation:landscape){
+
+    .galeria{
+        height:700px;
+    }
+
+    .foto{
+        width:145px;
+    }
+
+}
+    
 @media(prefers-reduced-motion:reduce){
     html{
         scroll-behavior:auto
@@ -320,6 +332,8 @@ let orientacionInicial=null;
 
 let corrienteX=0;
 let corrienteY=0;
+let ultimaInclinacionX=0;
+let ultimaInclinacionY=0;
 let activo=null, ultimoTiempo=0, ultimoPuntero=null;
 const azar=(min,max)=>min+Math.random()*(max-min);
 const limitar=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -473,8 +487,8 @@ function actualizar(dt){
         
         if(!reducir.matches && activo!==item){
 
-            item.x+=(item.vx+item.impulsoX+corrienteX)*dt;
-            item.y+=(item.vy+item.impulsoY+corrienteY)*dt;
+            item.x+=(item.vx+item.impulsoX)*dt;
+            item.y+=(item.vy+item.impulsoY)*dt;
             
             const desaceleracion=Math.exp(-dt*1.5);
 
@@ -604,8 +618,25 @@ function actualizarOrientacion(evento){
 
     // Movimiento contrario, ahora mucho más intenso.
 
-    corrienteX=-inclinacionX*8;
-    corrienteY=-inclinacionY*8;
+    const cambioX=inclinacionX-ultimaInclinacionX;
+    const cambioY=inclinacionY-ultimaInclinacionY;
+    
+    ultimaInclinacionX=inclinacionX;
+    ultimaInclinacionY=inclinacionY;
+    
+    const intensidad=18;
+    
+    elementos.forEach(item=>{
+    
+        const variacion=0.7+Math.random()*0.6;
+    
+        item.impulsoX+=
+            -cambioX*intensidad*variacion;
+    
+        item.impulsoY+=
+            -cambioY*intensidad*variacion;
+    
+    });
 
     estadoSensor.textContent=
         `Sensor activo · Horizontal: ${Math.round(inclinacionX)}° · Vertical: ${Math.round(inclinacionY)}°`;
@@ -623,6 +654,8 @@ botonSensor.addEventListener('click',async()=>{
 
         orientacionActiva=false;
         orientacionInicial=null;
+        ultimaInclinacionX=0;
+        ultimaInclinacionY=0;
 
         corrienteX=0;
         corrienteY=0;
