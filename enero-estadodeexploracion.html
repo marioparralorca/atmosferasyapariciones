@@ -362,48 +362,60 @@ function resonar(item){
     const centroX=item.x+item.ancho/2;
     const centroY=item.y+item.altoFoto/2;
 
-    const radio=560;
-    const intensidad=200;
+    const radio=650;
+    const intensidad=350;
 
-    elementos.forEach(otra=>{
+    const cercanas=elementos
+        .filter(otra=>{
 
-        if(otra===item) return;
+            if(otra===item) return false;
+
+            const dx=otra.x+otra.ancho/2-centroX;
+            const dy=otra.y+otra.altoFoto/2-centroY;
+
+            return Math.hypot(dx,dy)<radio;
+
+        })
+        .sort(()=>Math.random()-0.5);
+
+    cercanas.forEach((otra,i)=>{
 
         const dx=otra.x+otra.ancho/2-centroX;
         const dy=otra.y+otra.altoFoto/2-centroY;
 
         const distancia=Math.hypot(dx,dy);
 
-        if(distancia>=radio) return;
-
         const influencia=Math.pow(
             1-distancia/radio,
-            0.65
+            0.45
         );
 
         const angulo=distancia<1
             ? Math.random()*Math.PI*2
             : Math.atan2(dy,dx);
 
-        otra.impulsoX+=Math.cos(angulo)*intensidad*influencia;
-        otra.impulsoY+=Math.sin(angulo)*intensidad*influencia;
+        // Algunas se acercan, otras se alejan.
+
+        const direccion=i%2===0 ? 1 : -1;
+
+        const variacion=0.8+Math.random()*0.7;
+
+        const fuerza=
+            intensidad*influencia*variacion*direccion;
+
+        otra.impulsoX+=Math.cos(angulo)*fuerza;
+        otra.impulsoY+=Math.sin(angulo)*fuerza;
 
         const velocidad=Math.hypot(otra.vx,otra.vy);
 
         const nuevaDireccion=
             Math.atan2(otra.vy,otra.vx)
-            +(Math.random()-0.5)*1.3*influencia;
+            +(Math.random()-0.5)*1.8*influencia;
 
         otra.vx=Math.cos(nuevaDireccion)*velocidad;
         otra.vy=Math.sin(nuevaDireccion)*velocidad;
 
     });
-
-    item.inmunidad=1.5;
-
-    activar(null);
-
-}
 
 function actualizar(dt){
 
@@ -530,7 +542,7 @@ function actualizarOrientacion(evento){
 
     if(!orientacionActiva || reducir.matches) return;
 
-    if(evento.gamma===null || evento.beta===null) return;
+    if(evento.gamma==null || evento.beta==null) return;
 
     if(!orientacionInicial){
 
@@ -553,10 +565,13 @@ function actualizarOrientacion(evento){
         35
     );
 
-    // Movimiento contrario a la inclinación.
+    // Movimiento contrario, ahora mucho más intenso.
 
-    corrienteX=-inclinacionX*2.2;
-    corrienteY=-inclinacionY*2.2;
+    corrienteX=-inclinacionX*8;
+    corrienteY=-inclinacionY*8;
+
+    estadoSensor.textContent=
+        `Sensor activo · Horizontal: ${Math.round(inclinacionX)}° · Vertical: ${Math.round(inclinacionY)}°`;
 
 }
 
