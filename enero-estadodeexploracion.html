@@ -417,10 +417,18 @@ function actualizar(dt){
 
         const objetivo=activo===item?4.5:1;
 
-        item.escala+=
-            (objetivo-item.escala)*
-            (1-Math.exp(-dt/0.32));
+        if(reducir.matches){
 
+            item.escala=objetivo;
+
+            }else{
+
+            item.escala+=
+                (objetivo-item.escala)*
+                (1-Math.exp(-dt/0.32));
+
+        } 
+        
         if(!reducir.matches && activo!==item){
 
             item.x+=(item.vx+item.impulsoX+corrienteX)*dt;
