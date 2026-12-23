@@ -409,8 +409,25 @@ function resonar(item){
     const centroX=item.x+item.ancho/2;
     const centroY=item.y+item.altoFoto/2;
 
-    const radio=650;
-    const intensidad=315;
+    const movilVertical=window.matchMedia(
+        '(max-width:768px) and (orientation:portrait)'
+    ).matches;
+
+    const movilHorizontal=window.matchMedia(
+        '(max-height:500px) and (orientation:landscape)'
+    ).matches;
+
+    const radio=movilVertical
+        ? 220
+        : movilHorizontal
+            ? 300
+            : 650;
+
+    const intensidad=movilVertical
+        ? 180
+        : movilHorizontal
+            ? 220
+            : 315;
 
         // Las fotografías fuera del encuentro se detienen a observar.
     
