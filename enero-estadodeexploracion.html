@@ -345,7 +345,9 @@ const limitar=(n,min,max)=>Math.max(min,Math.min(max,n));
 function medidas(){return {ancho:galeria.clientWidth,alto:galeria.clientHeight};}
 function distribuir(){
  const {ancho,alto}=medidas();
- const movil=ancho<=768;
+ const movil=window.matchMedia(
+    '(max-width:768px), (max-height:500px) and (orientation:landscape)'
+    ).matches;
  const columnas=movil?2:Math.max(3,Math.floor(ancho/180));
  const filas=Math.ceil(botones.length/columnas);
  const orden=botones.map((_,i)=>i);
@@ -513,7 +515,17 @@ function actualizar(dt){
         } 
         
         if(item.atencion>0){
+
             item.atencion=Math.max(0,item.atencion-dt);
+        
+            // La fotografía permanece quieta,
+            // pero los impulsos acumulados se desvanecen.
+        
+            const desaceleracion=Math.exp(-dt*2.5);
+        
+            item.impulsoX*=desaceleracion;
+            item.impulsoY*=desaceleracion;
+
         }
         
         if(
