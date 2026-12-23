@@ -651,6 +651,39 @@ window.addEventListener(
     actualizarOrientacion
 );
 
+function diagnosticarMovimiento(evento){
+
+    if(!orientacionActiva) return;
+
+    const aceleracion=evento.accelerationIncludingGravity;
+    if(
+        aceleracion &&
+        aceleracion.x != null &&
+        aceleracion.y != null
+    ){
+        ultimaLecturaSensor=Date.now();
+    }
+    
+    if(!aceleracion){
+        estadoSensor.textContent=
+            'Movimiento detectado, pero sin datos de aceleración.';
+        return;
+    }
+
+    const x=aceleracion.x;
+    const y=aceleracion.y;
+    const z=aceleracion.z;
+
+    estadoSensor.textContent=
+        `Movimiento · X: ${x?.toFixed(2) ?? 'sin datos'} · Y: ${y?.toFixed(2) ?? 'sin datos'} · Z: ${z?.toFixed(2) ?? 'sin datos'}`;
+
+}
+
+window.addEventListener(
+    'devicemotion',
+    diagnosticarMovimiento
+);
+    
 botonSensor.addEventListener('click',async()=>{
 
     if(orientacionActiva){
