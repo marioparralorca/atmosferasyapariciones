@@ -6,7 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="description" content="Proyecto 365 de Mario Parra Lorca. Una fotografía diaria durante 2026: un ejercicio de observación, disciplina y memoria visual, organizado cronológicamente en doce meses.">
+
 <title>Proyecto 365 | De atmósferas y apariciones</title>
+
+<link rel="canonical" href="https://atmosferasyapariciones.cl/proyecto365">
 
 <link rel="icon" type="image/png" href="favicon.png">
 
@@ -277,6 +281,13 @@ body{
 
 .mes-completo{
     display:inline;
+}
+
+.volver:focus-visible,
+.meses a:focus-visible{
+    outline:2px solid #4e5ea6;
+    outline-offset:5px;
+    opacity:1;
 }
 
 /* MOVIL */
@@ -564,9 +575,22 @@ body{
 }
 
 @media (prefers-reduced-motion:reduce){
+
+    .hero img,
+    .titulo,
+    .panel,
+    .banda-meses{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
+
     .meses a{
         transition:none;
+        opacity:1;
+        transform:none;
     }
+
 }
 
 
@@ -576,7 +600,7 @@ body{
 
 <body>
 
-<a class="volver" href="fotografia.html">←</a>
+<a class="volver" href="fotografia.html" aria-label="Volver a Fotografía">←</a>
 
 <section class="hero">
 
@@ -614,62 +638,62 @@ body{
 
         <div class="meses">
 
-            <a href="enero.html">
+            <a href="enero.html" aria-label="Enero de 2026">
                 <span class="mes-completo">Enero</span>
                 <span class="mes-corto">Ene</span>
             </a>
 
-            <a href="febrero.html">
+            <a href="febrero.html" aria-label="Febrero de 2026">
                 <span class="mes-completo">Febrero</span>
                 <span class="mes-corto">Feb</span>
             </a>
 
-            <a href="marzo.html">
+            <a href="marzo.html" aria-label="Marzo de 2026">
                 <span class="mes-completo">Marzo</span>
                 <span class="mes-corto">Mar</span>
             </a>
 
-            <a href="abril.html">
+            <a href="abril.html" aria-label="Abril de 2026">
                 <span class="mes-completo">Abril</span>
                 <span class="mes-corto">Abr</span>
             </a>
 
-            <a href="mayo.html">
+            <a href="mayo.html" aria-label="Mayo de 2026">
                 <span class="mes-completo">Mayo</span>
                 <span class="mes-corto">May</span>
             </a>
 
-            <a href="junio.html">
+            <a href="junio.html" aria-label="Junio de 2026">
                 <span class="mes-completo">Junio</span>
                 <span class="mes-corto">Jun</span>
             </a>
 
-            <a href="julio.html">
+            <a href="julio.html" aria-label="Julio de 2026">
                 <span class="mes-completo">Julio</span>
                 <span class="mes-corto">Jul</span>
             </a>
 
-            <a href="agosto.html">
+            <a href="agosto.html" aria-label="Agosto de 2026">
                 <span class="mes-completo">Agosto</span>
                 <span class="mes-corto">Ago</span>
             </a>
 
-            <a href="septiembre.html">
+            <a href="septiembre.html" aria-label="Septiembre de 2026">
                 <span class="mes-completo">Septiembre</span>
                 <span class="mes-corto">Sep</span>
             </a>
 
-            <a href="octubre.html">
+            <a href="octubre.html" aria-label="Octubre de 2026">
                 <span class="mes-completo">Octubre</span>
                 <span class="mes-corto">Oct</span>
             </a>
             
-            <a href="noviembre.html">
+            <a href="noviembre.html" aria-label="Noviembre de 2026">
                 <span class="mes-completo">Noviembre</span>
                 <span class="mes-corto">Nov</span>
             </a>
             
-            <a href="diciembre.html">
+            <a href="diciembre.html" aria-label="Diciembre de 2026">
                 <span class="mes-completo">Diciembre</span>
                 <span class="mes-corto">Dic</span>
             </a>
