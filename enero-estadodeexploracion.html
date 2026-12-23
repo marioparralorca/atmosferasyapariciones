@@ -599,10 +599,21 @@ botones.forEach((boton,i)=>{
 
     if(tactil.matches){
 
-        activar(activo===item ? null : item);
+        if(activo===item){
+
+            // Segundo toque: resonancia y atención.
+            resonar(item);
+
+        }else{
+
+            // Primer toque: encuentro.
+            activar(item);
+
+        }
 
     }else{
 
+        // Escritorio: clic produce resonancia.
         resonar(item);
 
     }
