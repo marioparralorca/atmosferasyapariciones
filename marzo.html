@@ -477,12 +477,43 @@ h1{
     opacity:1;
 }
 
+.volver{
+    position:fixed;
+    top:30px;
+    left:32px;
+    color:#292724;
+    text-decoration:none;
+    font-size:0.9rem;
+    opacity:0.35;
+    transition:opacity 0.3s;
+    z-index:100;
+}
+
+.volver:hover{
+    opacity:0.8;
+}
+
+.volver:focus-visible{
+    opacity:1;
+    outline:2px solid #4e5ea6;
+    outline-offset:5px;
+}
+
+@media(max-width:768px){
+    .volver{
+        top:12px;
+        left:12px;
+    }
+}
+
 
 </style>
 
 </head>
 
 <body>
+
+<a class="volver" href="proyecto365.html" aria-label="Volver a Proyecto 365">←</a>
 
 <header>
 
