@@ -703,6 +703,8 @@ botonSensor.addEventListener('click',async()=>{
 
         orientacionActiva=true;
         orientacionInicial=null;
+        ultimaInclinacionX=0;
+        ultimaInclinacionY=0;
 
         botonSensor.textContent='Desactivar inclinación';
         botonSensor.setAttribute('aria-pressed','true');
