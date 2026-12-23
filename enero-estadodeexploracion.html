@@ -195,7 +195,7 @@ h1{
     }
     
     .foto{
-        width:145px
+        width:116px
     }
     
     .navegacion-final{
@@ -354,11 +354,20 @@ function distribuir(){
  for(let i=orden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orden[i],orden[j]]=[orden[j],orden[i]];}
  elementos.length=0;
  botones.forEach((boton,i)=>{
-  const w=movil?145:220;
+ const horizontal=window.matchMedia(
+    '(orientation:landscape) and (max-height:500px)'
+    ).matches;
+ const w=horizontal ? 145 : movil ? 116 : 220;
+
   const celda=orden[i],col=celda%columnas,fila=Math.floor(celda/columnas);
   const x=limitar((col+.5)*ancho/columnas-w/2+azar(-65,65),8,Math.max(8,ancho-w-8));
   const y=limitar((fila+.5)*alto/filas+azar(-75,75),35,alto-170);
-  const ang=azar(0,Math.PI*2),vel=azar(7,19);
+  const ang=azar(0,Math.PI*2);
+
+    const vel=movil
+        ? azar(5,14)
+        : azar(7,19);
+
   elementos.push({
     boton,
     x,
@@ -632,7 +641,19 @@ botones.forEach((boton,i)=>{
 
 });
 
- boton.addEventListener('focus',()=>activar(elementos[i]));
+ boton.addEventListener('focus',()=>{
+
+    // El foco táctil no debe anticipar el primer toque.
+
+    if(tactil.matches) return;
+
+    // Conservamos la interacción mediante teclado.
+
+    if(boton.matches(':focus-visible')){
+        activar(elementos[i]);
+    }
+
+});
  boton.addEventListener('blur',()=>{if(!tactil.matches)activar(null);});
 });
 galeria.addEventListener('click',e=>{if(e.target===galeria)activar(null);});
