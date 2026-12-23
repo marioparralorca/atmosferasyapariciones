@@ -25,14 +25,65 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#b8b8b5;color:#292724;font-family:'Alegreya',serif;overflow-x:hidden}
 .volver-superior{position:fixed;top:30px;left:32px;color:inherit;text-decoration:none;font-size:.9rem;opacity:.4;z-index:1000;transition:opacity .3s}
 .volver-superior:hover{opacity:1}
-header{text-align:center;padding:105px 20px 85px}
-h1{font:400 clamp(3rem,6vw,4.5rem)/1.2 'Cinzel',serif;letter-spacing:.08em;margin:0;animation:aparecer 1.8s ease both}
-.anio{margin-top:18px;letter-spacing:.25em;font-size:1.2rem;animation:aparecer 1.8s .3s ease both}
+header{
+    width:100%;
+    padding:110px 30px 115px;
+    text-align:center;
+}
 
-@keyframes aparecer{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.modos{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:60px}
+h1{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:4.5rem;
+    letter-spacing:0.08em;
+    line-height:1.2;
+    margin:0;
+
+    opacity:0;
+    animation:aparecer 2.5s ease forwards;
+}
+
+.anio{
+    margin-top:18px;
+    font-family:'Alegreya',serif;
+    font-size:1.2rem;
+    letter-spacing:0.25em;
+
+    opacity:0;
+    animation:aparecer 2.5s ease forwards;
+    animation-delay:0.4s;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.modos{
+    margin-top:65px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
 .modos a,.navegacion-final a{color:inherit;text-decoration:none;opacity:.65;transition:opacity .3s}
-.modos a{font-size:1.1rem;padding-bottom:6px;border-bottom:1px solid transparent}
+
+.modos a{
+    font-size:1.1rem;
+    letter-spacing:0.02em;
+    padding-bottom:7px;
+    border-bottom:1px solid transparent;
+}
+
 .modos a:hover,.navegacion-final a:hover{opacity:1}
 .modos a[aria-current="page"]{opacity:1;border-color:currentColor}
 .separador{opacity:.3}
@@ -52,7 +103,11 @@ h1{font:400 clamp(3rem,6vw,4.5rem)/1.2 'Cinzel',serif;letter-spacing:.08em;margi
     }
     
     header{
-        padding:90px 20px 65px
+        padding:90px 20px 85px;
+    }
+
+    h1{
+        font-size:3rem;
     }
     
     .anio{
