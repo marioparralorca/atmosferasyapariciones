@@ -121,7 +121,30 @@ h1{
 .foto img{width:100%;height:auto;display:block;border-radius:2px;pointer-events:none}
 .foto.encuentro{opacity:1;z-index:100}
 .foto:focus-visible,.volver-superior:focus-visible,.modos a:focus-visible,.navegacion-final a:focus-visible{outline:2px solid #4e5ea6;outline-offset:5px;opacity:1}
-.navegacion-final{max-width:1500px;width:90%;margin:auto;padding:70px 0 105px;display:flex;justify-content:space-between;gap:20px}
+.foto:focus:not(:focus-visible){
+    outline:none;
+}
+
+.navegacion-final{
+    max-width:1500px;
+    width:90%;
+    margin:auto;
+    padding:70px 0 105px;
+
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:20px;
+}
+
+.navegacion-final a:first-child{
+    justify-self:start;
+}
+
+.navegacion-final a:last-child{
+    justify-self:end;
+}
+
 .navegacion-final a{font-size:1.15rem}
 
 .control-movil{
@@ -140,12 +163,15 @@ h1{
 }
 
 .estado-sensor{
-    display:none;
-    margin:10px auto 0;
-    max-width:350px;
-
-    font-size:0.9rem;
-    opacity:0.65;
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    border:0;
 }
 
 .control-movil:focus-visible{
@@ -154,29 +180,36 @@ h1{
 }
 
 .control-pausa{
-    display:block;
-    margin:24px auto 0;
-    padding:5px 0;
-    border:0;
-    border-bottom:1px solid transparent;
+    margin:0;
+    padding:9px 16px;
+
     background:transparent;
+    border:1px solid #292724;
+
     color:#292724;
     font-family:'Alegreya',serif;
     font-size:0.95rem;
-    opacity:0.55;
+
+    opacity:0.65;
     cursor:pointer;
-    transition:opacity .3s ease;
+
+    transition:
+        opacity .3s ease,
+        border-color .3s ease;
 }
 
 .control-pausa:hover{
     opacity:1;
-    border-bottom-color:currentColor;
 }
 
 .control-pausa:focus-visible{
-    outline:2px solid #4e5ea6;
+    outline:2px solid #E85D4F;
     outline-offset:5px;
     opacity:1;
+}
+
+.control-pausa:focus:not(:focus-visible){
+    outline:none;
 }
     
 @media(max-width:768px){
@@ -211,8 +244,7 @@ h1{
         font-size:1rem
     }
     
-    .control-movil,
-    .estado-sensor{
+    .control-movil{
         display:block;
     }
     
@@ -224,7 +256,13 @@ h1{
         width:116px
     }
     
+    .control-pausa{
+    font-size:0.85rem;
+    padding:8px 10px;
+    }
+
     .navegacion-final{
+        gap:10px;
         padding:55px 0 80px
     }
     
@@ -288,14 +326,6 @@ h1{
     <p class="instruccion">Las fotografías existen y ahora reaccionan a tu presencia. Acércate, recorre, explora.</p>
 
     <button
-        id="pausarPlaza"
-        class="control-pausa"
-        type="button"
-        aria-pressed="false">
-        Pausar movimiento
-    </button>
-
-    <button
         id="activarSensor"
         class="control-movil"
         type="button"
@@ -350,8 +380,19 @@ h1{
 </section>
 
 <nav class="navegacion-final" aria-label="Navegación del proyecto">
+
     <a href="proyecto365.html">← Proyecto 365</a>
+
+    <button
+        id="pausarPlaza"
+        class="control-pausa"
+        type="button"
+        aria-pressed="false">
+        Pausar movimiento
+    </button>
+
     <a href="febrero-estadodeexploracion.html">Febrero →</a>
+
 </nav>
 
 </main>
@@ -575,16 +616,7 @@ function actualizar(dt){
 
     elementos.forEach(item=>{
 
-        if(plazaPausada){
-
-            item.boton.style.transform=
-                `translate3d(${item.x}px,${item.y}px,0) scale(${item.escala})`;
-
-            return;
-
-        }
-
-        if(item.inmunidad>0){
+        if(!plazaPausada && item.inmunidad>0){
             item.inmunidad=Math.max(0,item.inmunidad-dt);
         }
 
@@ -604,8 +636,7 @@ function actualizar(dt){
 
         } 
         
-        if(item.atencion>0){
-
+        if(!plazaPausada && item.atencion>0){
             item.atencion=Math.max(0,item.atencion-dt);
         
             // La fotografía permanece quieta,
@@ -696,7 +727,11 @@ galeria.addEventListener('pointermove',cercano);
 galeria.addEventListener('pointerleave',()=>{if(!tactil.matches)activar(null);});
 elementos.length=0;
 botones.forEach((boton,i)=>{
- boton.addEventListener('click',()=>{
+ boton.addEventListener('click',(evento)=>{
+
+    if(evento.detail>0){
+        boton.blur();
+    }
 
     const item=elementos[i];
 
@@ -763,6 +798,38 @@ window.addEventListener('resize',()=>{
 
 });
 
+function orientarEjes(x,y){
+
+    const angulo=screen.orientation?.angle ??
+        window.orientation ?? 0;
+
+    const radianes=angulo*Math.PI/180;
+
+    return {
+        x:x*Math.cos(radianes)-y*Math.sin(radianes),
+        y:x*Math.sin(radianes)+y*Math.cos(radianes)
+    };
+
+}
+
+function limitarImpulso(item,maximo=260){
+
+    const magnitud=Math.hypot(
+        item.impulsoX,
+        item.impulsoY
+    );
+
+    if(magnitud>maximo){
+
+        const factor=maximo/magnitud;
+
+        item.impulsoX*=factor;
+        item.impulsoY*=factor;
+
+    }
+
+}
+
 function actualizarOrientacion(evento){
       
     if(!orientacionActiva || reducir.matches) return;
@@ -796,6 +863,8 @@ function actualizarOrientacion(evento){
 
     const cambioX=inclinacionX-ultimaInclinacionX;
     const cambioY=inclinacionY-ultimaInclinacionY;
+
+    const cambioOrientado=orientarEjes(cambioX,cambioY);
     
     ultimaInclinacionX=inclinacionX;
     ultimaInclinacionY=inclinacionY;
@@ -807,10 +876,14 @@ function actualizarOrientacion(evento){
         const variacion=0.7+Math.random()*0.6;
     
         item.impulsoX+=
-            -cambioX*intensidad*variacion;
+            -cambioOrientado.x*intensidad*variacion;
     
         item.impulsoY+=
-            -cambioY*intensidad*variacion;
+            --cambioOrientado.y*intensidad*variacion;
+        
+        limitarImpulso(item);
+
+        const cambioOrientado=orientarEjes(cambioOrientado.x,cambioOrientado.y);
     
     });
 
@@ -887,6 +960,8 @@ function reaccionarAlMovimiento(evento){
 
         item.impulsoY+=
             -cambioY*intensidad*variacion;
+        
+        limitarImpulso(item);
 
     });
 
