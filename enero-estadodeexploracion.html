@@ -211,6 +211,10 @@ h1{
 .control-pausa:focus:not(:focus-visible){
     outline:none;
 }
+
+body.usando-puntero .foto:focus{
+    outline:none;
+}
     
 @media(max-width:768px){
     .volver-superior{
@@ -401,6 +405,18 @@ h1{
 </main>
 
 <script>
+
+document.addEventListener('pointerdown',()=>{
+    document.body.classList.add('usando-puntero');
+});
+
+document.addEventListener('keydown',evento=>{
+
+    if(evento.key==='Tab'){
+        document.body.classList.remove('usando-puntero');
+    }
+
+});
 
 const botonPausa=document.getElementById('pausarPlaza');
 let plazaPausada=false;
@@ -882,11 +898,9 @@ function actualizarOrientacion(evento){
             -cambioOrientado.x*intensidad*variacion;
     
         item.impulsoY+=
-            --cambioOrientado.y*intensidad*variacion;
+            -cambioOrientado.y*intensidad*variacion;
         
         limitarImpulso(item);
-
-        const cambioOrientado=orientarEjes(cambioOrientado.x,cambioOrientado.y);
     
     });
 
@@ -948,6 +962,8 @@ function reaccionarAlMovimiento(evento){
 
     aceleracionAnterior={x,y};
 
+    const cambioOrientado=orientarEjes(cambioX,cambioY);
+
     const intensidad=55;
 
     // Evitamos reaccionar a pequeñas oscilaciones del sensor.
@@ -959,11 +975,11 @@ function reaccionarAlMovimiento(evento){
         const variacion=0.7+Math.random()*0.6;
 
         item.impulsoX+=
-            -cambioX*intensidad*variacion;
+            -cambioOrientado.x*intensidad*variacion;
 
         item.impulsoY+=
-            -cambioY*intensidad*variacion;
-        
+            -cambioOrientado.y*intensidad*variacion;
+
         limitarImpulso(item);
 
     });
