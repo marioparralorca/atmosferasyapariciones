@@ -548,6 +548,13 @@ window.addEventListener('resize',()=>{if(window.innerWidth!==anchoAnterior){anch
 
 function actualizarOrientacion(evento){
 
+    if(orientacionActiva){
+
+        estadoSensor.textContent=
+            `Sensor detectado | Beta: ${evento.beta} | Gamma: ${evento.gamma}`;
+
+    }
+    
     if(!orientacionActiva || reducir.matches) return;
 
     if(evento.gamma==null || evento.beta==null) return;
