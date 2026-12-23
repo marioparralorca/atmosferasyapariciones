@@ -453,6 +453,10 @@ let ultimaInclinacionX=0;
 let ultimaInclinacionY=0;
 let aceleracionAnterior=null;
 let ultimaOrientacionValida=0;
+let ultimoImpulsoOrientacion=0;
+let ultimoImpulsoMovimiento=0;
+
+const intervaloSensor=50;
     
 let activo=null, ultimoTiempo=0;
 const azar=(min,max)=>min+Math.random()*(max-min);
@@ -850,12 +854,22 @@ function limitarImpulso(item,maximo=260){
 }
 
 function actualizarOrientacion(evento){
-      
+
     if(!orientacionActiva || reducir.matches) return;
 
     if(evento.gamma==null || evento.beta==null) return;
+
     ultimaOrientacionValida=Date.now();
     ultimaLecturaSensor=Date.now();
+
+    // Regular la frecuencia de los impulsos.
+    const ahora=performance.now();
+
+    if(ahora-ultimoImpulsoOrientacion<intervaloSensor){
+        return;
+    }
+
+    ultimoImpulsoOrientacion=ahora;
 
     if(!orientacionInicial){
 
@@ -929,6 +943,15 @@ function reaccionarAlMovimiento(evento){
     }
 
     ultimaLecturaSensor=Date.now();
+
+    // Regular la frecuencia de los impulsos.
+    const ahora=performance.now();
+
+    if(ahora-ultimoImpulsoMovimiento<intervaloSensor){
+        return;
+    }
+
+    ultimoImpulsoMovimiento=ahora;
 
     const x=aceleracion.x;
     const y=aceleracion.y;
