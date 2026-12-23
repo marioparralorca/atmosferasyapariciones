@@ -575,6 +575,15 @@ function actualizar(dt){
 
     elementos.forEach(item=>{
 
+        if(plazaPausada){
+
+            item.boton.style.transform=
+                `translate3d(${item.x}px,${item.y}px,0) scale(${item.escala})`;
+
+            return;
+
+        }
+
         if(item.inmunidad>0){
             item.inmunidad=Math.max(0,item.inmunidad-dt);
         }
@@ -998,11 +1007,11 @@ reducir.addEventListener('change',()=>{
         orientacionActiva=false;
         orientacionInicial=null;
 
-        corrienteX=0;
-        corrienteY=0;
-
         botonSensor.textContent='Activar inclinación';
         botonSensor.setAttribute('aria-pressed','false');
+
+        estadoSensor.textContent=
+            'Movimiento reducido activado. La inclinación está desactivada.';
 
     }
 
