@@ -166,7 +166,10 @@ h1{font:400 clamp(3rem,6vw,4.5rem)/1.2 'Cinzel',serif;letter-spacing:.08em;margi
 
 </section>
 
-<nav class="navegacion-final" aria-label="Navegación del proyecto"><a href="proyecto365.html">← Proyecto 365</a><a href="febrero.html">Febrero →</a></nav>
+<nav class="navegacion-final" aria-label="Navegación del proyecto">
+    <a href="proyecto365.html">← Proyecto 365</a>
+    <a href="febrero-estadodeexploracion.html">Febrero →</a>
+</nav>
 
 </main>
 
@@ -195,28 +198,118 @@ function distribuir(){
   const x=limitar((col+.5)*ancho/columnas-w/2+azar(-65,65),8,Math.max(8,ancho-w-8));
   const y=limitar((fila+.5)*alto/filas+azar(-75,75),35,alto-170);
   const ang=azar(0,Math.PI*2),vel=azar(7,19);
-  elementos.push({boton,x,y,vx:Math.cos(ang)*vel,vy:Math.sin(ang)*vel,escala:1,ancho:w,altoFoto:130});
- });
- actualizar(0);
+  elementos.push({
+    boton,
+    x,
+    y,
+    vx:Math.cos(ang)*vel,
+    vy:Math.sin(ang)*vel,
+    escala:1,
+    ancho:w,
+    altoFoto:130,
+    retirada:0,
+    inmunidad:0,
+    velocidadExtraX:0,
+    velocidadExtraY:0
+    });
+});
+  actualizar(0);
 }
+
 function activar(item){
- if(activo===item)return;
- if(activo){activo.boton.classList.remove('encuentro');activo.boton.setAttribute('aria-pressed','false');}
- activo=item;
- if(activo){activo.boton.classList.add('encuentro');activo.boton.setAttribute('aria-pressed','true');}
+    if(activo===item)return;
+
+    if(activo){
+        activo.boton.classList.remove('encuentro');
+        activo.boton.setAttribute('aria-pressed','false');
+    }
+
+    activo=item;
+
+    if(activo){
+        activo.boton.classList.add('encuentro');
+        activo.boton.setAttribute('aria-pressed','true');
+    }
 }
+
+function retirarFoto(item, evento){
+    
+
+    if(!item) return;
+
+    activar(null);
+
+    const rect=galeria.getBoundingClientRect();
+
+    const cursorX=evento.clientX-rect.left;
+    const cursorY=evento.clientY-rect.top;
+
+    const centroX=item.x+item.ancho/2;
+    const centroY=item.y+item.altoFoto/2;
+
+    let dx=centroX-cursorX;
+    let dy=centroY-cursorY;
+
+    let distancia=Math.hypot(dx,dy);
+
+    if(distancia<1){
+        const angulo=Math.random()*Math.PI*2;
+        dx=Math.cos(angulo);
+        dy=Math.sin(angulo);
+        distancia=1;
+    }
+
+    const velocidad=65;
+
+    item.velocidadExtraX=(dx/distancia)*velocidad;
+    item.velocidadExtraY=(dy/distancia)*velocidad;
+
+    item.retirada=2;
+    item.inmunidad=2.5;
+}
+
 function actualizar(dt){
  const {ancho,alto}=medidas();
  elementos.forEach(item=>{
   const objetivo=activo===item?4.5:1;
   item.escala+= (objetivo-item.escala)*(1-Math.exp(-dt/0.32));
   if(!reducir.matches && activo!==item){
-   item.x+=item.vx*dt;item.y+=item.vy*dt;
+   item.x+=(item.vx+item.velocidadExtraX)*dt;
+   item.y+=(item.vy+item.velocidadExtraY)*dt;
+
+  if(item.retirada>0){
+
+    item.retirada=Math.max(0,item.retirada-dt);
+
+    const suavizado=Math.exp(-dt*1.8);
+
+    item.velocidadExtraX*=suavizado;
+    item.velocidadExtraY*=suavizado;
+
+  }else{
+
+    item.velocidadExtraX=0;
+    item.velocidadExtraY=0;
+
+  }
+
+  if(item.inmunidad>0){
+    item.inmunidad=Math.max(0,item.inmunidad-dt);
+  }
    const margen=8;
    const maxX=Math.max(margen,ancho-item.ancho-margen);
    const maxY=Math.max(35,alto-item.altoFoto-35);
-   if(item.x<margen||item.x>maxX){item.x=limitar(item.x,margen,maxX);item.vx*=-1;}
-   if(item.y<35||item.y>maxY){item.y=limitar(item.y,35,maxY);item.vy*=-1;}
+   if(item.x<margen||item.x>maxX){
+    item.x=limitar(item.x,margen,maxX);
+    item.vx*=-1;
+    item.velocidadExtraX*=-1;
+   }
+
+   if(item.y<35||item.y>maxY){
+    item.y=limitar(item.y,35,maxY);
+    item.vy*=-1;
+    item.velocidadExtraY*=-1;
+   }
   }
   item.boton.style.transform=`translate3d(${item.x}px,${item.y}px,0) scale(${item.escala})`;
  });
@@ -230,7 +323,10 @@ function cercano(e){
  for(const item of elementos){
   const cx=item.x+item.ancho/2,cy=item.y+item.altoFoto/2;
   const d=Math.hypot(px-cx,py-cy);
-  if(d<distancia){distancia=d;elegido=item;}
+  if(item.inmunidad<=0 && d<distancia){
+    distancia=d;
+    elegido=item;
+    }
  }
  // Umbral de entrada y salida diferentes para evitar parpadeos al ampliar.
  if(activo){
@@ -243,7 +339,11 @@ galeria.addEventListener('pointermove',cercano);
 galeria.addEventListener('pointerleave',()=>{if(!tactil.matches)activar(null);});
 elementos.length=0;
 botones.forEach((boton,i)=>{
- boton.addEventListener('click',()=>{if(tactil.matches)activar(activo===elementos[i]?null:elementos[i]);});
+ boton.addEventListener('click',(evento)=>{
+
+    retirarFoto(elementos[i],evento);
+
+    });
  boton.addEventListener('focus',()=>activar(elementos[i]));
  boton.addEventListener('blur',()=>{if(!tactil.matches)activar(null);});
 });
