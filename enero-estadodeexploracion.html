@@ -400,9 +400,17 @@ function resonar(item){
 
         const variacion=0.8+Math.random()*0.7;
 
-        const fuerza=
-            intensidad*influencia*variacion*direccion;
+// La atracción es más intensa que la repulsión.
 
+        const multiplicador=direccion===-1 ? 2.2 : 1.25;
+
+        const fuerza=
+            intensidad*
+            influencia*
+            variacion*
+            direccion*
+            multiplicador;
+        
         otra.impulsoX+=Math.cos(angulo)*fuerza;
         otra.impulsoY+=Math.sin(angulo)*fuerza;
 
