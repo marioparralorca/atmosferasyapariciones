@@ -191,7 +191,7 @@ h1{
     }
     
     .galeria{
-        height:1050px
+        height:800px
     }
     
     .foto{
@@ -210,7 +210,7 @@ h1{
 @media(max-height:500px) and (orientation:landscape){
 
     .galeria{
-        height:700px;
+        height:400px;
     }
 
     .foto{
@@ -329,6 +329,8 @@ const estadoSensor=document.getElementById('estadoSensor');
 
 let orientacionActiva=false;
 let orientacionInicial=null;
+let ultimaLecturaSensor=0;
+let comprobacionSensor=null;
 
 let corrienteX=0;
 let corrienteY=0;
@@ -594,6 +596,7 @@ function actualizarOrientacion(evento){
     if(!orientacionActiva || reducir.matches) return;
 
     if(evento.gamma==null || evento.beta==null) return;
+    ultimaLecturaSensor=Date.now();
 
     if(!orientacionInicial){
 
@@ -705,6 +708,32 @@ botonSensor.addEventListener('click',async()=>{
         orientacionInicial=null;
         ultimaInclinacionX=0;
         ultimaInclinacionY=0;
+
+        ultimaLecturaSensor=0;
+
+        clearTimeout(comprobacionSensor);
+
+        comprobacionSensor=setTimeout(()=>{
+
+        if(!orientacionActiva) return;
+    
+        if(ultimaLecturaSensor===0){
+    
+            orientacionActiva=false;
+            orientacionInicial=null;
+    
+            ultimaInclinacionX=0;
+            ultimaInclinacionY=0;
+    
+            botonSensor.textContent='Activar inclinación';
+            botonSensor.setAttribute('aria-pressed','false');
+    
+            estadoSensor.textContent=
+                'El navegador no está entregando datos de orientación. Puedes seguir explorando mediante el tacto.';
+    
+            }
+    
+        },3000);
 
         botonSensor.textContent='Desactivar inclinación';
         botonSensor.setAttribute('aria-pressed','true');
