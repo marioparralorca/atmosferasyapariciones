@@ -16,7 +16,7 @@ Un espacio dedicado a la exploración fotográfica, organizado en distintos proy
 - **Umbral:** proyecto fotográfico previsto para 2027, centrado en la exploración de puertas.
 - **Quilicura:** archivo fotográfico abierto sobre el territorio que habito.
 - **Viajes:** fotografías realizadas durante distintos recorridos.
-- **Archivos desparramados:** colección abierta de imágenes que no responden necesariamente a una organización temática o cronológica.
+- **Archivos desparraamados:** colección abierta de imágenes que no responden necesariamente a una organización temática o cronológica.
 
 ### Escritura
 
