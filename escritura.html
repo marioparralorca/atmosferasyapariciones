@@ -6,7 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Fotografía | De atmósferas y apariciones</title>
+<meta name="description" content="Espacio de escritura de Mario Parra Lorca en De atmósferas y apariciones: ensayos, cuentos, notas y reflexiones.">
+
+<title>Escritura | De atmósferas y apariciones</title>
+
+<link rel="canonical" href="https://atmosferasyapariciones.cl/escritura">
 
 <link rel="icon" type="image/png" href="favicon.png">
 
@@ -226,6 +230,24 @@ body{
     opacity:.9;
 }
 
+.menu a:focus-visible,
+.volver:focus-visible{
+    outline:2px solid #E85D4F;
+    outline-offset:6px;
+    opacity:1;
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .hero img,
+    .panel,
+    .overlay h1{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
+
+}
 
 </style>
 
@@ -233,7 +255,7 @@ body{
 
 <body>
 
-<a class="volver" href="portada.html">←</a>
+<a class="volver" href="portada.html" aria-label="Volver a la portada">←</a>
 
 <section class="hero">
 
@@ -245,19 +267,19 @@ body{
             
          <h1>Escritura</h1>
          
-         <div class="menu">
+         <nav class="menu" aria-label="Secciones de escritura">
 
-        <a href="">Ensayos</a>
+            <a href="">Ensayos</a>
 
-        <a href="">Cuentos</a>
+            <a href="">Cuentos</a>
 
-        <a href="">Notas y reflexiones</a>
-        </a>
+            <a href="">Notas y reflexiones</a>
+
+         </nav>
+
+        </div>
 
     </div>
-
-</div>
-
 
 </section>
 
