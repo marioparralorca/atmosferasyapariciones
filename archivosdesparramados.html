@@ -67,24 +67,27 @@ body{
 
 /* BANDA VERTICAL */
 
-.banda h1{
+.banda{
+    position:fixed;
+    top:0;
+    right:0;
+
+    width:112px;
+    height:100vh;
+    height:100dvh;
+
+    background:#77746F;
+
     display:flex;
-    flex-direction:row;
     align-items:center;
     justify-content:center;
-    gap:12px;
 
-    font-family:'Cinzel',serif;
-    font-weight:400;
-    font-size:1rem;
-
-    color:#F3EDE3;
-    letter-spacing:.08em;
-    line-height:1.1;
+    z-index:50;
 
     opacity:0;
-    animation:aparecerTitulo 3s ease forwards;
-    animation-delay:1.3s;
+    filter:blur(16px);
+
+    animation:aparecerBanda 3.5s ease forwards;
 }
 
 .banda h1 span{
@@ -110,19 +113,19 @@ body{
 /* TÍTULO VERTICAL */
 
 .banda h1{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
     font-family:'Cinzel',serif;
     font-weight:400;
-    font-size:clamp(0.85rem,1.4vw,1.2rem);
+    font-size:1rem;
 
     color:#F3EDE3;
     letter-spacing:.08em;
-    line-height:1.15;
-
-    writing-mode:vertical-rl;
-    text-orientation:upright;
-
-    white-space:nowrap;
-    text-align:center;
+    line-height:1.1;
 
     opacity:0;
     animation:aparecerTitulo 3s ease forwards;
