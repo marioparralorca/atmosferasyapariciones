@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quilicura | Fotografía | De atmósferas y apariciones</title>
+
+<meta name="description" content="Quilicura, un archivo fotográfico abierto de Mario Parra Lorca. Fragmentos, espacios y atmósferas de un territorio habitado.">
+
+<link rel="canonical" href="https://atmosferasyapariciones.cl/quilicura">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#B9B7B2;
+    color:#191919;
+    font-family:'Alegreya',serif;
+    overflow-x:hidden;
+}
+
+/* REGRESO */
+
+.volver{
+    position:fixed;
+    top:28px;
+    left:30px;
+    z-index:100;
+
+    color:#191919;
+    text-decoration:none;
+    font-size:1.1rem;
+    opacity:.5;
+
+    transition:opacity .3s ease;
+}
+
+.volver:hover{
+    opacity:1;
+}
+
+.volver:focus-visible{
+    outline:2px solid #191919;
+    outline-offset:6px;
+    opacity:1;
+}
+
+/* CABECERA */
+
+header{
+    width:100%;
+    padding:110px 0 0;
+}
+
+/* BANDA NARANJA */
+
+.banda{
+    width:92%;
+    min-height:280px;
+    margin:0 auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#D35400;
+
+    opacity:0;
+    filter:blur(18px);
+    transform:translateY(18px);
+
+    animation:aparecerBanda 3.5s ease forwards;
+}
+
+@keyframes aparecerBanda{
+
+    from{
+        opacity:0;
+        filter:blur(18px);
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        filter:blur(0);
+        transform:translateY(0);
+    }
+
+}
+
+/* TÍTULO */
+
+h1{
+    font-family:'Cinzel',serif;
+    font-size:clamp(2.5rem,6vw,5.8rem);
+    font-weight:400;
+    letter-spacing:.12em;
+    line-height:1.2;
+
+    color:#F3EDE3;
+    text-align:center;
+
+    opacity:0;
+    filter:blur(8px);
+    transform:translateY(12px);
+
+    animation:aparecerTitulo 3s ease forwards;
+    animation-delay:1.2s;
+}
+
+@keyframes aparecerTitulo{
+
+    from{
+        opacity:0;
+        filter:blur(8px);
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        filter:blur(0);
+        transform:translateY(0);
+    }
+
+}
+
+/* LIENZO FOTOGRÁFICO */
+
+main{
+    width:100%;
+}
+
+.lienzo{
+    position:relative;
+    width:100%;
+    min-height:1300px;
+
+    padding:130px 4% 180px;
+}
+
+/* NAVEGACIÓN INFERIOR */
+
+.navegacion-final{
+    width:92%;
+    max-width:1500px;
+    margin:0 auto;
+    padding:60px 0 100px;
+}
+
+.navegacion-final a{
+    color:#191919;
+    text-decoration:none;
+    font-size:1.1rem;
+    opacity:.65;
+    transition:opacity .3s ease;
+}
+
+.navegacion-final a:hover{
+    opacity:1;
+}
+
+.navegacion-final a:focus-visible{
+    outline:2px solid #191919;
+    outline-offset:6px;
+    opacity:1;
+}
+
+/* MÓVIL */
+
+@media(max-width:768px){
+
+    .volver{
+        top:15px;
+        left:15px;
+    }
+
+    header{
+        padding-top:85px;
+    }
+
+    .banda{
+        width:92%;
+        min-height:190px;
+        padding:25px 12px;
+    }
+
+    h1{
+        font-size:clamp(1.8rem,8vw,3rem);
+        letter-spacing:.07em;
+    }
+
+    .lienzo{
+        min-height:900px;
+        padding:90px 4% 120px;
+    }
+
+    .navegacion-final{
+        padding:40px 0 70px;
+    }
+
+    .navegacion-final a{
+        font-size:1rem;
+    }
+
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    .banda,
+    h1{
+        animation:none;
+        opacity:1;
+        filter:none;
+        transform:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a
+    class="volver"
+    href="fotografia.html"
+    aria-label="Volver a Fotografía">
+    ←
+</a>
+
+<header>
+
+    <div class="banda">
+
+        <h1>Quilicura</h1>
+
+    </div>
+
+</header>
+
+<main>
+
+    <section
+        class="lienzo"
+        aria-label="Archivo fotográfico de Quilicura">
+    </section>
+
+</main>
+
+<nav class="navegacion-final" aria-label="Navegación de fotografía">
+
+    <a href="fotografia.html">← Fotografía</a>
+
+</nav>
+
+</body>
+</html>
