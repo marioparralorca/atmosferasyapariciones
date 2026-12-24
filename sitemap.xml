@@ -1,52 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/</loc>
-  </url>
+  <!-- PÁGINAS GENERALES -->
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/portada</loc>
-  </url>
+  <url><loc>https://atmosferasyapariciones.cl/</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/portada</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/acercademario</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/psicoterapia</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/fotografia</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/escritura</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/otrosproyectos</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/proyecto365</loc></url>
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/acercademario</loc>
-  </url>
+  <!-- PROYECTO 365: RECORRIDOS CRONOLÓGICOS -->
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/psicoterapia</loc>
-  </url>
+  <url><loc>https://atmosferasyapariciones.cl/enero</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/febrero</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/marzo</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/abril</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/mayo</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/junio</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/julio</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/agosto</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/septiembre</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/octubre</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/noviembre</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/diciembre</loc></url>
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/fotografia</loc>
-  </url>
+  <!-- PROYECTO 365: ESTADOS DE EXPLORACIÓN -->
 
-  <url>
-    <loc>https://atmosferasyapariciones.cl/escritura</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/otrosproyectos</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/proyecto365</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/enero</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/febrero</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/marzo</loc>
-  </url>
-
-  <url>
-    <loc>https://atmosferasyapariciones.cl/enero-estadodeexploracion</loc>
-  </url>
+  <url><loc>https://atmosferasyapariciones.cl/enero-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/febrero-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/marzo-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/abril-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/mayo-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/junio-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/julio-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/agosto-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/septiembre-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/octubre-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/noviembre-estadodeexploracion.html</loc></url>
+  <url><loc>https://atmosferasyapariciones.cl/diciembre-estadodeexploracion.html</loc></url>
 
 </urlset>
