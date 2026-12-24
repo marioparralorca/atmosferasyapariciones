@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Estado de exploración | Marzo | Proyecto 365</title>
+
+<meta name="description" content="Explora las fotografías de marzo de 2026 del Proyecto 365 de Mario Parra Lorca: imágenes en movimiento que reaccionan a tu proximidad.">
+
+<link rel="canonical" href="https://atmosferasyapariciones.cl/marzo-estadodeexploracion.html">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#b8b8b5;color:#292724;font-family:'Alegreya',serif;overflow-x:hidden}
+.volver-superior{position:fixed;top:30px;left:32px;color:inherit;text-decoration:none;font-size:.9rem;opacity:.4;z-index:1000;transition:opacity .3s}
+.volver-superior:hover{opacity:1}
+header{
+    width:100%;
+    padding:110px 30px 115px;
+    text-align:center;
+}
+
+h1{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:4.5rem;
+    letter-spacing:0.08em;
+    line-height:1.2;
+    margin:0;
+
+    opacity:0;
+    animation:aparecer 2.5s ease forwards;
+}
+
+.anio{
+    margin-top:18px;
+    font-family:'Alegreya',serif;
+    font-size:1.2rem;
+    letter-spacing:0.25em;
+
+    opacity:0;
+    animation:aparecer 2.5s ease forwards;
+    animation-delay:0.4s;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.modos{
+    margin-top:65px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.modos a{
+    color:inherit;
+    text-decoration:none;
+    opacity:0.55;
+    transition:opacity 0.3s ease;
+}
+
+.navegacion-final a{
+    color:inherit;
+    text-decoration:none;
+    opacity:0.7;
+    transition:opacity 0.3s ease;
+}
+
+.modos a{
+    font-size:1.1rem;
+    letter-spacing:0.02em;
+    padding-bottom:7px;
+    border-bottom:1px solid transparent;
+}
+
+.modos a:hover,.navegacion-final a:hover{opacity:1}
+.modos a[aria-current="page"]{opacity:1;border-color:currentColor}
+.separador{opacity:.3}
+.instruccion{margin:50px auto 0;max-width:600px;opacity:.7;font-size:1.1rem;line-height:1.6}
+.galeria{position:relative;width:100%;height:1200px;overflow:hidden;isolation:isolate;touch-action:pan-y}
+
+.foto{
+    position:absolute;
+    top:0;
+    left:0;
+    width:220px;
+    padding:0;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    opacity:.68;
+    transform-origin:center;
+    transition:opacity .6s;
+    z-index:1;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.foto img{width:100%;height:auto;display:block;border-radius:2px;pointer-events:none}
+.foto.encuentro{opacity:1;z-index:100}
+.foto:focus-visible,.volver-superior:focus-visible,.modos a:focus-visible,.navegacion-final a:focus-visible{outline:2px solid #4e5ea6;outline-offset:5px;opacity:1}
+.foto:focus:not(:focus-visible){
+    outline:none;
+}
+
+.navegacion-final{
+    max-width:1500px;
+    width:90%;
+    margin:auto;
+    padding:70px 0 105px;
+
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:20px;
+}
+
+.navegacion-final a:first-child{
+    justify-self:start;
+}
+
+.navegacion-final a:last-child{
+    justify-self:end;
+}
+
+.navegacion-final a{font-size:1.15rem}
+
+.control-movil{
+    display:none;
+    margin:20px auto 0;
+    padding:9px 15px;
+
+    background:transparent;
+    border:1px solid #292724;
+
+    color:inherit;
+    font-family:'Alegreya',serif;
+    font-size:1rem;
+
+    cursor:pointer;
+}
+
+.estado-sensor{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    border:0;
+}
+
+.control-movil:focus-visible{
+    outline:2px solid #4e5ea6;
+    outline-offset:5px;
+}
+
+.control-pausa{
+    margin:0;
+    padding:9px 16px;
+
+    background:transparent;
+    border:1px solid #292724;
+
+    color:#292724;
+    font-family:'Alegreya',serif;
+    font-size:0.95rem;
+
+    opacity:0.65;
+    cursor:pointer;
+
+    transition:
+        opacity .3s ease,
+        border-color .3s ease;
+}
+
+.control-pausa:hover{
+    opacity:1;
+}
+
+.control-pausa:focus-visible{
+    outline:2px solid #E85D4F;
+    outline-offset:5px;
+    opacity:1;
+}
+
+.control-pausa:focus:not(:focus-visible){
+    outline:none;
+}
+
+body.usando-puntero .foto:focus{
+    outline:none;
+}
+    
+@media(max-width:768px){
+    .volver-superior{
+        top:12px;
+        left:12px
+    }
+    
+    header{
+        padding:90px 20px 85px;
+    }
+
+    h1{
+        font-size:3rem;
+    }
+    
+    .anio{
+        font-size:1rem
+    }
+    
+    .modos{
+        margin-top:45px;
+        gap:12px
+    }
+    
+    .modos a{
+        font-size:.95rem
+    }
+    
+    .instruccion{
+        margin-top:40px;
+        font-size:1rem
+    }
+    
+    .control-movil{
+        display:block;
+    }
+    
+    .galeria{
+        height:800px
+    }
+    
+    .foto{
+        width:116px
+    }
+    
+    .control-pausa{
+    font-size:0.72rem;
+    padding:4px 6px;
+    white-space:nowrap;
+    opacity:0.55;
+    }
+
+    .navegacion-final{
+        grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+        gap:6px;
+    }
+
+    .navegacion-final a{
+        font-size:0.9rem;
+    }
+
+}
+
+@media(max-height:500px) and (orientation:landscape){
+
+    .galeria{
+        height:400px;
+    }
+
+    .foto{
+        width:145px;
+    }
+
+}
+    
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    h1,
+    .anio{
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
+
+    .foto{
+        transition:none;
+    }
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<a class="volver-superior" href="marzo.html" aria-label="Volver al recorrido cronológico de marzo">←</a>
+
+<header>
+
+    <h1>Marzo</h1>
+
+    <div class="anio">2026</div>
+
+    <nav class="modos" aria-label="Modalidades de exploración">
+        <a href="marzo.html">Recorrido cronológico</a><span class="separador" aria-hidden="true">|</span>
+        <a href="marzo-estadodeexploracion.html" aria-current="page">Estado de exploración</a>
+
+    </nav>
+
+    <p class="instruccion">Las fotografías existen y ahora reaccionan a tu presencia. Acércate, recorre, explora.</p>
+
+    <button
+        id="activarSensor"
+        class="control-movil"
+        type="button"
+        aria-pressed="false">
+        Activar inclinación
+    </button>
+
+    <p
+        id="estadoSensor"
+        class="estado-sensor"
+        role="status"
+        aria-live="polite">
+        Inclina el teléfono para mover las fotografías.
+    </p>
+</header>
+
+<main>
+
+<section class="galeria" aria-label="Fotografías en movimiento de marzo de 2026">
+    <button class="foto" type="button" aria-label="Fotografía del 1 de marzo" aria-pressed="false"><img src="365/marzo/01marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 2 de marzo" aria-pressed="false"><img src="365/marzo/02marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 3 de marzo" aria-pressed="false"><img src="365/marzo/03marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 4 de marzo" aria-pressed="false"><img src="365/marzo/04marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 5 de marzo" aria-pressed="false"><img src="365/marzo/05marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 6 de marzo" aria-pressed="false"><img src="365/marzo/06marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 7 de marzo" aria-pressed="false"><img src="365/marzo/07marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 8 de marzo" aria-pressed="false"><img src="365/marzo/08marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 9 de marzo" aria-pressed="false"><img src="365/marzo/09marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 10 de marzo" aria-pressed="false"><img src="365/marzo/10marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 11 de marzo" aria-pressed="false"><img src="365/marzo/11marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 12 de marzo" aria-pressed="false"><img src="365/marzo/12marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 13 de marzo" aria-pressed="false"><img src="365/marzo/13marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 14 de marzo" aria-pressed="false"><img src="365/marzo/14marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 15 de marzo" aria-pressed="false"><img src="365/marzo/15marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 16 de marzo" aria-pressed="false"><img src="365/marzo/16marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 17 de marzo" aria-pressed="false"><img src="365/marzo/17marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 18 de marzo" aria-pressed="false"><img src="365/marzo/18marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 19 de marzo" aria-pressed="false"><img src="365/marzo/19marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 20 de marzo" aria-pressed="false"><img src="365/marzo/20marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 21 de marzo" aria-pressed="false"><img src="365/marzo/21marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 22 de marzo" aria-pressed="false"><img src="365/marzo/22marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 23 de marzo" aria-pressed="false"><img src="365/marzo/23marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 24 de marzo" aria-pressed="false"><img src="365/marzo/24marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 25 de marzo" aria-pressed="false"><img src="365/marzo/25marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 26 de marzo" aria-pressed="false"><img src="365/marzo/26marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 27 de marzo" aria-pressed="false"><img src="365/marzo/27marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 28 de marzo" aria-pressed="false"><img src="365/marzo/28marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 29 de marzo" aria-pressed="false"><img src="365/marzo/29marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 30 de marzo" aria-pressed="false"><img src="365/marzo/30marzo.jpg" alt="" loading="lazy"></button>
+    <button class="foto" type="button" aria-label="Fotografía del 31 de marzo" aria-pressed="false"><img src="365/marzo/31marzo.jpg" alt="" loading="lazy"></button>
+
+</section>
+
+<nav class="navegacion-final" aria-label="Navegación del proyecto">
+
+    <a href="proyecto365.html">← Proyecto 365</a>
+
+    <button
+        id="pausarPlaza"
+        class="control-pausa"
+        type="button"
+        aria-pressed="false">
+        Pausar movimiento
+    </button>
+
+    <a href="abril-estadodeexploracion.html">Abril →</a>
+
+</nav>
+
+</main>
+
+<script>
+
+document.addEventListener('pointerdown',()=>{
+    document.body.classList.add('usando-puntero');
+});
+
+document.addEventListener('keydown',evento=>{
+
+    if(evento.key==='Tab'){
+        document.body.classList.remove('usando-puntero');
+    }
+
+});
+
+const botonPausa=document.getElementById('pausarPlaza');
+let plazaPausada=false;
+
+botonPausa.addEventListener('click',()=>{
+
+    plazaPausada=!plazaPausada;
+
+    botonPausa.textContent=plazaPausada
+        ? 'Reanudar movimiento'
+        : 'Pausar movimiento';
+
+    botonPausa.setAttribute(
+        'aria-pressed',
+        String(plazaPausada)
+    );
+
+});
+
+const galeria=document.querySelector('.galeria');
+const botones=[...document.querySelectorAll('.foto')];
+const tactil=matchMedia('(hover: none), (pointer: coarse)');
+const reducir=matchMedia('(prefers-reduced-motion: reduce)');
+const elementos=[];
+const botonSensor=document.getElementById('activarSensor');
+const estadoSensor=document.getElementById('estadoSensor');
+
+let orientacionActiva=false;
+let orientacionInicial=null;
+let ultimaLecturaSensor=0;
+let comprobacionSensor=null;
+
+let ultimaInclinacionX=0;
+let ultimaInclinacionY=0;
+let aceleracionAnterior=null;
+let ultimaOrientacionValida=0;
+let ultimoImpulsoOrientacion=0;
+let ultimoImpulsoMovimiento=0;
+
+const intervaloSensor=50;
+    
+let activo=null, ultimoTiempo=0;
+const azar=(min,max)=>min+Math.random()*(max-min);
+const limitar=(n,min,max)=>Math.max(min,Math.min(max,n));
+function medidas(){return {ancho:galeria.clientWidth,alto:galeria.clientHeight};}
+function distribuir(){
+ const {ancho,alto}=medidas();
+ const movil=window.matchMedia(
+    '(max-width:768px), (max-height:500px) and (orientation:landscape)'
+    ).matches;
+ const columnas=movil?2:Math.max(3,Math.floor(ancho/180));
+ const filas=Math.ceil(botones.length/columnas);
+ const orden=botones.map((_,i)=>i);
+ for(let i=orden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orden[i],orden[j]]=[orden[j],orden[i]];}
+ elementos.length=0;
+ botones.forEach((boton,i)=>{
+ const horizontal=window.matchMedia(
+    '(orientation:landscape) and (max-height:500px)'
+    ).matches;
+ const w=horizontal ? 145 : movil ? 116 : 220;
+
+  const celda=orden[i],col=celda%columnas,fila=Math.floor(celda/columnas);
+  const x=limitar((col+.5)*ancho/columnas-w/2+azar(-65,65),8,Math.max(8,ancho-w-8));
+  const y=limitar((fila+.5)*alto/filas+azar(-75,75),35,alto-170);
+  const ang=azar(0,Math.PI*2);
+
+    const vel=movil
+        ? azar(5,14)
+        : azar(7,19);
+
+  elementos.push({
+    boton,
+    x,
+    y,
+    vx:Math.cos(ang)*vel,
+    vy:Math.sin(ang)*vel,
+    escala:1,
+    ancho:w,
+    altoFoto:130,
+    inmunidad:0,
+    impulsoX:0,
+    impulsoY:0,
+    atencion:0
+    });
+});
+  actualizar(0);
+}
+
+function activar(item){
+    if(activo===item)return;
+
+    if(activo){
+        activo.boton.classList.remove('encuentro');
+        activo.boton.setAttribute('aria-pressed','false');
+    }
+
+    activo=item;
+
+    if(activo){
+        activo.boton.classList.add('encuentro');
+        activo.boton.setAttribute('aria-pressed','true');
+    }
+}
+
+function resonar(item){
+
+    if(!item) return;
+
+    const centroX=item.x+item.ancho/2;
+    const centroY=item.y+item.altoFoto/2;
+
+    const movilVertical=window.matchMedia(
+        '(max-width:768px) and (orientation:portrait)'
+    ).matches;
+
+    const movilHorizontal=window.matchMedia(
+        '(max-height:500px) and (orientation:landscape)'
+    ).matches;
+
+    const radio=movilVertical
+        ? 220
+        : movilHorizontal
+            ? 300
+            : 650;
+
+    const intensidad=movilVertical
+        ? 180
+        : movilHorizontal
+            ? 220
+            : 315;
+
+        // Las fotografías fuera del encuentro se detienen a observar.
+    
+    elementos.forEach(otra=>{
+    
+        if(otra===item) return;
+    
+        const dx=otra.x+otra.ancho/2-centroX;
+        const dy=otra.y+otra.altoFoto/2-centroY;
+    
+        const distancia=Math.hypot(dx,dy);
+    
+        if(distancia>=radio){
+    
+            otra.atencion=1.5+Math.random()*0.5;
+    
+        }
+    
+    });
+    
+    const cercanas=elementos
+        .filter(otra=>{
+
+            if(otra===item) return false;
+
+            const dx=otra.x+otra.ancho/2-centroX;
+            const dy=otra.y+otra.altoFoto/2-centroY;
+
+            return Math.hypot(dx,dy)<radio;
+
+        })
+        .sort(()=>Math.random()-0.5);
+
+    cercanas.forEach((otra,i)=>{
+
+        const dx=otra.x+otra.ancho/2-centroX;
+        const dy=otra.y+otra.altoFoto/2-centroY;
+
+        const distancia=Math.hypot(dx,dy);
+
+        const influencia=Math.pow(
+            1-distancia/radio,
+            0.45
+        );
+
+        const angulo=distancia<1
+            ? Math.random()*Math.PI*2
+            : Math.atan2(dy,dx);
+
+        // Algunas se acercan, otras se alejan.
+
+        const direccion=i%2===0 ? 1 : -1;
+
+        const variacion=0.8+Math.random()*0.7;
+
+// La atracción es más intensa que la repulsión.
+
+        const multiplicador=direccion===-1 ? 2.2 : 1.25;
+
+        const fuerza=
+            intensidad*
+            influencia*
+            variacion*
+            direccion*
+            multiplicador;
+        
+        otra.impulsoX+=Math.cos(angulo)*fuerza;
+        otra.impulsoY+=Math.sin(angulo)*fuerza;
+
+        const velocidad=Math.hypot(otra.vx,otra.vy);
+
+        const nuevaDireccion=
+            Math.atan2(otra.vy,otra.vx)
+            +(Math.random()-0.5)*1.8*influencia;
+
+        otra.vx=Math.cos(nuevaDireccion)*velocidad;
+        otra.vy=Math.sin(nuevaDireccion)*velocidad;
+
+    });
+
+    item.inmunidad=1.5;
+
+    activar(null);
+
+}
+
+function actualizar(dt){
+
+    const {ancho,alto}=medidas();
+
+    elementos.forEach(item=>{
+
+        if(!plazaPausada && item.inmunidad>0){
+            item.inmunidad=Math.max(0,item.inmunidad-dt);
+        }
+
+        const ampliacion=window.innerWidth<=768 ? 2.8 : 4.5;
+
+        const objetivo=activo===item?ampliacion:1;
+
+        if(reducir.matches){
+
+            item.escala=objetivo;
+
+            }else{
+
+            item.escala+=
+                (objetivo-item.escala)*
+                (1-Math.exp(-dt/0.32));
+
+        } 
+        
+        if(!plazaPausada && item.atencion>0){
+            item.atencion=Math.max(0,item.atencion-dt);
+        
+            // La fotografía permanece quieta,
+            // pero los impulsos acumulados se desvanecen.
+        
+            const desaceleracion=Math.exp(-dt*2.5);
+        
+            item.impulsoX*=desaceleracion;
+            item.impulsoY*=desaceleracion;
+
+        }
+        
+            if(
+                !reducir.matches &&
+                !plazaPausada &&
+                activo!==item &&
+                item.atencion<=0
+            ){
+                item.x+=(item.vx+item.impulsoX)*dt;
+                item.y+=(item.vy+item.impulsoY)*dt;
+            
+            const desaceleracion=Math.exp(-dt*1.5);
+
+            item.impulsoX*=desaceleracion;
+            item.impulsoY*=desaceleracion;
+
+            const margen=8;
+
+            const maxX=Math.max(
+                margen,
+                ancho-item.ancho-margen
+            );
+
+            const maxY=Math.max(
+                35,
+                alto-item.altoFoto-35
+            );
+
+            if(item.x<margen || item.x>maxX){
+
+                item.x=limitar(item.x,margen,maxX);
+
+                item.vx*=-1;
+                item.impulsoX*=-1;
+
+            }
+
+            if(item.y<35 || item.y>maxY){
+
+                item.y=limitar(item.y,35,maxY);
+
+                item.vy*=-1;
+                item.impulsoY*=-1;
+
+            }
+
+        }
+
+        item.boton.style.transform=
+            `translate3d(${item.x}px,${item.y}px,0) scale(${item.escala})`;
+
+    });
+
+}
+
+function cuadro(t){const dt=ultimoTiempo?Math.min((t-ultimoTiempo)/1000,.05):0;ultimoTiempo=t;actualizar(dt);requestAnimationFrame(cuadro);}
+function cercano(e){
+ if(tactil.matches)return;
+ const r=galeria.getBoundingClientRect();
+ const px=e.clientX-r.left,py=e.clientY-r.top;
+ let elegido=null,distancia=Infinity;
+ for(const item of elementos){
+  const cx=item.x+item.ancho/2,cy=item.y+item.altoFoto/2;
+  const d=Math.hypot(px-cx,py-cy);
+  if(item.inmunidad<=0 && d<distancia){
+    distancia=d;
+    elegido=item;
+    }
+ }
+ // Umbral de entrada y salida diferentes para evitar parpadeos al ampliar.
+ if(activo){
+  const d=Math.hypot(px-(activo.x+activo.ancho/2),py-(activo.y+activo.altoFoto/2));
+  if(d<180)return;
+ }
+ activar(distancia<115?elegido:null);
+}
+galeria.addEventListener('pointermove',cercano);
+galeria.addEventListener('pointerleave',()=>{if(!tactil.matches)activar(null);});
+elementos.length=0;
+botones.forEach((boton,i)=>{
+ boton.addEventListener('click',(evento)=>{
+
+    if(evento.detail>0){
+        boton.blur();
+    }
+
+    const item=elementos[i];
+
+    if(tactil.matches){
+
+        if(activo===item){
+
+            // Segundo toque: resonancia y atención.
+            resonar(item);
+
+        }else{
+
+            // Primer toque: encuentro.
+            activar(item);
+
+        }
+
+    }else{
+
+        // Escritorio: clic produce resonancia.
+        resonar(item);
+
+    }
+
+});
+
+ boton.addEventListener('focus',()=>{
+
+    // El foco táctil no debe anticipar el primer toque.
+
+    if(tactil.matches) return;
+
+    // Conservamos la interacción mediante teclado.
+
+    if(boton.matches(':focus-visible')){
+        activar(elementos[i]);
+    }
+
+});
+ boton.addEventListener('blur',()=>{if(!tactil.matches)activar(null);});
+});
+galeria.addEventListener('click',e=>{if(e.target===galeria)activar(null);});
+
+let anchoAnterior=galeria.clientWidth;
+let altoAnterior=galeria.clientHeight;
+
+window.addEventListener('resize',()=>{
+
+    const nuevoAncho=galeria.clientWidth;
+    const nuevoAlto=galeria.clientHeight;
+
+    if(
+        nuevoAncho!==anchoAnterior ||
+        nuevoAlto!==altoAnterior
+    ){
+
+        anchoAnterior=nuevoAncho;
+        altoAnterior=nuevoAlto;
+
+        activar(null);
+        distribuir();
+
+    }
+
+});
+
+function orientarEjes(x,y){
+
+    const angulo=screen.orientation?.angle ??
+        window.orientation ?? 0;
+
+    const radianes=angulo*Math.PI/180;
+
+    return {
+        x:x*Math.cos(radianes)-y*Math.sin(radianes),
+        y:x*Math.sin(radianes)+y*Math.cos(radianes)
+    };
+
+}
+
+// REINICIAR LA REFERENCIA AL GIRAR EL TELÉFONO
+
+screen.orientation?.addEventListener('change',()=>{
+
+    orientacionInicial=null;
+
+    ultimaInclinacionX=0;
+    ultimaInclinacionY=0;
+
+    aceleracionAnterior=null;
+
+    ultimoImpulsoOrientacion=0;
+    ultimoImpulsoMovimiento=0;
+
+});
+
+
+// LIMITAR LA FUERZA ACUMULADA
+
+function limitarImpulso(item,maximo=260){
+
+    const magnitud=Math.hypot(
+        item.impulsoX,
+        item.impulsoY
+    );
+
+    if(magnitud>maximo){
+
+        const factor=maximo/magnitud;
+
+        item.impulsoX*=factor;
+        item.impulsoY*=factor;
+
+    }
+
+}
+
+function actualizarOrientacion(evento){
+
+    if(!orientacionActiva || reducir.matches || plazaPausada) return;
+
+    if(evento.gamma==null || evento.beta==null) return;
+
+    ultimaOrientacionValida=Date.now();
+    ultimaLecturaSensor=Date.now();
+
+    // Regular la frecuencia de los impulsos.
+    const ahora=performance.now();
+
+    if(ahora-ultimoImpulsoOrientacion<intervaloSensor){
+        return;
+    }
+
+    ultimoImpulsoOrientacion=ahora;
+
+    if(!orientacionInicial){
+
+        orientacionInicial={
+            gamma:evento.gamma,
+            beta:evento.beta
+        };
+
+    }
+
+    const inclinacionX=limitar(
+        evento.gamma-orientacionInicial.gamma,
+        -35,
+        35
+    );
+
+    const inclinacionY=limitar(
+        evento.beta-orientacionInicial.beta,
+        -35,
+        35
+    );
+
+    // Movimiento contrario, ahora mucho más intenso.
+
+    const cambioX=inclinacionX-ultimaInclinacionX;
+    const cambioY=inclinacionY-ultimaInclinacionY;
+
+    const cambioOrientado=orientarEjes(cambioX,cambioY);
+    
+    ultimaInclinacionX=inclinacionX;
+    ultimaInclinacionY=inclinacionY;
+    
+    const intensidad=18;
+    
+    elementos.forEach(item=>{
+    
+        const variacion=0.7+Math.random()*0.6;
+    
+        item.impulsoX+=
+            -cambioOrientado.x*intensidad*variacion;
+    
+        item.impulsoY+=
+            -cambioOrientado.y*intensidad*variacion;
+        
+        limitarImpulso(item);
+    
+    });
+
+    estadoSensor.textContent=
+    'Inclinación activa. Las fotografías reaccionan a ti.';
+
+}
+
+window.addEventListener(
+    'deviceorientation',
+    actualizarOrientacion
+);
+
+function reaccionarAlMovimiento(evento){
+
+    if(!orientacionActiva || reducir.matches || plazaPausada) return;
+
+    const aceleracion=evento.accelerationIncludingGravity;
+
+    if(
+        !aceleracion ||
+        aceleracion.x==null ||
+        aceleracion.y==null
+    ){
+        return;
+    }
+
+    ultimaLecturaSensor=Date.now();
+
+    // Regular la frecuencia de los impulsos.
+    const ahora=performance.now();
+
+    if(ahora-ultimoImpulsoMovimiento<intervaloSensor){
+        return;
+    }
+
+    ultimoImpulsoMovimiento=ahora;
+
+    const x=aceleracion.x;
+    const y=aceleracion.y;
+
+    // Edge conserva su sistema de orientación.
+    // Firefox utiliza esta alternativa cuando no recibe orientación.
+
+    if(Date.now()-ultimaOrientacionValida<1000){
+        aceleracionAnterior=null;
+        return;
+    }
+
+    if(!aceleracionAnterior){
+
+        aceleracionAnterior={x,y};
+        return;
+
+    }
+
+    const cambioX=limitar(
+        x-aceleracionAnterior.x,
+        -3,
+        3
+    );
+
+    const cambioY=limitar(
+        y-aceleracionAnterior.y,
+        -3,
+        3
+    );
+
+    aceleracionAnterior={x,y};
+
+    const cambioOrientado=orientarEjes(cambioX,cambioY);
+
+    const intensidad=55;
+
+    // Evitamos reaccionar a pequeñas oscilaciones del sensor.
+
+    if(Math.hypot(cambioX,cambioY)<0.15) return;
+
+    elementos.forEach(item=>{
+
+        const variacion=0.7+Math.random()*0.6;
+
+        item.impulsoX+=
+            -cambioOrientado.x*intensidad*variacion;
+
+        item.impulsoY+=
+            -cambioOrientado.y*intensidad*variacion;
+
+        limitarImpulso(item);
+
+    });
+
+    estadoSensor.textContent=
+    'Inclinación activa. Las fotografías reaccionan a ti.';
+
+}
+
+window.addEventListener(
+    'devicemotion',
+    reaccionarAlMovimiento
+);
+    
+botonSensor.addEventListener('click',async()=>{
+
+    if(orientacionActiva){
+
+        orientacionActiva=false;
+        orientacionInicial=null;
+        ultimaInclinacionX=0;
+        ultimaInclinacionY=0;
+        aceleracionAnterior=null;
+        ultimaOrientacionValida=0;
+
+        botonSensor.textContent='Activar inclinación';
+        botonSensor.setAttribute('aria-pressed','false');
+
+        estadoSensor.textContent='Inclinación desactivada.';
+
+        return;
+    }
+
+    if(reducir.matches){
+
+        estadoSensor.textContent=
+            'La inclinación está desactivada por tu preferencia de movimiento reducido.';
+
+        return;
+    }
+
+    if(!('DeviceOrientationEvent' in window)){
+
+        estadoSensor.textContent=
+            'Este dispositivo no dispone de sensores de orientación compatibles.';
+
+        return;
+    }
+
+    try{
+
+        if(typeof DeviceOrientationEvent.requestPermission==='function'){
+
+            const permiso=
+                await DeviceOrientationEvent.requestPermission();
+
+            if(permiso!=='granted'){
+
+                estadoSensor.textContent=
+                    'No se concedió permiso para utilizar la orientación.';
+
+                return;
+            }
+
+        }
+
+        orientacionActiva=true;
+        orientacionInicial=null;
+
+        ultimaInclinacionX=0;
+        ultimaInclinacionY=0;
+
+        aceleracionAnterior=null;
+        ultimaOrientacionValida=0;
+
+        ultimoImpulsoOrientacion=0;
+        ultimoImpulsoMovimiento=0;
+
+        ultimaLecturaSensor=0;
+
+        clearTimeout(comprobacionSensor);
+
+        comprobacionSensor=setTimeout(()=>{
+
+        if(!orientacionActiva) return;
+    
+        if(ultimaLecturaSensor===0){
+    
+            orientacionActiva=false;
+            orientacionInicial=null;
+    
+            ultimaInclinacionX=0;
+            ultimaInclinacionY=0;
+    
+            botonSensor.textContent='Activar inclinación';
+            botonSensor.setAttribute('aria-pressed','false');
+    
+            estadoSensor.textContent=
+                'El navegador no está entregando datos de orientación. Puedes seguir explorando mediante el tacto.';
+    
+            }
+    
+        },3000);
+
+        botonSensor.textContent='Desactivar inclinación';
+        botonSensor.setAttribute('aria-pressed','true');
+
+        estadoSensor.textContent=
+            'Inclinación activada. Mueve suavemente el teléfono.';
+
+    }catch(error){
+
+        estadoSensor.textContent=
+            'No fue posible activar la orientación.';
+
+    }
+
+});
+
+reducir.addEventListener('change',()=>{
+
+    if(reducir.matches){
+
+        orientacionActiva=false;
+        orientacionInicial=null;
+
+        botonSensor.textContent='Activar inclinación';
+        botonSensor.setAttribute('aria-pressed','false');
+
+        estadoSensor.textContent=
+            'Movimiento reducido activado. La inclinación está desactivada.';
+
+    }
+
+});
+    
+distribuir();requestAnimationFrame(cuadro);
+
+</script>
+
+</body>
+
+</html>
