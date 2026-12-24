@@ -13,6 +13,7 @@ Surge del interés por explorar distintas formas de observar, comprender y expre
 Un espacio dedicado a la exploración fotográfica, organizado en distintos proyectos y archivos:
 
 - **Proyecto 365:** una fotografía diaria durante 2026, presentada mediante un recorrido cronológico y un estado de exploración interactivo.
+- **Umbral:** proyecto fotográfico previsto para 2027, centrado en la exploración de puertas.
 - **Quilicura:** archivo fotográfico abierto sobre el territorio que habito.
 - **Viajes:** fotografías realizadas durante distintos recorridos.
 - **Archivos desparramados:** colección abierta de imágenes que no responden necesariamente a una organización temática o cronológica.
@@ -23,7 +24,11 @@ Espacio destinado a ensayos, cuentos, notas y reflexiones.
 
 ### Psicoterapia
 
-Información sobre mi trayectoria profesional, formación y enfoque de trabajo clínico.
+Soy psicólogo clínico y ofrezco atención psicoterapéutica en Quilicura, Santiago de Chile, además de atención online.
+
+Mi trabajo se desarrolla desde una perspectiva humanista-existencial, con una trayectoria vinculada a la salud pública y la salud mental comunitaria.
+
+En esta sección comparto información sobre mi formación, experiencia profesional y enfoque clínico, además de las modalidades de atención disponibles.
 
 ### Otros proyectos
 
