@@ -67,27 +67,30 @@ body{
 
 /* BANDA VERTICAL */
 
-.banda{
-    position:fixed;
-    top:0;
-    right:0;
-
-    width:112px;
-    height:100vh;
-    height:100dvh;
-
-    background:#77746F;
-
+.banda h1{
     display:flex;
+    flex-direction:row;
     align-items:center;
     justify-content:center;
+    gap:12px;
 
-    z-index:50;
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:1rem;
+
+    color:#F3EDE3;
+    letter-spacing:.08em;
+    line-height:1.1;
 
     opacity:0;
-    filter:blur(16px);
+    animation:aparecerTitulo 3s ease forwards;
+    animation-delay:1.3s;
+}
 
-    animation:aparecerBanda 3.5s ease forwards;
+.banda h1 span{
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    white-space:nowrap;
 }
 
 @keyframes aparecerBanda{
@@ -109,16 +112,17 @@ body{
 .banda h1{
     font-family:'Cinzel',serif;
     font-weight:400;
-    font-size:clamp(1rem,2.1vw,1.7rem);
+    font-size:clamp(0.85rem,1.4vw,1.2rem);
 
     color:#F3EDE3;
-    letter-spacing:.13em;
-    line-height:1.2;
+    letter-spacing:.08em;
+    line-height:1.15;
+
+    writing-mode:vertical-rl;
+    text-orientation:upright;
 
     white-space:nowrap;
     text-align:center;
-
-    transform:rotate(90deg);
 
     opacity:0;
     animation:aparecerTitulo 3s ease forwards;
@@ -193,8 +197,9 @@ main{
     }
 
     .banda h1{
-        font-size:1rem;
-        letter-spacing:.09em;
+        font-size:0.75rem;
+        gap:5px;
+        letter-spacing:.02em;
     }
 
     main{
@@ -225,8 +230,9 @@ main{
     }
 
     .banda h1{
-        font-size:clamp(.65rem,2vh,.9rem);
-        letter-spacing:.04em;
+        font-size:0.55rem;
+        gap:4px;
+        letter-spacing:0;
     }
 
     main{
@@ -270,9 +276,15 @@ main{
     ←
 </a>
 
-<aside class="banda" aria-label="Título del archivo">
+<aside class="banda">
 
-    <h1>Archivos desparramados</h1>
+    <h1 aria-label="Archivos desparramados">
+
+        <span>ARCHIVOS</span>
+
+        <span>DESPARRAMADOS</span>
+
+    </h1>
 
 </aside>
 
