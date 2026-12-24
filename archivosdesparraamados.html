@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Archivos desparraamados | Fotografía | De atmósferas y apariciones</title>
+
+<meta name="description" content="Archivos desparraamados, una colección fotográfica abierta de Mario Parra Lorca. Imágenes dispersas que invitan a buscar, encontrar y observar.">
+
+<link rel="canonical" href="https://atmosferasyapariciones.cl/archivosdesparraamados">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#242321;
+    color:#F3EDE3;
+    font-family:'Alegreya',serif;
+    overflow-x:hidden;
+}
+
+/* REGRESO */
+
+.volver{
+    position:fixed;
+    top:30px;
+    left:32px;
+    z-index:100;
+
+    color:#F3EDE3;
+    text-decoration:none;
+    font-size:1.1rem;
+    opacity:.5;
+
+    transition:opacity .3s ease;
+}
+
+.volver:hover{
+    opacity:1;
+}
+
+.volver:focus-visible{
+    outline:2px solid #E85D4F;
+    outline-offset:6px;
+    opacity:1;
+}
+
+/* BANDA VERTICAL */
+
+.banda{
+    position:fixed;
+    top:0;
+    right:0;
+
+    width:112px;
+    height:100vh;
+    height:100dvh;
+
+    background:#77746F;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-top:0;
+
+    z-index:50;
+
+    opacity:0;
+    filter:blur(16px);
+
+    animation:aparecerBanda 3.5s ease forwards;
+}
+
+.banda h1 span{
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    white-space:nowrap;
+}
+
+@keyframes aparecerBanda{
+
+    from{
+        opacity:0;
+        filter:blur(16px);
+    }
+
+    to{
+        opacity:1;
+        filter:blur(0);
+    }
+
+}
+
+/* TÍTULO VERTICAL */
+
+.banda h1{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:center;
+    gap:20px;
+
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:1.5rem;
+
+    color:#F3EDE3;
+    letter-spacing:.1.2em;
+    line-height:1.15;
+
+    opacity:0;
+    animation:aparecerTitulo 3s ease forwards;
+    animation-delay:1.3s;
+}
+
+.letra-afectiva{
+    color:#E85D4F;
+    font-weight:400;
+}
+
+@keyframes aparecerTitulo{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* ESPACIO DEL ARCHIVO */
+
+main{
+    width:calc(100% - 112px);
+    min-height:100vh;
+}
+
+.lienzo{
+    position:relative;
+    width:100%;
+    min-height:1500px;
+
+    padding:120px 6% 180px;
+}
+
+/* NAVEGACIÓN INFERIOR */
+
+.navegacion-final{
+    width:88%;
+    margin:0 auto;
+    padding:70px 0 100px;
+}
+
+.navegacion-final a{
+    color:#F3EDE3;
+    text-decoration:none;
+    font-size:1.1rem;
+    opacity:.6;
+
+    transition:opacity .3s ease;
+}
+
+.navegacion-final a:hover{
+    opacity:1;
+}
+
+.navegacion-final a:focus-visible{
+    outline:2px solid #E85D4F;
+    outline-offset:6px;
+    opacity:1;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media(max-width:768px){
+
+    .volver{
+        top:16px;
+        left:15px;
+    }
+
+    .banda{
+        width:65px;
+        padding-top:25vh;
+    }
+
+   .banda h1{
+        font-size:0.75rem;
+        gap:8px;
+        letter-spacing:.03em;
+    }
+    
+    main{
+        width:calc(100% - 65px);
+    }
+
+    .lienzo{
+        min-height:1100px;
+        padding:90px 5% 120px;
+    }
+
+    .navegacion-final{
+        padding:50px 0 75px;
+    }
+
+    .navegacion-final a{
+        font-size:1rem;
+    }
+
+}
+
+/* PANTALLAS HORIZONTALES BAJAS */
+
+@media(max-height:500px) and (orientation:landscape){
+
+    .banda{
+        width:75px;
+        padding-top:15vh;
+    }
+
+    .banda h1{
+        font-size:0.55rem;
+        gap:4px;
+        letter-spacing:0;
+    }
+
+    main{
+        width:calc(100% - 75px);
+    }
+
+    .volver{
+        top:12px;
+        left:15px;
+    }
+
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    .banda,
+    .banda h1{
+        animation:none;
+        opacity:1;
+        filter:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a
+    class="volver"
+    href="fotografia.html"
+    aria-label="Volver a Fotografía">
+    ←
+</a>
+
+<aside class="banda">
+
+    <h1 aria-label="Archivos desparraamados">
+
+        <span>ARCHIVOS</span>
+
+        <span>DESPARRA<b class="letra-afectiva">a</b>MADOS</span>
+
+    </h1>
+
+</aside>
+
+<main>
+
+    <section
+        class="lienzo"
+        aria-label="Colección fotográfica Archivos desparraamados">
+    </section>
+
+    <nav
+        class="navegacion-final"
+        aria-label="Navegación de fotografía">
+
+        <a href="fotografia.html">
+            ← Fotografía
+        </a>
+
+    </nav>
+
+</main>
+
+</body>
+</html>
