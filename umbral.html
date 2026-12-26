@@ -185,6 +185,90 @@ h1{
 
 }
 
+/* INVITACIÓN A EXPLORAR */
+
+.pista-umbral{
+    position:absolute;
+
+    left:7%;
+    top:12%;
+
+    z-index:10;
+
+    padding:8px 0;
+
+    background:none;
+    border:none;
+
+    color:#F1ECE4;
+
+    font-family:'Alegreya',serif;
+    font-size:clamp(.85rem,1.15vw,1.05rem);
+    font-weight:400;
+    letter-spacing:.04em;
+
+    text-align:left;
+    white-space:nowrap;
+
+    cursor:pointer;
+
+    opacity:0;
+    filter:blur(5px);
+    transform:translateX(-15px);
+
+    animation:aparecerPista 3s ease forwards;
+    animation-delay:3.8s;
+}
+
+@keyframes aparecerPista{
+
+    from{
+        opacity:0;
+        filter:blur(5px);
+        transform:translateX(-15px);
+    }
+
+    to{
+        opacity:.48;
+        filter:blur(0);
+        transform:translateX(0);
+    }
+
+}
+
+.pista-umbral:hover,
+.pista-umbral:focus-visible{
+    opacity:.85;
+}
+
+.pista-umbral:focus-visible{
+    outline:1px solid #F1ECE4;
+    outline-offset:5px;
+}
+
+/* REVELACIÓN DE LOS UMBRALES */
+
+.zona-portal{
+    transition:fill 1.5s ease, stroke .35s ease;
+}
+
+.casa-interactiva.revelando .zona-portal{
+    fill:rgba(255,255,255,.075);
+}
+
+/* MÓVIL HORIZONTAL */
+
+@media(max-width:900px) and (orientation:landscape){
+
+    .pista-umbral{
+        left:5.5%;
+        top:9%;
+
+        font-size:clamp(.75rem,1.8vw,.95rem);
+    }
+
+}
+
 
 /* PANEL DE TEXTO */
 
@@ -404,6 +488,17 @@ h1{
         transition:none;
     }
 
+    .pista-umbral{
+    animation:none;
+    opacity:.48;
+    filter:none;
+    transform:none;
+    }
+
+    .pista-umbral,
+    .zona-portal{
+        transition:none;
+    }
 }
 
 
@@ -521,7 +616,17 @@ h1{
 
 <h1>Umbral</h1>
 
+<button
+    id="pistaUmbral"
+    class="pista-umbral"
+    type="button"
+    aria-label="Revelar las entradas de la casa"
+    aria-pressed="false">
+    Busca por dónde entrar
+</button>
+
 </main>
+
 
 <!-- TEXTO DEL PROYECTO -->
 
@@ -570,6 +675,41 @@ const enlaceVolver = document.querySelector('.volver');
 const ventanasTexto = document.querySelectorAll('.portal-ventana');
 const panelTexto = document.getElementById('panelTexto');
 const cerrarTexto = document.querySelector('.cerrar-texto');
+
+/* PISTA DE EXPLORACIÓN */
+
+const pistaUmbral = document.getElementById('pistaUmbral');
+const casaInteractiva = document.querySelector('.casa-interactiva');
+
+function revelarUmbrales(){
+    casaInteractiva.classList.add('revelando');
+}
+
+function ocultarUmbrales(){
+    if(pistaUmbral.getAttribute('aria-pressed') !== 'true'){
+        casaInteractiva.classList.remove('revelando');
+    }
+}
+
+pistaUmbral.addEventListener('mouseenter',revelarUmbrales);
+pistaUmbral.addEventListener('mouseleave',ocultarUmbrales);
+
+pistaUmbral.addEventListener('focus',revelarUmbrales);
+pistaUmbral.addEventListener('blur',ocultarUmbrales);
+
+pistaUmbral.addEventListener('click',()=>{
+
+    const activo =
+        pistaUmbral.getAttribute('aria-pressed') === 'true';
+
+    pistaUmbral.setAttribute(
+        'aria-pressed',
+        String(!activo)
+    );
+
+    casaInteractiva.classList.toggle('revelando',!activo);
+
+});
 
 let focoAnterior = null;
 
