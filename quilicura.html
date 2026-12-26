@@ -202,7 +202,7 @@ main{
 
 /* Tercera pareja: canal y paisaje */
 .grupo-3{
-    grid-template-columns:1fr 2.80fr;
+    grid-template-columns:1fr 2.90fr;
 }
 
 /* Cuarta pareja: conservar */
@@ -232,7 +232,7 @@ main{
 
 /* Novena pareja: vías ferroviarias */
 .grupo-9{
-    grid-template-columns:1fr 2.46fr;
+    grid-template-columns:1fr 2.40fr;
 }
 
 /* Décima pareja: paisaje y vegetación */
@@ -304,12 +304,12 @@ main{
 
     .banda{
         width:92%;
-        min-height:190px;
-        padding:25px 12px;
+        min-height:155px;
+        padding:20px 12px;
     }
 
     h1{
-        font-size:clamp(1.8rem,8vw,3rem);
+        font-size:clamp(1.65rem,7vw,2.6rem);
         letter-spacing:.07em;
     }
 
@@ -682,21 +682,75 @@ let elementoAnterior = null;
 let cerrando = false;
 
 
+/* ORIENTACIÓN SEGÚN LA FOTOGRAFÍA */
+
+let solicitudOrientacion = 0;
+
+async function orientarFotografia(){
+
+    if(!document.fullscreenElement) return;
+
+    if(!screen.orientation || !screen.orientation.lock) return;
+
+    if(!imagenGrande.naturalWidth || !imagenGrande.naturalHeight) return;
+
+    const solicitud = ++solicitudOrientacion;
+
+    const orientacion =
+        imagenGrande.naturalHeight > imagenGrande.naturalWidth
+            ? 'portrait'
+            : imagenGrande.naturalHeight === imagenGrande.naturalWidth
+                ? 'portrait'
+                : 'landscape';
+
+    try{
+
+        await screen.orientation.lock(orientacion);
+
+    }catch(error){
+
+        if(solicitud === solicitudOrientacion){
+            console.log('Orientación no disponible:',error);
+        }
+
+    }
+
+}
+
 /* MOSTRAR IMAGEN */
 
 function mostrarImagen(indice){
 
     indiceActual = (indice + imagenes.length) % imagenes.length;
 
-    imagenGrande.src = imagenes[indiceActual].src;
-    imagenGrande.alt = imagenes[indiceActual].alt;
+    const imagen = imagenes[indiceActual];
+
+    imagenGrande.alt = imagen.alt;
+
+    const ruta = imagen.currentSrc || imagen.src;
+
+    if(imagenGrande.src !== ruta){
+        imagenGrande.src = ruta;
+    }
 
     contador.textContent =
         String(indiceActual + 1).padStart(2,'0') +
         ' / ' +
         String(imagenes.length).padStart(2,'0');
 
+    if(imagenGrande.complete && imagenGrande.naturalWidth){
+        orientarFotografia();
+    }
+
 }
+
+imagenGrande.addEventListener('load',()=>{
+
+    if(visor.classList.contains('abierto')){
+        orientarFotografia();
+    }
+
+});
 
 
 /* ABRIR VISOR */
@@ -720,12 +774,8 @@ async function abrirVisor(indice){
             await visor.requestFullscreen();
         }
 
-        if(
-            document.fullscreenElement &&
-            screen.orientation &&
-            screen.orientation.lock
-        ){
-            await screen.orientation.lock('landscape');
+        if(document.fullscreenElement === visor){
+            await orientarFotografia();
         }
 
     }catch(error){
@@ -742,6 +792,7 @@ async function cerrarVisor(){
     if(cerrando || !visor.classList.contains('abierto')) return;
 
     cerrando = true;
+    solicitudOrientacion++;
 
     visor.classList.remove('abierto');
     visor.setAttribute('aria-hidden','true');
