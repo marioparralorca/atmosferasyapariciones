@@ -85,20 +85,45 @@ body{
 
 /* FOTOGRAFÍA */
 
-.fotografia{
+/* CASA INTERACTIVA */
+
+.casa-interactiva{
     position:absolute;
     inset:0;
 
     width:100%;
     height:100%;
 
-    object-fit:cover;
-    object-position:center;
+    display:block;
 
     opacity:0;
     filter:blur(12px);
 
     animation:aparecerFotografia 3.5s ease forwards;
+}
+
+/* ZONAS INTERACTIVAS */
+
+.zona-portal{
+    fill:transparent;
+    stroke:transparent;
+    stroke-width:3;
+
+    cursor:pointer;
+
+    transition:
+        fill .35s ease,
+        stroke .35s ease;
+}
+
+.zona-portal:hover{
+    fill:rgba(255,255,255,.09);
+}
+
+.zona-portal:focus-visible{
+    fill:rgba(255,255,255,.12);
+    stroke:#F1ECE4;
+    outline:none;
 }
 
 @keyframes aparecerFotografia{
@@ -160,81 +185,6 @@ h1{
 
 }
 
-/* ZONAS INTERACTIVAS */
-
-.portal{
-    position:absolute;
-
-    display:block;
-
-    background:transparent;
-    border:none;
-
-    cursor:pointer;
-
-    z-index:10;
-
-    transition:background .35s ease;
-}
-
-.portal:hover{
-    background:rgba(255,255,255,.07);
-}
-
-.portal:focus-visible{
-    outline:2px solid #F1ECE4;
-    outline-offset:4px;
-    background:rgba(255,255,255,.08);
-}
-
-/* PUERTA PRINCIPAL */
-
-.portal-principal{
-    left:47.4%;
-    top:39%;
-
-    width:17.6%;
-    height:51%;
-}
-
-/* PUERTA SECUNDARIA */
-
-.portal-anterior{
-    left:86.5%;
-    top:50%;
-
-    width:9%;
-    height:41%;
-
-    clip-path:polygon(
-        8% 0%,
-        100% 0%,
-        100% 100%,
-        0% 100%
-    );
-}
-
-/* VENTANAS SUPERIORES */
-
-.portal-texto{
-    left:34.5%;
-    top:18%;
-
-    width:10%;
-    height:18%;
-
-    clip-path:polygon(
-        0% 0%,
-        45% 0%,
-        45% 100%,
-        0% 100%,
-
-        55% 0%,
-        100% 0%,
-        100% 100%,
-        55% 100%
-    );
-}
 
 /* PANEL DE TEXTO */
 
@@ -351,34 +301,6 @@ h1{
         font-size:clamp(2rem,8vw,3.5rem);
     }
 
-    .portal-principal{
-        left:43%;
-        top:39%;
-
-        width:24%;
-        height:48%;
-    }
-
-    .portal-anterior{
-        left:85%;
-        top:51%;
-
-        width:13%;
-        height:37%;
-    }
-
-    .portal-texto{
-        left:30%;
-        top:20%;
-
-        width:30%;
-        height:20%;
-    }
-
-    .panel-texto{
-        padding:35px 25px;
-    }
-
     .contenido-texto h2{
         margin-bottom:25px;
     }
@@ -455,6 +377,14 @@ h1{
 
 }
 
+/* SOLO PARA AJUSTAR LOS PORTALES */
+
+.zona-portal{
+    fill:rgba(255,100,0,.25);
+    stroke:#FF6600;
+    stroke-width:3;
+}
+
 </style>
 
 </head>
@@ -477,39 +407,97 @@ h1{
 <main class="escenario"
       aria-label="Entrada al proyecto fotográfico Umbral">
 
-    <img
-        class="fotografia"
-        src="umbral/portada.jpg"
-        alt="Antigua construcción de madera con puertas y ventanas abiertas"
-    >
+    <svg
+    class="casa-interactiva"
+    viewBox="0 0 1649 928"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-label="Casa con accesos interactivos al proyecto Umbral">
 
-    <h1>Umbral</h1>
+    <!-- FOTOGRAFÍA -->
+
+    <image
+        href="umbral/portada.jpg"
+        x="0"
+        y="0"
+        width="1649"
+        height="928"
+        preserveAspectRatio="none"
+    />
 
     <!-- PUERTA PRINCIPAL -->
 
     <a
-        class="portal portal-principal"
         href="umbral-recorrido.html"
         aria-label="Entrar al proyecto Umbral">
+
+        <polygon
+            class="zona-portal"
+            points="
+                794,352
+                1050,350
+                1080,819
+                790,819
+            "
+        />
+
     </a>
 
     <!-- PUERTA SECUNDARIA -->
 
     <a
-        class="portal portal-anterior"
         href="umbral-archivo.html"
-        aria-label="Explorar fotografías anteriores a Umbral">
+        aria-label="Explorar los umbrales anteriores">
+
+        <polygon
+            class="zona-portal"
+            points="
+                1454,468
+                1580,463
+                1577,820
+                1458,824
+            "
+        />
+
     </a>
 
-    <!-- VENTANAS SUPERIORES -->
+    <!-- VENTANA IZQUIERDA -->
 
-    <button
-        class="portal portal-texto"
-        type="button"
+    <polygon
+        class="zona-portal portal-ventana"
+        points="
+            580,204
+            658,215
+            658,315
+            580,315
+        "
+        role="button"
+        tabindex="0"
         aria-label="Leer sobre el proyecto Umbral"
+        aria-controls="panelTexto"
         aria-haspopup="dialog"
-        aria-controls="panelTexto">
-    </button>
+    />
+
+    <!-- VENTANA DERECHA -->
+
+    <polygon
+        class="zona-portal portal-ventana"
+        points="
+            681,216
+            732,244
+            732,315
+            681,315
+        "
+        role="button"
+        tabindex="0"
+        aria-label="Leer sobre el proyecto Umbral"
+        aria-controls="panelTexto"
+        aria-haspopup="dialog"
+    />
+
+</svg>
+
+<h1>Umbral</h1>
 
 </main>
 
@@ -557,7 +545,7 @@ h1{
 const escenario = document.querySelector('.escenario');
 const enlaceVolver = document.querySelector('.volver');
 
-const botonTexto = document.querySelector('.portal-texto');
+const ventanasTexto = document.querySelectorAll('.portal-ventana');
 const panelTexto = document.getElementById('panelTexto');
 const cerrarTexto = document.querySelector('.cerrar-texto');
 
@@ -597,7 +585,20 @@ function cerrarPanel(){
 
 /* EVENTOS */
 
-botonTexto.addEventListener('click',abrirTexto);
+ventanasTexto.forEach(ventana => {
+
+    ventana.addEventListener('click',abrirTexto);
+
+    ventana.addEventListener('keydown',(e)=>{
+
+        if(e.key==='Enter' || e.key===' '){
+            e.preventDefault();
+            abrirTexto();
+        }
+
+    });
+
+});
 cerrarTexto.addEventListener('click',cerrarPanel);
 
 panelTexto.addEventListener('click',(e)=>{
