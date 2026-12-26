@@ -290,10 +290,6 @@ h1{
         left:15px;
     }
 
-    .fotografia{
-        object-position:52% center;
-    }
-
     h1{
         left:7%;
         bottom:18%;
@@ -361,7 +357,7 @@ h1{
 
 @media(prefers-reduced-motion:reduce){
 
-    .fotografia,
+    .casa-interactiva,
     h1{
         animation:none;
         opacity:1;
@@ -369,7 +365,7 @@ h1{
         transform:none;
     }
 
-    .portal,
+    .zona-portal,
     .panel-texto,
     .contenido-texto{
         transition:none;
@@ -377,13 +373,6 @@ h1{
 
 }
 
-/* SOLO PARA AJUSTAR LOS PORTALES */
-
-.zona-portal{
-    fill:rgba(255,100,0,.25);
-    stroke:#FF6600;
-    stroke-width:3;
-}
 
 </style>
 
@@ -620,16 +609,8 @@ document.addEventListener('keydown',(e)=>{
     }
 
     if(e.key==='Tab'){
-
-        const controles = [
-            cerrarTexto
-        ];
-
-        if(e.shiftKey || !e.shiftKey){
-            e.preventDefault();
-            cerrarTexto.focus();
-        }
-
+        e.preventDefault();
+        cerrarTexto.focus();
     }
 
 });
