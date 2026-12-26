@@ -190,8 +190,8 @@ h1{
 .pista-umbral{
     position:absolute;
 
-    left:7%;
-    bottom:5%;
+    left:8%;
+    bottom:6%;
 
     z-index:10;
 
@@ -621,8 +621,7 @@ h1{
     id="pistaUmbral"
     class="pista-umbral"
     type="button"
-    aria-label="Revelar las entradas de la casa"
-    aria-pressed="false">
+    aria-label="Mostrar brevemente las entradas de la casa">
     Busca por dónde entrar
 </button>
 
@@ -682,33 +681,65 @@ const cerrarTexto = document.querySelector('.cerrar-texto');
 const pistaUmbral = document.getElementById('pistaUmbral');
 const casaInteractiva = document.querySelector('.casa-interactiva');
 
+let temporizadorPista = null;
+
+const dispositivoTactil = window.matchMedia('(hover: none)').matches;
+
 function revelarUmbrales(){
+
+    clearTimeout(temporizadorPista);
+
     casaInteractiva.classList.add('revelando');
+
 }
 
 function ocultarUmbrales(){
-    if(pistaUmbral.getAttribute('aria-pressed') !== 'true'){
-        casaInteractiva.classList.remove('revelando');
-    }
+
+    clearTimeout(temporizadorPista);
+
+    casaInteractiva.classList.remove('revelando');
+
 }
 
-pistaUmbral.addEventListener('mouseenter',revelarUmbrales);
-pistaUmbral.addEventListener('mouseleave',ocultarUmbrales);
+function revelarTemporalmente(){
 
-pistaUmbral.addEventListener('focus',revelarUmbrales);
-pistaUmbral.addEventListener('blur',ocultarUmbrales);
+    revelarUmbrales();
 
-pistaUmbral.addEventListener('click',()=>{
+    temporizadorPista = setTimeout(()=>{
+        casaInteractiva.classList.remove('revelando');
+    },2000);
 
-    const activo =
-        pistaUmbral.getAttribute('aria-pressed') === 'true';
+}
 
-    pistaUmbral.setAttribute(
-        'aria-pressed',
-        String(!activo)
-    );
+/* ESCRITORIO */
 
-    casaInteractiva.classList.toggle('revelando',!activo);
+if(!dispositivoTactil){
+
+    pistaUmbral.addEventListener('mouseenter',revelarUmbrales);
+    pistaUmbral.addEventListener('mouseleave',ocultarUmbrales);
+
+    pistaUmbral.addEventListener('focus',revelarTemporalmente);
+
+}
+
+/* MÓVIL */
+
+if(dispositivoTactil){
+
+    pistaUmbral.addEventListener('click',revelarTemporalmente);
+
+}
+
+/* TECLADO */
+
+pistaUmbral.addEventListener('keydown',(e)=>{
+
+    if(e.key==='Enter' || e.key===' '){
+
+        e.preventDefault();
+        revelarTemporalmente();
+
+    }
 
 });
 
