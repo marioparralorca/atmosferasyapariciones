@@ -148,13 +148,6 @@ main{
     width:100%;
 }
 
-.lienzo{
-    position:relative;
-    width:100%;
-    min-height:1300px;
-
-    padding:130px 4% 180px;
-}
 
 /* COLLAGE FOTOGRÁFICO DE QUILICURA */
 
@@ -458,7 +451,12 @@ main{
     opacity:.94;
 }
 
-.lienzo img:focus-visible,
+.lienzo img:focus-visible{
+    outline:3px solid #191919;
+    outline-offset:4px;
+    opacity:1;
+}
+
 .visor button:focus-visible{
     outline:2px solid #ece5da;
     outline-offset:5px;
@@ -670,6 +668,10 @@ main{
 const imagenes = document.querySelectorAll('.lienzo img');
 
 const visor = document.getElementById('visor');
+const contenidoPrincipal = document.querySelector('main');
+const cabecera = document.querySelector('header');
+const navegacionFinal = document.querySelector('.navegacion-final');
+const enlaceVolver = document.querySelector('.volver');
 const imagenGrande = document.getElementById('imagenGrande');
 const cerrar = document.getElementById('cerrar');
 const contador = document.getElementById('contador');
@@ -764,6 +766,11 @@ async function abrirVisor(indice){
     visor.classList.add('abierto');
     visor.setAttribute('aria-hidden','false');
 
+    contenidoPrincipal.inert = true;
+    cabecera.inert = true;
+    navegacionFinal.inert = true;
+    enlaceVolver.inert = true;
+
     document.body.style.overflow = 'hidden';
 
     cerrar.focus();
@@ -796,6 +803,11 @@ async function cerrarVisor(){
 
     visor.classList.remove('abierto');
     visor.setAttribute('aria-hidden','true');
+
+    contenidoPrincipal.inert = false;
+    cabecera.inert = false;
+    navegacionFinal.inert = false;
+    enlaceVolver.inert = false;
 
     document.body.style.overflow = '';
 
