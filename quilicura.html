@@ -197,12 +197,12 @@ main{
 
 /* Segunda pareja: columpios y luna */
 .grupo-2{
-    grid-template-columns:1fr 1.08fr;
+    grid-template-columns:1fr 1.06fr;
 }
 
 /* Tercera pareja: canal y paisaje */
 .grupo-3{
-    grid-template-columns:1fr 2.83fr;
+    grid-template-columns:1fr 2.78fr;
 }
 
 /* Cuarta pareja: conservar */
@@ -232,7 +232,7 @@ main{
 
 /* Novena pareja: vías ferroviarias */
 .grupo-9{
-    grid-template-columns:1fr 2.57fr;
+    grid-template-columns:1fr 2.62fr;
 }
 
 /* Décima pareja: paisaje y vegetación */
@@ -327,6 +327,177 @@ main{
     }
 
 }
+
+
+/* VISOR FOTOGRÁFICO */
+
+.visor{
+    position:fixed;
+    inset:0;
+
+    width:100%;
+    height:100vh;
+    height:100dvh;
+
+    background:rgba(8,8,8,0.97);
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+
+    opacity:0;
+    transition:opacity .35s ease;
+}
+
+.visor.abierto{
+    display:flex;
+    opacity:1;
+}
+
+#imagenGrande{
+    max-width:94vw;
+    max-height:90vh;
+    max-height:90dvh;
+
+    width:auto;
+    height:auto;
+
+    object-fit:contain;
+}
+
+.visor:fullscreen #imagenGrande{
+    max-width:100vw;
+    max-height:100dvh;
+}
+
+/* CERRAR */
+
+#cerrar{
+    position:absolute;
+    top:25px;
+    right:35px;
+
+    background:none;
+    border:none;
+
+    color:#ece5da;
+    font-family:'Alegreya',serif;
+    font-size:2.5rem;
+
+    cursor:pointer;
+    opacity:.6;
+    transition:opacity .3s;
+
+    z-index:2;
+}
+
+#cerrar:hover{
+    opacity:1;
+}
+
+/* NAVEGACIÓN */
+
+.navegacion{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+
+    background:none;
+    border:none;
+
+    color:#ece5da;
+    font-family:'Alegreya',serif;
+    font-size:2.5rem;
+
+    cursor:pointer;
+    opacity:.5;
+    transition:opacity .3s;
+
+    z-index:2;
+}
+
+.navegacion:hover{
+    opacity:1;
+}
+
+#anterior{
+    left:25px;
+}
+
+#siguiente{
+    right:25px;
+}
+
+/* CONTADOR */
+
+#contador{
+    position:absolute;
+    bottom:25px;
+    left:15px;
+
+    color:#ece5da;
+    font-size:.95rem;
+    letter-spacing:.05em;
+
+    text-shadow:0 1px 8px rgba(0,0,0,.9);
+    opacity:.8;
+
+    z-index:2;
+}
+
+/* INTERACCIÓN CON LAS FOTOGRAFÍAS */
+
+.lienzo img{
+    cursor:zoom-in;
+    transition:opacity .3s ease;
+}
+
+.lienzo img:hover{
+    opacity:.94;
+}
+
+.lienzo img:focus-visible,
+.visor button:focus-visible{
+    outline:2px solid #ece5da;
+    outline-offset:5px;
+    opacity:1;
+}
+
+/* VISOR MÓVIL */
+
+@media(max-width:768px){
+
+    #imagenGrande{
+        max-width:100vw;
+        max-height:100dvh;
+    }
+
+    #anterior{
+        left:8px;
+    }
+
+    #siguiente{
+        right:8px;
+    }
+
+    .navegacion{
+        font-size:2rem;
+        background:rgba(0,0,0,.25);
+        padding:10px;
+    }
+
+    #cerrar{
+        top:15px;
+        right:20px;
+    }
+
+    #contador{
+        font-size:.65rem;
+    }
+}
+
 
 /* MOVIMIENTO REDUCIDO */
 
@@ -449,6 +620,301 @@ main{
     <a href="fotografia.html">← Fotografía</a>
 
 </nav>
+
+    <!-- VISOR FOTOGRÁFICO -->
+
+    <div id="visor"
+        class="visor"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Visor de fotografías"
+        aria-hidden="true">
+
+        <button id="cerrar"
+                aria-label="Cerrar visor"
+                type="button">
+            &times;
+        </button>
+
+        <button id="anterior"
+                class="navegacion"
+                aria-label="Fotografía anterior"
+                type="button">
+            ←
+        </button>
+
+        <img id="imagenGrande" alt="">
+
+        <button id="siguiente"
+                class="navegacion"
+                aria-label="Fotografía siguiente"
+                type="button">
+            →
+        </button>
+
+        <div id="contador" aria-live="polite"></div>
+
+    </div>
+
+    <script>
+
+/* IMÁGENES DEL LIENZO */
+
+const imagenes = document.querySelectorAll('.lienzo img');
+
+const visor = document.getElementById('visor');
+const imagenGrande = document.getElementById('imagenGrande');
+const cerrar = document.getElementById('cerrar');
+const contador = document.getElementById('contador');
+
+const botonAnterior = document.getElementById('anterior');
+const botonSiguiente = document.getElementById('siguiente');
+
+let indiceActual = 0;
+let elementoAnterior = null;
+let cerrando = false;
+
+
+/* MOSTRAR IMAGEN */
+
+function mostrarImagen(indice){
+
+    indiceActual = (indice + imagenes.length) % imagenes.length;
+
+    imagenGrande.src = imagenes[indiceActual].src;
+    imagenGrande.alt = imagenes[indiceActual].alt;
+
+    contador.textContent =
+        String(indiceActual + 1).padStart(2,'0') +
+        ' / ' +
+        String(imagenes.length).padStart(2,'0');
+
+}
+
+
+/* ABRIR VISOR */
+
+async function abrirVisor(indice){
+
+    elementoAnterior = document.activeElement;
+
+    mostrarImagen(indice);
+
+    visor.classList.add('abierto');
+    visor.setAttribute('aria-hidden','false');
+
+    document.body.style.overflow = 'hidden';
+
+    cerrar.focus();
+
+    try{
+
+        if(visor.requestFullscreen && !document.fullscreenElement){
+            await visor.requestFullscreen();
+        }
+
+        if(
+            document.fullscreenElement &&
+            screen.orientation &&
+            screen.orientation.lock
+        ){
+            await screen.orientation.lock('landscape');
+        }
+
+    }catch(error){
+        console.log('Pantalla completa u orientación no disponible:',error);
+    }
+
+}
+
+
+/* CERRAR VISOR */
+
+async function cerrarVisor(){
+
+    if(cerrando || !visor.classList.contains('abierto')) return;
+
+    cerrando = true;
+
+    visor.classList.remove('abierto');
+    visor.setAttribute('aria-hidden','true');
+
+    document.body.style.overflow = '';
+
+    try{
+
+        if(screen.orientation && screen.orientation.unlock){
+            screen.orientation.unlock();
+        }
+
+        if(document.fullscreenElement === visor){
+            await document.exitFullscreen();
+        }
+
+    }catch(error){
+        console.log('No se pudo restaurar la pantalla:',error);
+    }
+
+    if(elementoAnterior){
+        elementoAnterior.focus();
+    }
+
+    cerrando = false;
+
+}
+
+
+/* SALIDA DE PANTALLA COMPLETA */
+
+document.addEventListener('fullscreenchange',()=>{
+
+    if(
+        !document.fullscreenElement &&
+        visor.classList.contains('abierto')
+    ){
+        cerrarVisor();
+    }
+
+});
+
+
+/* NAVEGACIÓN */
+
+function siguiente(){
+    mostrarImagen(indiceActual+1);
+}
+
+function anterior(){
+    mostrarImagen(indiceActual-1);
+}
+
+
+/* ACTIVAR FOTOGRAFÍAS */
+
+imagenes.forEach((img,indice)=>{
+
+    img.setAttribute('tabindex','0');
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label','Ampliar '+img.alt);
+
+    img.addEventListener('click',()=>{
+        abrirVisor(indice);
+    });
+
+    img.addEventListener('keydown',(e)=>{
+
+        if(e.key==='Enter' || e.key===' '){
+            e.preventDefault();
+            abrirVisor(indice);
+        }
+
+    });
+
+});
+
+
+botonSiguiente.addEventListener('click',siguiente);
+botonAnterior.addEventListener('click',anterior);
+cerrar.addEventListener('click',cerrarVisor);
+
+
+/* CERRAR AL PULSAR EL FONDO */
+
+visor.addEventListener('click',(e)=>{
+
+    if(e.target===visor){
+        cerrarVisor();
+    }
+
+});
+
+
+/* TECLADO */
+
+document.addEventListener('keydown',(e)=>{
+
+    if(!visor.classList.contains('abierto')) return;
+
+    if(e.key==='Escape'){
+        e.preventDefault();
+        cerrarVisor();
+    }
+
+    if(e.key==='ArrowRight'){
+        e.preventDefault();
+        siguiente();
+    }
+
+    if(e.key==='ArrowLeft'){
+        e.preventDefault();
+        anterior();
+    }
+
+    if(e.key==='Tab'){
+
+        const controles=[
+            cerrar,
+            botonAnterior,
+            botonSiguiente
+        ];
+
+        const primero=controles[0];
+        const ultimo=controles[controles.length-1];
+
+        if(e.shiftKey && document.activeElement===primero){
+            e.preventDefault();
+            ultimo.focus();
+        }
+
+        else if(!e.shiftKey && document.activeElement===ultimo){
+            e.preventDefault();
+            primero.focus();
+        }
+
+    }
+
+});
+
+
+/* NAVEGACIÓN TÁCTIL */
+
+let inicioX=0;
+let inicioY=0;
+
+visor.addEventListener('touchstart',(e)=>{
+
+    if(e.touches.length!==1) return;
+
+    inicioX=e.touches[0].clientX;
+    inicioY=e.touches[0].clientY;
+
+},{passive:true});
+
+
+visor.addEventListener('touchend',(e)=>{
+
+    if(e.changedTouches.length!==1) return;
+
+    const diferenciaX=e.changedTouches[0].clientX-inicioX;
+    const diferenciaY=e.changedTouches[0].clientY-inicioY;
+
+    if(
+        Math.abs(diferenciaX)>60 &&
+        Math.abs(diferenciaX)>Math.abs(diferenciaY)*1.5
+    ){
+
+        if(diferenciaX<0){
+            siguiente();
+        }else{
+            anterior();
+        }
+
+    }
+
+},{passive:true});
+
+</script>
+
 
 </body>
 </html>
