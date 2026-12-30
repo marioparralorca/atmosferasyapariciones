@@ -284,6 +284,21 @@ h1{
 
 }
 
+/* BLOQUEAR EL FONDO MIENTRAS SE LEE */
+
+body:has(.panel-texto.abierto){
+    overflow:hidden;
+}
+
+.panel-texto.abierto{
+    overscroll-behavior:contain;
+    touch-action:none;
+}
+
+.panel-texto.abierto .contenido-texto{
+    overscroll-behavior:contain;
+    touch-action:pan-y;
+}
 
 /* PANEL DE TEXTO */
 
