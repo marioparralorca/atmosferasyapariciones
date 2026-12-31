@@ -284,6 +284,21 @@ h1{
 
 }
 
+/* BLOQUEAR EL FONDO MIENTRAS SE LEE */
+
+body:has(.panel-texto.abierto){
+    overflow:hidden;
+}
+
+.panel-texto.abierto{
+    overscroll-behavior:contain;
+    touch-action:none;
+}
+
+.panel-texto.abierto .contenido-texto{
+    overscroll-behavior:contain;
+    touch-action:pan-y;
+}
 
 /* PANEL DE TEXTO */
 
@@ -450,6 +465,36 @@ h1{
 
 }
 
+
+    /* LECTURA EN MÓVIL HORIZONTAL */
+
+@media(max-width:900px) and (orientation:landscape){
+
+    .panel-texto{
+        padding:20px 35px;
+    }
+
+    .contenido-texto{
+        width:100%;
+        max-width:560px;
+        max-height:78dvh;
+
+        padding-right:18px;
+    }
+
+    .contenido-texto h2{
+        font-size:2rem;
+        margin-bottom:25px;
+    }
+
+    .contenido-texto p{
+        font-size:1.05rem;
+        line-height:1.7;
+        margin-bottom:26px;
+    }
+
+}
+
 /* INVITACIÓN A GIRAR EL DISPOSITIVO */
 
 .aviso-orientacion{
@@ -571,7 +616,7 @@ h1{
     <!-- PUERTA PRINCIPAL -->
 
     <a
-        href="umbral-recorrido.html"
+        href="umbral2027.html"
         aria-label="Entrar al proyecto Umbral">
 
         <polygon
@@ -589,7 +634,7 @@ h1{
     <!-- PUERTA SECUNDARIA -->
 
     <a
-        href="umbral-archivo.html"
+        href="previoumbral.html"
         aria-label="Explorar los umbrales anteriores">
 
         <polygon
@@ -679,7 +724,7 @@ h1{
             A fines de aquel mes, creí ver una puerta, y cuando intenté abrirla,
             comprendí que sólo era muro. Entre la curiosidad, el arrojo y el
             desconcierto, el eco de esta experiencia todavía palpita.
-            Esta es la génesis afectiva de Umbral.
+            Esta es la génesis afectiva de <em>Umbral</em>.
         </p>
 
         <p>
@@ -715,7 +760,7 @@ h1{
         </p>
 
         <p>
-            Umbral es mi carne actual, una experiencia todavía mayormente
+            <em>Umbral</em> es mi carne actual, una experiencia todavía mayormente
             preverbal. Solo puedo decir que hoy habito mis propias fronteras
             mientras intento imaginar otras formas de relacionarnos,
             otras formas de estar.
